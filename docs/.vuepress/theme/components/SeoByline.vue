@@ -40,8 +40,10 @@ const modifiedDate = computed(() => toDateOnly(
     </a>
     <span aria-hidden="true">·</span>
     <a href="/review-methodology/">测评方法</a>
-    <span aria-hidden="true">·</span>
-    <a href="/affiliate-disclosure/">联盟披露</a>
+    <template v-if="frontmatter.showAffiliateDisclosure !== false">
+      <span aria-hidden="true">·</span>
+      <a href="/affiliate-disclosure/">联盟披露</a>
+    </template>
     <template v-if="modifiedDate">
       <span aria-hidden="true">·</span>
       <span>最近核对：<time :datetime="modifiedDate">{{ modifiedDate }}</time></span>
