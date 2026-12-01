@@ -34,6 +34,8 @@ keywords:
 
 截至 2026 年 11 月 19 日，Apple 美国商店列出的版本为 **2.2.93**，iPhone 要求 iOS 13.0 或更高版本。安装时核对开发者 **Shadow Launch Technology Limited** 和应用 ID **932747118**。购买 App 只包含客户端。要导入节点，还需要从自己的服务商或网络管理员取得订阅。如果商店显示无法下载，以自己账户所在商店的可用情况为准。[Apple App Store 产品页与开发者截图](https://apps.apple.com/us/app/shadowrocket/id932747118)
 
+还没有订阅？可以先[对比机场套餐](/posts/vpn-airport-ranking-2026/)，购买前确认你选的那一档能否导入 Shadowrocket；有些套餐只能用服务商自己的 App。
+
 ## Shadowrocket 导入机场订阅流程
 
 1. **取订阅地址。** 在自己的服务后台找到“复制订阅”或适用于 Shadowrocket 的导入入口。复制后直接回到客户端。注册链接、账户首页地址和订单号都不能用于更新节点。
