@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { legacyRedirects } from './legacy-redirects.mjs'
+import { isTelegramSearchInvite } from '../docs/.vuepress/telegram-search-invite.mjs'
 
 const distDir = path.join(process.cwd(), 'docs', '.vuepress', 'dist')
 const publicDir = path.join(process.cwd(), 'docs', '.vuepress', 'public')
@@ -105,6 +106,7 @@ const isAffiliateUrl = (href) => {
 
   if (/[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)) return true
   if (affiliateHostFragments.some((fragment) => normalized.includes(fragment))) return true
+  if (isTelegramSearchInvite(href)) return true
 
   try {
     const hostname = new URL(href).hostname.toLowerCase()

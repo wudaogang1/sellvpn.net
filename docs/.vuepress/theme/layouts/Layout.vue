@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vuepress/client'
 import { Layout as PlumeLayout, useData } from 'vuepress-theme-plume/client'
+import { isTelegramSearchInvite } from '../../telegram-search-invite.mjs'
 import SeoByline from '../components/SeoByline.vue'
 import SeoCollectionHeader from '../components/SeoCollectionHeader.vue'
 
@@ -59,6 +60,7 @@ const applyExternalLinkPolicy = () => {
     const normalized = href.toLowerCase()
     const affiliate = /[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)
       || affiliateHrefFragments.some(fragment => normalized.includes(fragment))
+      || isTelegramSearchInvite(href)
 
     relations.add('noopener')
     if (affiliate) {

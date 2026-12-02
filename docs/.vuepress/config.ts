@@ -1,6 +1,7 @@
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { plumeTheme } from 'vuepress-theme-plume'
+import { isTelegramSearchInvite } from './telegram-search-invite.mjs'
 
 const siteUrl = 'https://sellvpn.net'
 const siteHostPattern = /^https?:\/\/(?:www\.)?sellvpn\.net(?=[:/]|$)/i
@@ -194,6 +195,7 @@ const seoMarkdownPlugin = () => ({
         const normalized = href.toLowerCase()
         const affiliate = /[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)
           || affiliateHrefFragments.some((fragment) => normalized.includes(fragment))
+          || isTelegramSearchInvite(href)
         if (affiliate) {
           relations.add('nofollow')
           relations.add('sponsored')

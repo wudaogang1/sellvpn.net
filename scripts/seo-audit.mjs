@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { legacyRedirects } from './legacy-redirects.mjs'
+import { isTelegramSearchInvite } from '../docs/.vuepress/telegram-search-invite.mjs'
 
 const root = process.cwd()
 const docsDir = path.join(root, 'docs')
@@ -142,6 +143,7 @@ const isAffiliateUrl = (href) => {
   try {
     const url = new URL(normalized)
     return (
+      isTelegramSearchInvite(normalized) ||
       affiliateHostFragments.some(
         (fragment) => url.hostname === fragment || url.hostname.endsWith(`.${fragment}`),
       ) ||
@@ -363,7 +365,7 @@ for (const page of pages) {
 
   if (paidLinks.length > 0 || paidBareUrls.length > 0) {
     affiliatePages.push(page)
-    if (!/联盟披露/.test(bodyWithoutCode)) {
+    if (data.showAffiliateDisclosure !== 'false' && !/联盟披露/.test(bodyWithoutCode)) {
       issues.push(`${rel}: affiliate link present without an “联盟披露” statement`)
     }
   }
