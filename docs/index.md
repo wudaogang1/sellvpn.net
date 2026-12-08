@@ -3,8 +3,8 @@ home: true
 pageClass: sellvpn-home-page
 title: 机场推荐、VPN、翻墙与加速器指南（2026）
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/11/19
-description: 对比 22 家机场的套餐价格、流量和节点测试记录，按低价备用、ChatGPT 和流媒体等用途筛选。购买前核对优惠码的验券日期及适用条件，再按设备查阅 Clash、Shadowrocket 等客户端的安装和订阅导入教程。
+updateTime: 2026/12/08
+description: 对比 25 家机场的套餐价格、流量额度和节点测试记录。查看小明Cloud、极速123 和杏花云的计费倍率与设备限制，购买前核对优惠码，再按设备查阅客户端教程。
 tags:
   - 机场推荐
   - 机场优惠码
@@ -29,7 +29,7 @@ config:
         <a class="sv-button sv-button-primary" href="/posts/vpn-airport-ranking-2026/">对比机场套餐</a>
         <a class="sv-button sv-button-secondary" href="#start-path">查看新手指南</a>
       </div>
-      <p class="sv-hero-meta"><strong>22 家</strong> 机场套餐对比 <span aria-hidden="true"></span> 最近更新 <time datetime="2026-11-19">2026.11.19</time></p>
+      <p class="sv-hero-meta"><strong>25 家</strong> 机场套餐对比 <span aria-hidden="true"></span> 最近更新 <time datetime="2026-12-08">2026.12.08</time></p>
     </div>
     <figure class="sv-hero-figure">
       <picture>
