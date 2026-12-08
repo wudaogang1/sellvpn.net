@@ -1,6 +1,7 @@
 ---
 title: 机场测评目录
 createTime: 2026/11/27
+updateTime: 2026/12/08
 permalink: /reviews/
 pageClass: sellvpn-reviews-page
 article: false
@@ -32,12 +33,15 @@ description: 按服务商查找 Sell VPN 的单家机场文章，了解每篇收
 | [大佬云](https://wudaogang0.dalaoyunaff.com/#/?code=oP4w0Bbh) | 香港延迟及超时记录、珠海联通下载样本 · [查看测评](/posts/dalaoyun-review-2026/) |
 | [光年梯](https://sellvpn.gntvipaff.cc/#/?code=btzIT9Fo) | 香港、日本两次下载及 ChatGPT 访问样本 · [查看测评](/posts/guangnianti-review-2026/) |
 | [环球梯](https://wudaogang.huanqiutiaff.com/#/?code=vRWVDhFs) | 香港、日本延迟记录，下载图的日期差异 · [查看测评](/posts/huanqiuti-review-2026/) |
+| [极速123](https://se.jisuyun666.com/#/register?code=c6J3RYiY) | 6 倍计费后的传输量、两笔首单验券与节点延迟样本 · [查看测评](/posts/jisu123-review-2026/) |
 | [快狸](https://wudao01.kuailiaff.com/#/?code=ngH6LgR6) | 第三方下载与延迟样本、本站结算页截图 · [查看测评](/posts/kuaili-review-2026/) |
 | [榴莲云](https://wudaogang.liulianyunaff.com/#/?code=qrZTGPlG) | 五地节点记录，延迟图与下载图的样本差异 · [查看测评](/posts/liulianyun-review-2026/) |
 | [山水云](https://47.86.34.254:5210/#/register?code=34VmQtXl) | 第三方探针的延迟、下载与可用率记录 · [查看测评](/posts/shanshuiyun-review-2026/) |
 | [闪电鼠](https://wudaogang.shandianshuaff.com/#/?code=oE1NhRah) | 客户端延迟截图，下载图归属待核对 · [查看测评](/posts/shandianshu-review-2026/) |
 | [神行加速](https://wudaogang0.shenxingaff.com/#/?code=V3kBm6Cv) | 五地客户端延迟截图，下载样本归属待核对 · [查看测评](/posts/shenxing-review-2026/) |
 | [网际快车](https://ygduea.xn--66tw07h.com) | 香港节点单次晚间测速、按量包与节点倍率 · [查看测评](/posts/wangjikuai-review-2026/) |
+| [小明Cloud](https://se.xiaomingtg.com/#/register?invite_code=MTlZ4Jth) | 月付与跨月流量包的成本、有效期争议与第三方线路记录 · [查看测评](/posts/xiaomingcloud-review-2026/) |
+| [杏花云](https://se.xinghuatg.com/#/register?code=sOmtqz6S) | 3 元月付与年度总量包、广西移动 21 个节点的晚间样本 · [查看测评](/posts/xinghuayun-review-2026/) |
 | [云界线](https://wudaogang0.yunjiexianaff.com/#/?code=C5fSiHQU) | 五地客户端延迟与联通下载样本 · [查看测评](/posts/yunjiexian-review-2026/) |
 
 ## 套餐与订阅资料 {#plans}
