@@ -3,10 +3,15 @@ import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vuepress/client'
 import { Layout as PlumeLayout, useData } from 'vuepress-theme-plume/client'
 import { isTelegramSearchInvite } from '../../telegram-search-invite.mjs'
+import { airportReviewBrands } from '../airportReviewBrands'
 import SeoByline from '../components/SeoByline.vue'
 import SeoCollectionHeader from '../components/SeoCollectionHeader.vue'
 
 const route = useRoute()
+const reviewBrand = computed(() => airportReviewBrands[route.path])
+const comparisonLink = computed(() => reviewBrand.value?.anchor
+  ? `/posts/airport-subscription-clients-regions/#${reviewBrand.value.anchor}`
+  : undefined)
 const { frontmatter, theme } = useData()
 const outlineSide = computed(() => {
   const aside = frontmatter.value.aside ?? theme.value.aside
@@ -125,6 +130,17 @@ onUnmounted(() => {
     <template #doc-top>
       <span v-if="outlineSide" :data-sellvpn-outline="outlineSide" hidden />
     </template>
+    <template #doc-title-before>
+      <component
+        :is="comparisonLink ? 'a' : 'span'"
+        v-if="reviewBrand"
+        class="sellvpn-review-brand"
+        :href="comparisonLink"
+        :aria-label="comparisonLink ? `查看${reviewBrand.name}的订阅、客户端与节点地区` : undefined"
+      >
+        <img :src="reviewBrand.src" :alt="`${reviewBrand.name}标志`" width="52" height="52" decoding="async">
+      </component>
+    </template>
     <template #doc-meta-after>
       <SeoByline />
     </template>
@@ -139,5 +155,20 @@ onUnmounted(() => {
   width: 24px;
   height: 24px;
   margin-right: 8px;
+}
+
+.sellvpn-review-brand {
+  display: inline-flex;
+  flex: none;
+  margin-bottom: 0.7rem;
+  border-radius: 8px;
+}
+
+.sellvpn-review-brand img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: inherit;
 }
 </style>

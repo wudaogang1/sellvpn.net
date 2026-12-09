@@ -1,7 +1,7 @@
 ---
 title: 机场测评目录
 createTime: 2026/11/27
-updateTime: 2026/12/08
+updateTime: 2026/12/09
 permalink: /reviews/
 pageClass: sellvpn-reviews-page
 article: false
@@ -21,7 +21,7 @@ description: 按服务商查找 Sell VPN 的单家机场文章，了解每篇收
   <a href="#historical">历史资料与复测</a>
 </nav>
 
-[多家套餐对比](/posts/vpn-airport-ranking-2026/) · [优惠码汇总](/posts/airport-coupon-table/) · [测评方法](/review-methodology/)
+[39 家机场订阅、客户端与节点地区对照](/posts/airport-subscription-clients-regions/) · [多家套餐对比](/posts/vpn-airport-ranking-2026/) · [优惠码汇总](/posts/airport-coupon-table/) · [测评方法](/review-methodology/)
 
 ## 节点测试样本 {#node-tests}
 
