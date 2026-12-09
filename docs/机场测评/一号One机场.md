@@ -2,7 +2,7 @@
 title: 一号 One 机场套餐｜¥7 月付、128GB 季付和一次性流量包
 createTime: 2026/11/19
 date: 2026-11-19T00:00:00.000Z
-updateTime: 2026/11/19
+updateTime: 2026/12/09
 permalink: /posts/yihao-one-review-2026/
 description: 一号 One（一号 Cloud）100GB 月付与 128GB 特惠季付的价格对照，附 365 天流量包期限差异、优惠码 yihao 的核验进度及客户端导入方式。
 tags:
@@ -38,4 +38,6 @@ tags:
 
 ## 怎样导入现有客户端
 
-后台「用户总览」里的「你的订阅」提供复制订阅链接。商家教程列有桌面端 Clash Verge、Android 的 Clash Meta 和 iOS 的 Shadowrocket。第三方记录覆盖了后台入口与教程，未提供连接或测速样本。已有客户端的读者可以按对应教程手动导入。[Clash Verge 教程](/blog/clash-verge/) · [Shadowrocket 教程](/blog/shadowrocket/)
+12 月 9 日，「用户总览」里的「你的订阅」提供复制链接和二维码。「客户端导入」提示复制链接后按教程手动导入。商家的 Windows 和 macOS 教程使用 Clash Verge，Android 教程使用 Clash Meta，iOS 教程使用 Shadowrocket。[Clash Verge 教程](/blog/clash-verge/) · [Shadowrocket 教程](/blog/shadowrocket/)
+
+当日会员导航和套餐页均未列出逐地区节点。11 月 30 日的第三方月报记录了香港、台湾、日本、新加坡和美国，这五地的当日在线状态仍待核实。[一号 One 11 月节点月报](https://gate-rank.com/news/yihaocloud202611)
