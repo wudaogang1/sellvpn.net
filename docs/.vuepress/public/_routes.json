@@ -3,7 +3,11 @@
   "include": [
     "/posts/sosoyun-review-2026",
     "/posts/sosoyun-review-2026/",
-    "/cover-review-soso-2026.jpg"
+    "/posts/sosoyun-review-2026/index.html",
+    "/cover-review-soso-2026.jpg",
+    "/images/airport-logos/yifanyun.webp",
+    "/assets/app-BZVb6Z8u.js",
+    "/assets/chunk-CDFQqM_c.js"
   ],
   "exclude": []
 }
