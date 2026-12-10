@@ -98,4 +98,4 @@ description: 按服务商查找 Sell VPN 的单家机场文章，了解每篇收
 
 ## 相关资料
 
-[38 家机场订阅、客户端与节点地区对照](/posts/airport-subscription-clients-regions/) · [多家套餐对比](/posts/vpn-airport-ranking-2026/) · [优惠码汇总](/posts/airport-coupon-table/) · [测评方法](/review-methodology/)
+[39 家机场订阅、客户端与节点地区对照](/posts/airport-subscription-clients-regions/) · [多家套餐对比](/posts/vpn-airport-ranking-2026/) · [优惠码汇总](/posts/airport-coupon-table/) · [测评方法](/review-methodology/)

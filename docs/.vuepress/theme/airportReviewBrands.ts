@@ -7,6 +7,7 @@ interface AirportReviewBrand {
 export const airportReviewBrands: Record<string, AirportReviewBrand> = {
   '/article/shunyun/': { name: '瞬云', src: '/images/airport-logos/shunyun.webp', anchor: 'provider-shunyun' },
   '/posts/99ba-review-2026/': { name: '99吧', src: '/99ba.png', anchor: 'provider-99ba' },
+  '/posts/andy-review-2026/': { name: '安迪', src: '/images/airport-logos/andy.webp', anchor: 'provider-andy' },
   '/posts/baoyun-review-2026/': { name: '宝云', src: '/images/airport-logos/baoyun.webp', anchor: 'provider-baoyun' },
   '/posts/chongshangyunxiao/': { name: '冲上云霄', src: '/csyx.png', anchor: 'provider-chongshangyunxiao' },
   '/posts/cocoduck-review-2026/': { name: 'COCODUCK', src: '/cocoduck.png', anchor: 'provider-cocoduck' },
