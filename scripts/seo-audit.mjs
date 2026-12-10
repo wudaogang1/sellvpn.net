@@ -564,7 +564,58 @@ const relValuesForTag = (tag) =>
 
 const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
+const checkAirportSubscriptionLinks = (homeHtml) => {
+  const guideRoute = '/posts/airport-subscription-clients-regions/'
+  const guideFile = htmlFileForRoute(guideRoute)
+  if (!fs.existsSync(guideFile)) {
+    issues.push(`homepage airport directory: missing rendered subscription guide at ${guideRoute}`)
+    return
+  }
+
+  const guide = fs.readFileSync(guideFile, 'utf8')
+  const headings = new Map()
+  const plainText = (html) => html.replace(/<[^>]+>/g, '').trim()
+  const nameParts = (name) => name.normalize('NFKC').replace(/\s+/g, '').toLowerCase().split(/[()]/).filter(Boolean)
+  for (const [, tag, title] of guide.matchAll(/(<h3\b[^>]*>)([\s\S]*?)<\/h3>/gi)) {
+    const id = attributeValue(tag, 'id')
+    if (!id.startsWith('provider-')) continue
+    if (headings.has(id)) issues.push(`${guideRoute}: duplicate airport heading #${id}`)
+    headings.set(id, plainText(title))
+  }
+
+  const list = homeHtml.match(/<ul\b[^>]*\bid=["']airport-list["'][^>]*>([\s\S]*?)<\/ul>/i)?.[1] || ''
+  const cards = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
+  if (!cards.length) issues.push('homepage airport directory has no rendered cards')
+  const linkedIds = new Set()
+  for (const [, card] of cards) {
+    const anchors = [...card.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)]
+    const nameLink = anchors.find(([, tag]) => attributeValue(tag, 'class').split(/\s+/).includes('airport-name'))
+    const name = nameLink ? plainText(nameLink[2]).replace(/\s*↗$/, '') : '(unnamed airport)'
+    const links = anchors.filter(([, , label]) => plainText(label) === '订阅资料')
+    if (links.length !== 1) {
+      issues.push(`homepage airport ${name}: expected one subscription link, found ${links.length}`)
+      continue
+    }
+
+    const href = normalizeHref(attributeValue(links[0][1], 'href'))
+    const target = URL.canParse(href, siteUrl) ? new URL(href, siteUrl) : null
+    const id = target?.hash.slice(1)
+    if (target?.origin !== siteUrl || target.pathname !== guideRoute || !headings.has(id)) {
+      issues.push(`homepage airport ${name}: invalid subscription section ${href}`)
+      continue
+    }
+    if (linkedIds.has(id)) issues.push(`homepage airport ${name}: subscription section #${id} is shared by multiple cards`)
+    const sectionName = headings.get(id)
+    const aliases = nameParts(name)
+    if (!nameParts(sectionName).some((part) => aliases.includes(part))) {
+      issues.push(`homepage airport ${name}: subscription link points to ${sectionName}`)
+    }
+    linkedIds.add(id)
+  }
+}
+
 if (distIsFresh) {
+  checkAirportSubscriptionLinks(fs.readFileSync(distIndex, 'utf8'))
   const renderedPolicyIssues = new Set()
   const renderedTitles = new Map()
   const renderedDescriptions = new Map()

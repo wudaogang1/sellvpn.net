@@ -1,7 +1,7 @@
 ---
 createTime: 2026/04/02
 date: 2026-04-02T00:00:00.000Z
-updateTime: 2026/08/05
+updateTime: 2026/12/09
 tags:
   - 科学上网
   - VPN
@@ -10,10 +10,10 @@ tags:
 title: SSONE机场怎么样？2026资料整理：10元60GB套餐、公开测速参考与复测建议
 permalink: /posts/ssone/
 cover: /cover-review-ssone-2026.jpg
-description: 从 SSONE 的 60 GB 入门月付与季度、年付方案开始比对，查看 Shadowsocks、Trojan 和客户端导入说明。试用时可按核验清单分别记录白天和晚高峰速度、断流恢复时间、视频播放与 ChatGPT 登录情况。
+description: 从 SSONE 的 60 GB 入门月付与季度、年付方案开始比对，查看 Clash、Shadowrocket 的订阅导入方式及节点样本。试用时可按核验清单分别记录白天和晚高峰速度、断流恢复时间、视频播放与 ChatGPT 登录情况。
 ---
 
-内容修订：**2026年8月5日**；原资料日期：**2026年4月**
+原资料整理于 2026 年 4 月，套餐与测速资料修订于 8 月 5 日。12 月 9 日更新了订阅导入说明与节点样本。
 
 ![SSONE机场测评封面：10元60GB套餐、节点测速、稳定性与流媒体解锁](/cover-review-ssone-2026.jpg)
 
@@ -49,7 +49,7 @@ ssone机场是一款面向 **入门用户与轻度用户** 的科学上网服务
 
 - 入门套餐价格较低（10元60GB）  
 - 节点覆盖多个主流地区  
-- 支持Shadowsocks与Trojan协议  
+- 可将订阅导入 Clash 或 Shadowrocket
 - 支持微信与支付宝支付  
 - 兼容主流客户端  
 - 公开资料标注支持Netflix、YouTube等流媒体访问
@@ -124,14 +124,9 @@ ssone支持：
 
 ---
 
-### 优势四：支持多种协议
+### 订阅样本使用的协议
 
-支持以下主流协议：
-
-- Shadowsocks  
-- Trojan  
-
-在不同网络环境下可以切换使用，提高连接稳定性。
+2026 年 12 月 5 日的一份公开检测保存了 50 条节点结果，其中 49 条使用 VLESS，1 条使用 Mieru。订阅中包含的协议会随套餐和线路调整，选择客户端时可以先查看自己账户的导入选项。[SSONE 节点样本](https://cejichang.com/r/8459f719-53ef-427c-897a-89caf451ad75)
 
 ---
 
@@ -166,7 +161,7 @@ ssone支持：
 
 ### 第二步：领取测试流量
 
-新用户注册后通常可获得 **测试流量（约1GB）**，可用于测试速度。
+注册后可在账户页查看免费体验的流量额度、期限和使用说明。[SSONE 官方常见问题](https://m.ssone.io/faq?lang=zh-cn)
 
 ---
 
@@ -182,14 +177,7 @@ ssone支持：
 
 ### 第四步：导入订阅链接
 
-1 复制订阅地址  
-2 打开客户端  
-3 粘贴订阅并更新节点  
-4 选择节点连接  
-
-通常：
-
-**3分钟即可完成配置。**
+登录 SSONE 后打开首页的「导入订阅」，选择「常规」，再一键导入或复制地址到客户端。更新订阅后，从节点列表中选择线路。试验性订阅另有套餐和客户端版本要求。[SSONE 订阅资料与节点地区](/posts/airport-subscription-clients-regions/#provider-ssone)
 
 ---
 
@@ -203,14 +191,7 @@ ssone支持：
 
 ### 支持哪些客户端？
 
-支持常见客户端：
-
-- Clash  
-- Shadowrocket  
-- Quantumult X  
-- V2Ray 系列客户端  
-
-兼容性较好。
+SSONE 官方列出 Clash、Shadowrocket、Surge、Quantumult X 和 Stash，覆盖 Windows、macOS、Android、iOS 及兼容路由器。可在对应平台的教程中查看导入步骤。[SSONE 官方常见问题](https://m.ssone.io/faq?lang=zh-cn)
 
 ---
 
@@ -222,7 +203,7 @@ ssone支持：
 
 ### 是否支持退款？
 
-部分套餐支持退款政策，具体以官方说明为准。
+SSONE 在常见问题中说明，购买套餐后不能退款，充值余额也不能退款或提现。购买前可以先用免费体验确认设备能正常导入订阅。[SSONE 官方说明](https://m.ssone.io/faq?lang=zh-cn)
 
 ---
 
