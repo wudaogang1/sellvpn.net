@@ -46,7 +46,6 @@ const affiliateHostFragments = [
   'hello-ssone.com',
   'jichang.best',
   'kuailiaff.com',
-  'sogoaff.com',
   'speedworldaff.com',
   'v2cvipaff.cc',
   'vipaff.cc',

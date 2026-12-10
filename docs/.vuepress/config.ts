@@ -2,6 +2,8 @@ import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { plumeTheme } from 'vuepress-theme-plume'
 import { isTelegramSearchInvite } from './telegram-search-invite.mjs'
+import { planExplorerMarkdown } from './planExplorerMarkdown'
+import { homeAirportDirectory } from './homeAirports'
 
 const siteUrl = 'https://sellvpn.net'
 const siteHostPattern = /^https?:\/\/(?:www\.)?sellvpn\.net(?=[:/]|$)/i
@@ -61,7 +63,6 @@ const affiliateHrefFragments = [
   'hello-ssone.com',
   'jichang.best',
   'kuailiaff.com',
-  'sogoaff.com',
   'speedworldaff.com',
   'v2cvipaff.cc',
   'vipaff.cc',
@@ -180,6 +181,7 @@ const breadcrumbJsonLd = (page: {
 const seoMarkdownPlugin = () => ({
   name: 'sellvpn-seo-markdown',
   extendsMarkdown: (md: any) => {
+    md.use(planExplorerMarkdown)
     const defaultLinkOpen = md.renderer.rules.link_open
       || ((tokens: any[], index: number, options: unknown, _env: unknown, self: any) => self.renderToken(tokens, index, options))
     const defaultImage = md.renderer.rules.image
@@ -316,8 +318,8 @@ export default defineUserConfig({
   shouldPrefetch: false,
   head: [
     ['meta', { name: 'author', content: siteName }],
-    ['meta', { name: 'theme-color', content: '#f8f7f3', media: '(prefers-color-scheme: light)' }],
-    ['meta', { name: 'theme-color', content: '#111f1a', media: '(prefers-color-scheme: dark)' }],
+    ['meta', { name: 'theme-color', content: '#f8f8f5', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#111f29', media: '(prefers-color-scheme: dark)' }],
     ['meta', { name: 'format-detection', content: 'telephone=no' }],
     ['link', { rel: 'icon', href: '/sellvpn-logo.svg', type: 'image/svg+xml' }],
   ],
@@ -329,7 +331,7 @@ export default defineUserConfig({
       },
     },
   },
-  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin()],
+  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin(), homeAirportDirectory],
   theme: plumeTheme({
     home: '/',
     hostname: siteUrl,
@@ -337,18 +339,18 @@ export default defineUserConfig({
     tagText: '文章标签',
     archiveText: '文章归档',
     categoryText: '文章分类',
-    footer: { message: '© Sell VPN · 信息整理、测评方法与风险提示' },
+    footer: { message: '© Sell VPN' },
     contributors: false,
 
     navbar: [
-      { text: '机场推荐', link: '/posts/vpn-airport-ranking-2026/' },
-      { text: '机场测评', link: '/reviews/' },
+      { text: '机场对比', link: '/posts/vpn-airport-ranking-2026/' },
+      { text: '测评目录', link: '/reviews/' },
       { text: '优惠码', link: '/posts/airport-coupon-table/' },
       {
         text: '场景专题',
         items: [
           { text: '便宜机场推荐', link: '/posts/cheap-airport-ranking-2026/' },
-          { text: 'ChatGPT机场推荐', link: '/posts/chatgpt-airport-ranking-2026/' },
+          { text: 'ChatGPT 机场推荐', link: '/posts/chatgpt-airport-ranking-2026/' },
           { text: '流媒体机场推荐', link: '/posts/streaming-airport-ranking-2026/' },
           { text: '机场测速方法', link: '/posts/airport-speed-test-method-2026/' },
           { text: '机场防跑路指南', link: '/posts/airport-risk-checklist-2026/' },
@@ -357,38 +359,36 @@ export default defineUserConfig({
       {
         text: '使用指南',
         items: [
-          { text: 'VPN和机场区别', link: '/blog/vpn-vs-airport/' },
-          { text: '如何挑选机场', link: '/article/jeslp91s/' },
-          { text: '翻墙与科学上网入门', link: '/posts/jieshao/' },
-          { text: '加速器和VPN区别', link: '/posts/accelerator-vpn-ladder-difference/' },
-          { text: 'Clash Mi 教程', link: '/blog/clashmi/' },
-          { text: 'Clash Verge 教程', link: '/blog/clash-verge/' },
-          { text: 'Shadowrocket 教程', link: '/blog/shadowrocket/' },
-          { text: '美区 Apple ID', link: '/blog/us-apple-id-register/' },
+          {
+            text: '入门与选购',
+            items: [
+              { text: 'VPN 和机场的区别', link: '/blog/vpn-vs-airport/' },
+              { text: '如何挑选机场', link: '/article/jeslp91s/' },
+              { text: '翻墙与科学上网入门', link: '/posts/jieshao/' },
+              { text: '加速器和 VPN 的区别', link: '/posts/accelerator-vpn-ladder-difference/' },
+            ],
+          },
+          {
+            text: '客户端与设备',
+            items: [
+              { text: 'Clash Mi 教程', link: '/blog/clashmi/' },
+              { text: 'Clash Verge 教程', link: '/blog/clash-verge/' },
+              { text: 'Shadowrocket 教程', link: '/blog/shadowrocket/' },
+              { text: '美区 Apple ID', link: '/blog/us-apple-id-register/' },
+            ],
+          },
         ],
       },
-      { text: '所有文章', link: '/blog/' },
-      {
-        text: '关于本站',
-        items: [
-          { text: '关于 Sell VPN', link: '/about/' },
-          { text: '编辑政策', link: '/editorial-policy/' },
-          { text: '测评方法', link: '/review-methodology/' },
-          { text: '联盟披露', link: '/affiliate-disclosure/' },
-          { text: '隐私说明', link: '/privacy/' },
-          { text: '联系与纠错', link: '/article/w4q5524n/' },
-        ],
-      },
+      { text: '文章索引', link: '/blog/' },
     ],
-    profile: {
-      name: siteName,
-      description: '机场、VPN、翻墙与加速器指南',
-      avatar: '/sellvpn-logo.svg',
-    },
+    navbarSocialInclude: ['Telegram'],
     social: [
       {
-        icon: { svg: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"></path> </g></svg>' },
-        link: 'https://t.me/sellvpn000'
+        icon: {
+          name: 'Telegram',
+          svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/></svg>',
+        },
+        link: 'https://t.me/sellvpn000',
       },
     ],
     plugins: {

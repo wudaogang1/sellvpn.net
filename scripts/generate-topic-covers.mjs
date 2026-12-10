@@ -116,12 +116,6 @@ const covers = [
     colors: ['#0f766e', '#ca8a04', '#2563eb'],
   },
   {
-    file: 'cover-review-soso-2026.jpg',
-    title: 'Soso云测评',
-    subtitle: '官网入口 / 节点体验 / 新手建议',
-    colors: ['#2563eb', '#0891b2', '#f59e0b'],
-  },
-  {
     file: 'cover-review-guangsuyun-2026.jpg',
     title: '光速云测评',
     subtitle: 'AMM优惠码 / 新人8折 / 节点体验',

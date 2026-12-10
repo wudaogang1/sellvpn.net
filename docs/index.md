@@ -3,8 +3,8 @@ home: true
 pageClass: sellvpn-home-page
 title: 机场推荐、VPN、翻墙与加速器指南（2026）
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/08
-description: 对比 25 家机场的套餐价格、流量额度和节点测试记录。查看小明Cloud、极速123 和杏花云的计费倍率与设备限制，购买前核对优惠码，再按设备查阅客户端教程。
+updateTime: 2026/12/09
+description: 按名称查找本站收录的机场，查看单家测评、订阅与节点地区资料。对比 25 家套餐的参考价格、流量和优惠条件，再按设备查阅客户端教程。
 tags:
   - 机场推荐
   - 机场优惠码
@@ -21,93 +21,55 @@ config:
 
 <main class="sv-home">
   <section class="sv-hero" aria-labelledby="home-title">
-    <div class="sv-hero-copy">
-      <p class="sv-eyebrow">科学上网选购指南</p>
-      <h1 id="home-title"><span>2026 机场推荐</span> <span>VPN 与上网指南</span></h1>
-      <p class="sv-hero-description">对比机场套餐和节点测试记录，购买前核对优惠码，再按设备配置客户端。</p>
-      <div class="sv-hero-actions">
-        <a class="sv-button sv-button-primary" href="/posts/vpn-airport-ranking-2026/">对比机场套餐</a>
-        <a class="sv-button sv-button-secondary" href="#start-path">查看新手指南</a>
-      </div>
-      <p class="sv-hero-meta"><strong>25 家</strong> 机场套餐对比 <span aria-hidden="true"></span> 最近更新 <time datetime="2026-12-08">2026.12.08</time></p>
-    </div>
     <figure class="sv-hero-figure">
       <picture>
-        <source
-          type="image/avif"
-          srcset="/cover-home-network-atlas-480.avif 480w, /cover-home-network-atlas-768.avif 768w, /cover-home-network-atlas-1280.avif 1280w"
-          sizes="(max-width: 700px) calc(100vw - 2 * clamp(18px, 4.2vw, 52px)), (max-width: 1280px) 45vw, 600px"
-        >
-        <img
-          src="/cover-home-network-atlas-1280.webp"
-          srcset="/cover-home-network-atlas-480.webp 480w, /cover-home-network-atlas-768.webp 768w, /cover-home-network-atlas-1280.webp 1280w"
-          sizes="(max-width: 700px) calc(100vw - 2 * clamp(18px, 4.2vw, 52px)), (max-width: 1280px) 45vw, 600px"
-          width="1280"
-          height="853"
-          alt="东亚地图上的网络节点连线示意"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        >
+        <source type="image/avif" srcset="/cover-home-network-atlas-480.avif 480w, /cover-home-network-atlas-768.avif 768w, /cover-home-network-atlas-1280.avif 1280w" sizes="(max-width: 700px) 95vw, (max-width: 1280px) 63vw, 810px">
+        <img src="/cover-home-network-atlas-1280.webp" srcset="/cover-home-network-atlas-480.webp 480w, /cover-home-network-atlas-768.webp 768w, /cover-home-network-atlas-1280.webp 1280w" sizes="(max-width: 700px) 95vw, (max-width: 1280px) 63vw, 810px" width="1280" height="853" alt="东亚地形图上的网络节点与线路" loading="eager" decoding="async" fetchpriority="high">
       </picture>
-      <figcaption>网络线路示意</figcaption>
+      <figcaption>东亚网络线路示意</figcaption>
     </figure>
-  </section>
-  <section class="sv-section sv-quick" aria-labelledby="need-title">
-    <div class="sv-section-heading">
-      <h2 id="need-title">快速入口</h2>
-      <a class="sv-text-link" href="/blog/">全部文章</a>
-    </div>
-    <div class="sv-quick-grid">
-      <a class="sv-quick-card" href="/posts/vpn-airport-ranking-2026/">
-        <span class="sv-card-icon sv-icon-comparison">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M7 16v-5m5 5V5m5 11V8"/></svg>
-        </span>
-        <h3>机场套餐对比</h3>
-        <p>查价格、流量和节点记录</p>
-      </a>
-      <a class="sv-quick-card" href="/posts/airport-coupon-table/">
-        <span class="sv-card-icon sv-icon-coupon">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 9V6H4v3a3 3 0 0 1 0 6v3h16v-3a3 3 0 0 1 0-6ZM10 14l4-4m-4 .5h.01m4 3h.01"/></svg>
-        </span>
-        <h3>各大机场优惠码</h3>
-        <p>核对折扣、适用套餐和限制</p>
-      </a>
-      <a class="sv-quick-card" href="/reviews/">
-        <span class="sv-card-icon sv-icon-reviews">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h8l4 4v12H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm7 0v5h5M8.5 13H15m-6.5 3.5h5"/></svg>
-        </span>
-        <h3>机场测评目录</h3>
-        <p>按服务商查找单家测评</p>
-      </a>
-      <a class="sv-quick-card" href="#client-guides">
-        <span class="sv-card-icon sv-icon-client">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.5 16H4V5h16v4M2.5 19h10m3-7h5.5v8h-5.5z"/></svg>
-        </span>
-        <h3>客户端教程</h3>
-        <p>按设备查安装和订阅导入步骤</p>
-      </a>
+    <div class="sv-hero-copy">
+      <p class="sv-hero-meta"><strong>选购指南</strong><span>更新于 <time datetime="2026-12-09">2026.12.09</time></span></p>
+      <h1 id="home-title">机场推荐与测评<span>VPN 使用指南</span></h1>
+      <p class="sv-hero-description">按名称查找机场，查看套餐、节点测试记录与客户端配置教程。</p>
+      <div class="sv-hero-actions">
+        <a class="sv-button" href="#airports">浏览全部机场 <span aria-hidden="true">↓</span></a>
+        <a class="sv-hero-link" href="/posts/vpn-airport-ranking-2026/">对比 25 家套餐 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
+  <nav class="sv-shortcuts" id="need-title" aria-label="快速入口">
+    <a href="/posts/airport-coupon-table/">
+      <span class="sv-card-icon sv-coupon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 9V6H4v3a3 3 0 0 1 0 6v3h16v-3a3 3 0 0 1 0-6ZM10 14l4-4"/><circle cx="10" cy="10" r=".45"/><circle cx="14" cy="14" r=".45"/></svg></span>
+      <span class="sv-shortcut-text"><strong>机场优惠码</strong><small>查折扣与适用套餐</small></span>
+    </a>
+    <a href="#start-path">
+      <span class="sv-card-icon sv-reviews"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v13c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5Zm9 1.5v13"/></svg></span>
+      <span class="sv-shortcut-text"><strong>新手指南</strong><small>了解订阅与选购步骤</small></span>
+    </a>
+    <a href="#client-guides">
+      <span class="sv-card-icon sv-client"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16H3V5h16v4M7 19h5m-3-3v3"/><rect x="15" y="11" width="6" height="10" rx="1.2"/></svg></span>
+      <span class="sv-shortcut-text"><strong>客户端教程</strong><small>按设备安装与配置</small></span>
+    </a>
+  </nav>
+  <HomeAirportDirectory />
   <section class="sv-section" aria-labelledby="topic-title">
     <div class="sv-section-heading">
       <h2 id="topic-title">按使用场景选机场</h2>
+      <a class="sv-text-link" href="/blog/">全部文章 <span aria-hidden="true">→</span></a>
     </div>
     <div class="sv-topic-grid">
       <a class="sv-topic-card" href="/posts/cheap-airport-ranking-2026/">
-        <p class="sv-topic-label">预算有限</p>
-        <h3>低价与备用机场</h3>
-        <p>按月付、按量包和备用订阅比较成本。</p>
+        <svg class="sv-topic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V6.5L17 3v5"/><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/></svg>
+        <div class="sv-topic-copy"><h3>低价与备用机场</h3><p>比较月付和按量包价格。</p></div>
       </a>
       <a class="sv-topic-card" href="/posts/chatgpt-airport-ranking-2026/">
-        <p class="sv-topic-label">AI 工具</p>
-        <h3>ChatGPT 连接测试</h3>
-        <p>核对地区可用性，排查登录和连接问题。</p>
+        <svg class="sv-topic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg>
+        <div class="sv-topic-copy"><h3>ChatGPT 连接测试</h3><p>查可用地区，排查登录问题。</p></div>
       </a>
       <a class="sv-topic-card" href="/posts/streaming-airport-ranking-2026/">
-        <p class="sv-topic-label">影音串流</p>
-        <h3>流媒体机场推荐</h3>
-        <p>比较 Netflix、YouTube 等服务的可用性与播放体验。</p>
+        <svg class="sv-topic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+        <div class="sv-topic-copy"><h3>流媒体机场推荐</h3><p>查看 Netflix 和 YouTube 播放体验。</p></div>
       </a>
     </div>
   </section>

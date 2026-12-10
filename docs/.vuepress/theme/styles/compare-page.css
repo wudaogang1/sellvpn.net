@@ -1,0 +1,76 @@
+.sellvpn-comparison-page .vp-doc-container.is-posts {
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 4.2vw, 52px) 72px;
+}
+
+.sellvpn-comparison-page .vp-doc-container.is-posts > .container {
+  max-width: 1200px;
+}
+
+.vp-layout.sellvpn-comparison-page .vp-doc-container.is-posts:not(.has-sidebar) > .container > .content {
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.sellvpn-comparison-page .vp-doc-container .vp-breadcrumb {
+  margin-bottom: 12px;
+}
+
+/* The heading immediately below the breadcrumb already names the current page. */
+.sellvpn-comparison-page .vp-breadcrumb ol li:last-child,
+.sellvpn-comparison-page .vp-breadcrumb ol li:nth-last-child(2) > .vpi-chevron-right {
+  display: none;
+}
+
+.sellvpn-comparison-page .vp-doc-title .page-title {
+  font-size: clamp(1.55rem, 3.1vw, 2.5rem);
+  text-wrap: balance;
+}
+
+.sellvpn-comparison-page .vp-doc-container .vp-doc-meta {
+  gap: 6px 20px;
+  padding: 10px 0 0;
+  margin: 0;
+  border-bottom: 0;
+}
+
+.sellvpn-comparison-page .vp-doc-meta > .seo-byline {
+  flex-basis: auto;
+  order: -1;
+}
+
+.sellvpn-comparison-page .vp-doc-meta > .create-time {
+  display: none;
+}
+
+.sellvpn-comparison-page .vp-doc-meta p:has(.tag) {
+  gap: 6px;
+}
+
+.sellvpn-comparison-page .vp-doc-container .vp-doc .comparison-disclosure {
+  margin: 4px 0 0;
+  color: var(--sellvpn-c-muted);
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
+.sellvpn-comparison-page .vp-doc-container .vp-doc #plans {
+  padding-top: 0;
+  margin: clamp(20px, 2.4vw, 32px) 0 14px;
+  border-top: 0;
+}
+
+.sellvpn-comparison-page .comparison-reading {
+  max-width: 830px;
+  margin: 32px auto 0;
+}
+
+@media (max-width: 700px) {
+  .sellvpn-comparison-page .vp-doc-meta p:has(.tag) {
+    display: none;
+  }
+
+  .sellvpn-comparison-page .vp-doc-container .vp-doc #plans {
+    margin: 16px 0 10px;
+  }
+}
