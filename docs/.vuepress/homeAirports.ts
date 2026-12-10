@@ -18,6 +18,7 @@ const homepagePriority = [
   'provider-xxyun',
   'provider-cocoduck',
   'provider-99ba',
+  'provider-xiaoming',
 ]
 
 // Public invite links from the author's 2026-12-03 catalog where the review
