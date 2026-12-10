@@ -13,7 +13,7 @@ export const airportReviewBrands: Record<string, AirportReviewBrand> = {
   '/posts/dalaoyun-review-2026/': { name: '大佬云', src: '/images/airport-logos/dalaoyun.webp', anchor: 'provider-dalao' },
   '/posts/edgenova-review-2026/': { name: 'EdgenNova', src: '/images/airport-logos/edgenova.webp', anchor: 'provider-edgenova' },
   '/posts/firefly-review-2026/': { name: 'Firefly', src: '/images/airport-logos/firefly.webp', anchor: 'provider-firefly' },
-  '/posts/flybit-seo/': { name: 'Flybit', src: '/flybit.png', anchor: 'provider-flybit' },
+  '/posts/flybit-seo/': { name: 'Flybit', src: '/flybit.png?v=2', anchor: 'provider-flybit' },
   '/posts/guangnianti-review-2026/': { name: '光年梯', src: '/gnt.png', anchor: 'provider-guangnianti' },
   '/posts/guangsucloud-review-2026/': { name: '光速云', src: '/images/airport-logos/guangsu.webp', anchor: 'provider-guangsu' },
   '/posts/huanqiuti-review-2026/': { name: '环球梯', src: '/images/airport-logos/huanqiuti.webp', anchor: 'provider-huanqiuti' },

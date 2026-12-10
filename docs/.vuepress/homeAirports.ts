@@ -12,6 +12,14 @@ export interface HomeAirport {
   group?: string
 }
 
+const homepagePriority = [
+  'provider-wangji-kuaiche',
+  'provider-flybit',
+  'provider-xxyun',
+  'provider-cocoduck',
+  'provider-99ba',
+]
+
 // Public invite links from the author's 2026-12-03 catalog where the review
 // directory has no entry or has a different referral code.
 const authorInvites: Record<string, string> = {
@@ -60,7 +68,10 @@ function collectAirports(reviews: string, subscriptions: string): HomeAirport[] 
       airports.push({ name, logo, inviteUrl: authorInvites[anchor], subscriptionUrl, group: '订阅与客户端资料' })
     }
   }
-  return airports
+  const featured = homepagePriority
+    .map(anchor => byAnchor.get(anchor))
+    .filter(airport => airport !== undefined)
+  return [...featured, ...airports.filter(airport => !featured.includes(airport))]
 }
 
 export const homeAirportDirectory: Plugin = app => ({
