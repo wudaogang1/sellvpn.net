@@ -54,6 +54,11 @@ jobs:
       - name: Audit SEO output
         run: pnpm run seo:audit
 
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Run browser regressions against the built site
+        run: pnpm run test:e2e
 
       # 查看 workflow 的文档来获取更多信息
       # @see https://github.com/crazy-max/ghaction-github-pages

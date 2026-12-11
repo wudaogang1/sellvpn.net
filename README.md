@@ -21,13 +21,22 @@ pnpm run docs:preview
 
 构建产物在 `docs/.vuepress/dist/`。`docs:build` 会运行 `scripts/postbuild-seo.mjs`，处理链接、图片、页面元数据和旧地址跳转。先构建再审计，确认终端显示 `generated HTML verified`。预览命令用于查看这次构建的静态页面。
 
+构建后可以运行与部署相同的 Playwright 回归测试。首次运行先安装 Chromium。
+
+```sh
+pnpm exec playwright install --only-shell chromium
+pnpm run test:e2e
+```
+
+测试会在本机 4173 端口启动静态预览，覆盖 1440px、390px 的浅色和深色模式，检查文章列表首屏、首页机场目录和筛选，以及手机回到顶部按钮。
+
 | 命令 | 用途 |
 | --- | --- |
 | `pnpm run links:report` | 统计 Markdown 正文的站内入链、出链及入链较少的页面 |
 | `pnpm run tags:report` | 统计 frontmatter 标签的使用次数 |
 | `node scripts/unused-public-assets.mjs` | 构建后核对源文件和产物，列出未引用的静态资源及体积 |
 
-合并或删除页面时，把旧地址与目标地址加入 `scripts/legacy-redirects.mjs`，并更新站内链接。推送到 `main` 会触发 GitHub Actions 构建和审计，成功后将静态产物发布到 `gh-pages`。Cloudflare Pages 读取产物根目录的 `_headers`，对 `/assets/` 下带内容指纹的文件使用一年缓存。
+合并或删除页面时，把旧地址与目标地址加入 `scripts/legacy-redirects.mjs`，并更新站内链接。推送到 `main` 会触发 GitHub Actions，构建、SEO 审计和 Playwright 回归测试全部通过后才发布到 `gh-pages`。Cloudflare Pages 读取产物根目录的 `_headers`，对 `/assets/` 下带内容指纹的文件使用一年缓存。
 
 ## 机场入口监测
 
