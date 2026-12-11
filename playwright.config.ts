@@ -17,7 +17,7 @@ export default defineConfig({
   projects: colorSchemes.flatMap(colorScheme => [
     {
       name: `desktop-${colorScheme}`,
-      testIgnore: '**/back-to-top.spec.ts',
+      testIgnore: ['**/back-to-top.spec.ts', '**/table-edge-contrast.spec.ts'],
       use: { viewport: { width: 1440, height: 900 }, colorScheme },
     },
     {

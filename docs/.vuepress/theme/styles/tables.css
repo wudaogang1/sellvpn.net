@@ -5,7 +5,7 @@
 }
 
 .vp-doc .table-scroll {
-  --table-shadow-opacity: 30%;
+  --table-shadow-opacity: 10%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--sellvpn-c-line);
