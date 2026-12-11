@@ -167,14 +167,6 @@ function clearSearch() {
   display: none !important;
 }
 
-.sellvpn-reviews-page .review-directory table :is(th, td):first-child {
-  width: 25%;
-}
-
-.sellvpn-reviews-page .review-directory table :is(th, td):last-child {
-  width: 6.5rem;
-}
-
 .review-directory tbody td:first-child a {
   font-weight: 650;
 }
@@ -187,59 +179,6 @@ function clearSearch() {
 @media (max-width: 600px) {
   .review-filter {
     padding: 14px;
-  }
-
-  .sellvpn-reviews-page .vp-doc-container .vp-doc .review-directory table {
-    display: block;
-  }
-
-  .review-directory thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .review-directory tbody {
-    display: block;
-  }
-
-  .review-directory tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 12px;
-    align-items: baseline;
-    padding: 12px 14px;
-  }
-
-  .review-directory tbody tr + tr {
-    border-top: 1px solid var(--sellvpn-c-line);
-  }
-
-  .sellvpn-reviews-page .vp-doc-container .vp-doc .review-directory table td {
-    width: auto;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .review-directory td:nth-child(2) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-size: .875rem;
-    color: var(--sellvpn-c-muted);
-  }
-
-  .review-directory td:last-child {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: .8rem;
-  }
-
-  .review-directory td a {
-    display: inline-block;
-    padding-block: 4px;
   }
 }
 </style>

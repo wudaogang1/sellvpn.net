@@ -146,9 +146,10 @@ function reset() {
         </summary>
         <div class="pe-expanded">
           <dl class="pe-facts">
+            <div class="pe-mobile-fact"><dt>参考价格与流量</dt><dd>{{ plan.priceText }}</dd></div>
+            <div :class="{ 'pe-mobile-fact': !plan.couponCode }"><dt>优惠说明</dt><dd>{{ plan.coupon }}</dd></div>
             <div><dt>使用条件</dt><dd>{{ plan.features }}</dd></div>
             <div><dt>核对记录</dt><dd>{{ plan.evidence }}</dd></div>
-            <div v-if="plan.couponCode"><dt>优惠说明</dt><dd>{{ plan.coupon }}</dd></div>
           </dl>
           <div class="pe-links">
             <RouteLink class="pe-report" :to="plan.reviewUrl">{{ plan.reviewLabel === '查看详情' ? '阅读测评' : plan.reviewLabel }} <span aria-hidden="true">→</span></RouteLink>
@@ -263,6 +264,7 @@ function reset() {
 .pe-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 24px; margin: 0; padding: 14px 0 6px; border-top: 1px solid var(--sellvpn-c-line); }
 .pe-facts dt { font-size: .77rem; color: var(--sellvpn-c-muted); }
 .pe-facts dd { margin: 3px 0 0; font-size: .91rem; }
+.pe-mobile-fact { display: none; }
 .pe-links { flex-wrap: wrap; gap: 10px 20px; padding-top: 8px; }
 .pe-links a, .pe-result-bar a { color: var(--vp-c-brand-1); font-size: .85rem; font-weight: 620; text-decoration: none; }
 .pe-links a { display: inline-flex; align-items: center; min-height: 36px; gap: 6px; }
@@ -306,6 +308,28 @@ function reset() {
   .pe-toggle { grid-column: 3; grid-row: 1; width: 18px; }
   .pe-controls { padding: 12px; }
   .pe-options { flex-wrap: wrap; gap: 0 6px; }
+}
+@media (max-width: 640px) {
+  .pe-list { border: 0; background: none; }
+  .pe-list .pe-entry {
+    margin-block: .35rem;
+    border: 1px solid var(--sellvpn-c-line);
+    border-radius: 8px;
+    background: var(--sellvpn-c-panel);
+  }
+  .pe-list .pe-entry summary {
+    min-height: 48px;
+    padding: .45rem .75rem;
+    border-radius: inherit;
+  }
+  .pe-quote { grid-row: 1; grid-column: 2; }
+  .pe-quote .pe-note, .pe-promo { display: none; }
+  .pe-mobile-fact { display: block; }
+  .pe-facts { display: block; padding-block: .5rem 0; }
+  .pe-facts > div { margin-block: .16rem; line-height: 1.45; }
+  .pe-facts :is(dt, dd) { display: inline; margin: 0; }
+  .pe-facts dt::after { content: '：'; }
+  .pe-facts dd { font-size: .875rem; }
 }
 @media (scripting: none) {
   .pe-controls { display: none; }

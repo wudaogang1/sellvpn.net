@@ -4,6 +4,8 @@ createTime: 2026/11/27
 updateTime: 2026/12/09
 permalink: /reviews/
 pageClass: sellvpn-reviews-page
+cardTables:
+  - 服务商测评
 article: false
 contributors: false
 outline: false

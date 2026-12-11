@@ -4,6 +4,7 @@ import { getLocalImageDimensions } from './local-image-dimensions.mjs'
 import { plumeTheme } from 'vuepress-theme-plume'
 import { getExternalHttpUrl, isAffiliateUrl } from './affiliate-hosts.mjs'
 import { planExplorerMarkdown } from './planExplorerMarkdown'
+import { responsiveTables } from './responsiveTables'
 import { homeAirportDirectory } from './homeAirports'
 import { airportCatalogMarkdown } from '../../scripts/airport-catalog.mjs'
 import airportSnapshot from '../../data/airport-status/latest.json'
@@ -157,6 +158,7 @@ const seoMarkdownPlugin = () => ({
   extendsMarkdown: (md: any) => {
     md.use(airportCatalogMarkdown)
     md.use(planExplorerMarkdown)
+    md.use(responsiveTables)
     const defaultLinkOpen = md.renderer.rules.link_open
       || ((tokens: any[], index: number, options: unknown, _env: unknown, self: any) => self.renderToken(tokens, index, options))
     const defaultImage = md.renderer.rules.image
