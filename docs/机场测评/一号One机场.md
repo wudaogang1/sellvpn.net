@@ -6,9 +6,10 @@ updateTime: 2026/12/09
 permalink: /posts/yihao-one-review-2026/
 description: 一号 One（一号 Cloud）100GB 月付与 128GB 特惠季付的价格对照，附 365 天流量包期限差异、优惠码 yihao 的核验进度及客户端导入方式。
 tags:
-  - 一号 One
   - 机场测评
+  - 低价机场
   - 机场优惠码
+  - 客户端教程
 ---
 
 一号 One 也称一号机场或一号 Cloud。只打算用一个月时，100GB 标价 **¥7**。如果确定连续用三个月，同样付 **¥21**，可以选每月 128GB 的特惠套餐，比 100GB 季付每月多 28GB。价格取自机场测试 **2026 年 11 月 15 日**的商店记录。[一号 One 商店截图与付款周期记录](https://jichangceshi.com/posts/yihao-one)
@@ -41,3 +42,9 @@ tags:
 12 月 9 日，「用户总览」里的「你的订阅」提供复制链接和二维码。「客户端导入」提示复制链接后按教程手动导入。商家的 Windows 和 macOS 教程使用 Clash Verge，Android 教程使用 Clash Meta，iOS 教程使用 Shadowrocket。[Clash Verge 教程](/blog/clash-verge/) · [Shadowrocket 教程](/blog/shadowrocket/)
 
 当日会员导航和套餐页均未列出逐地区节点。11 月 30 日的第三方月报记录了香港、台湾、日本、新加坡和美国，这五地的当日在线状态仍待核实。[一号 One 11 月节点月报](https://gate-rank.com/news/yihaocloud202611)
+
+## 同价位可对比
+
+考虑一号 One 的 128GB 季付时，可以对照[秒秒云的 128GB 探花月付](/posts/miaomiaoyun-review-2026/)，看看只买一个月要付多少。用量落在 100GB 以内，还可比较[稳连云的 100GB 月付与流量重置日](/posts/wenlianyun-review-2026/)。
+
+[机场测评目录](/reviews/)

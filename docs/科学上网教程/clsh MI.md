@@ -4,14 +4,11 @@ createTime: 2026/03/24 10:34:23
 date: 2026-03-24T10:34:23.000Z
 updateTime: 2026/08/05
 permalink: /blog/clashmi/
-cover: https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png
+cover: /images/clashmi/cover-clashmi.png
 description: 在 iPhone 或 iPad 上安装 Clash Mi，添加 YAML 订阅链接、启用配置并验证连接。遇到导入失败、全局模式无法联网或连接后流量为 0 时，按订阅格式、代理组和 TUN 设置逐项排查。
 tags:
-  - Clash Mi
-  - iOS翻墙
-  - 科学上网
-  - mihomo
-  - Clash教程
+  - Clash
+  - 客户端教程
 ---
 内容修订：**2026年8月5日**
 
@@ -21,7 +18,7 @@ Clash Mi 是一款集成 `mihomo`（Clash Meta）核心的代理客户端。本�
 
 <!-- more -->
 
-![Clash Mi 官网与应用概览](https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png)
+![Clash Mi 官网与应用概览](/images/clashmi/cover-clashmi.png)
 
 官网地址：[https://clashmi.app/](https://clashmi.app/)
 
@@ -39,7 +36,7 @@ Clash Mi 的定位是多平台 `mihomo` 客户端。兼容性和连接表现仍�
 - 支持多平台同步使用，提高使用灵活性。
 - 官方提供稳定版与测试版下载，更新前建议先备份现有配置。
 
-![Clash Mi 主界面预览](https://image.ermao.net/images/blog/clashmi/20260305_103743-3935fc.png)
+![Clash Mi 主界面预览](/images/clashmi/main-screen.png)
 
 ---
 
@@ -76,7 +73,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 注意事项：
 
-- 部分国区 Apple ID 无法直接下载 Clash Mi，建议使用美区或港区账号。
+- 如果当前商店搜不到 Clash Mi，准备使用上面的美区下载入口，可以先看[如何注册美区 Apple ID](/blog/us-apple-id-register/)。
 - App Store 正式版与 TestFlight 测试版不能同时安装，安装新版本会覆盖旧版本。
 
 ---
@@ -103,7 +100,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 然后将你的订阅 URL 粘贴进去即可完成导入。
 
-![Clash Mi 添加配置](https://image.ermao.net/images/blog/clashmi/20260305_103809-b1ab1b.png)
+![Clash Mi 添加配置](/images/clashmi/add-profile.png)
 
 ---
 
@@ -113,7 +110,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 点击该配置，使其处于选中状态，即表示已经启用。
 
-![Clash Mi 配置列表](https://image.ermao.net/images/blog/clashmi/20260305_103816-7c1edf.png)
+![Clash Mi 配置列表](/images/clashmi/profile-list.png)
 
 ---
 
@@ -123,7 +120,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 如果配置正确，系统会提示 VPN 连接成功，此时即可开始使用。
 
-![Clash Mi 开启连接](https://image.ermao.net/images/blog/clashmi/20260305_103836-d45527.png)
+![Clash Mi 开启连接](/images/clashmi/connect.png)
 
 ---
 

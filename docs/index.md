@@ -3,14 +3,14 @@ home: true
 pageClass: sellvpn-home-page
 title: 机场推荐、VPN、翻墙与加速器指南（2026）
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/09
+updateTime: 2026/12/10
 description: 按名称查找本站收录的机场，查看单家测评、订阅与节点地区资料。对比 25 家套餐的参考价格、流量和优惠条件，再按设备查阅客户端教程。
 tags:
   - 机场推荐
   - 机场优惠码
-  - VPN推荐
-  - 科学上网
-  - Clash教程
+  - VPN
+  - Clash
+  - 科学上网入门
 sitemap:
   changefreq: daily
   priority: 1.0
@@ -29,7 +29,7 @@ config:
       <figcaption>东亚网络线路示意</figcaption>
     </figure>
     <div class="sv-hero-copy">
-      <p class="sv-hero-meta"><strong>选购指南</strong><span>更新于 <time datetime="2026-12-09">2026.12.09</time></span></p>
+      <p class="sv-hero-meta"><strong>选购指南</strong><span>更新于 <time datetime="2026-12-10">2026.12.10</time></span></p>
       <h1 id="home-title">机场推荐与测评<span>VPN 使用指南</span></h1>
       <p class="sv-hero-description">按名称查找机场，查看套餐、节点测试记录与客户端配置教程。</p>
       <div class="sv-hero-actions">
@@ -100,9 +100,10 @@ config:
       <p>首次购买可先选月付或短周期，确认流量倍率和设备兼容性。完成付款前，以服务商结算页显示为准。</p>
       <ul class="sv-guide-list">
         <li><a href="/posts/airport-official-links-2026/"><strong>机场官网与注册入口</strong></a></li>
+        <li><a href="/status/"><strong>机场入口可用性监测</strong><span>最近检测与 30 天可用率</span></a></li>
         <li><a href="/posts/airport-risk-checklist-2026/"><strong>机场风险与购买清单</strong></a></li>
         <li><a href="/posts/airport-speed-test-method-2026/"><strong>如何测试延迟、丢包与晚高峰表现</strong></a></li>
-        <li><a href="/posts/airport-recommend-2026/"><strong>候选机场与自测指南</strong></a></li>
+        <li><a href="/posts/vpn-airport-ranking-2026/#先按需求选-不要先按名次买"><strong>按使用需求筛选机场套餐</strong></a></li>
       </ul>
     </section>
     <section class="sv-faq" aria-labelledby="faq-title">

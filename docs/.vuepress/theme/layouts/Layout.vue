@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { RouteLink, useRoute } from 'vuepress/client'
-import { Layout as PlumeLayout, useData } from 'vuepress-theme-plume/client'
-import { isTelegramSearchInvite } from '../../telegram-search-invite.mjs'
+import { Layout as PlumeLayout, useData, usePostsPageData } from 'vuepress-theme-plume/client'
+import VPContent from 'vuepress-theme-plume/components/VPContent.vue'
+import { getExternalHttpUrl, isAffiliateUrl } from '../../affiliate-hosts.mjs'
 import { airportReviewBrands } from '../airportReviewBrands'
 import SeoByline from '../components/SeoByline.vue'
 import SeoCollectionHeader from '../components/SeoCollectionHeader.vue'
 
 const route = useRoute()
+const { isPostsLayout } = usePostsPageData()
 const reviewBrand = computed(() => airportReviewBrands[route.path])
 const comparisonLink = computed(() => reviewBrand.value?.anchor
   ? `/posts/airport-subscription-clients-regions/#${reviewBrand.value.anchor}`
@@ -21,53 +23,17 @@ const outlineSide = computed(() => {
   return aside === 'left' ? 'left' : 'right'
 })
 
-const affiliateHrefFragments = [
-  '99ba.net',
-  'bianyuanjiediantttt.xyz',
-  'cocoduck.live',
-  'cpdd.one',
-  'edgenovaaff.com',
-  'fireflyaff.com',
-  'gcvipaff.cc',
-  'gntvipaff.cc',
-  'goflybit.com',
-  'gsyaff.com',
-  'hello-ssone.com',
-  'jichang.best',
-  'kuailiaff.com',
-  'speedworldaff.com',
-  'v2cvipaff.cc',
-  'vipaff.cc',
-  'worryfreeaff.com',
-  'xx-yun.com',
-  'xn--66tw07h.com',
-  'fb7777.shop',
-  '快车.com',
-]
-
 const applyExternalLinkPolicy = () => {
   if (typeof document === 'undefined') return
 
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.vp-layout a[href]')) {
     const href = link.getAttribute('href') || ''
-    if (!/^https?:\/\//i.test(href)) continue
-
-    let url: URL
-    try {
-      url = new URL(href)
-    } catch {
-      continue
-    }
-    if (/(?:^|\.)sellvpn\.net$/i.test(url.hostname)) continue
+    const url = getExternalHttpUrl(href)
+    if (!url) continue
 
     const relations = new Set(link.rel.toLowerCase().split(/\s+/).filter(Boolean))
-    const normalized = href.toLowerCase()
-    const affiliate = /[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)
-      || affiliateHrefFragments.some(fragment => normalized.includes(fragment))
-      || isTelegramSearchInvite(href)
-
     relations.add('noopener')
-    if (affiliate) {
+    if (isAffiliateUrl(url)) {
       relations.add('sponsored')
       relations.add('nofollow')
     } else {
@@ -144,8 +110,12 @@ onUnmounted(() => {
     <template #doc-meta-after>
       <SeoByline />
     </template>
-    <template #posts-top>
-      <SeoCollectionHeader />
+    <template v-if="isPostsLayout" #custom-content>
+      <VPContent role="main">
+        <template #posts-top>
+          <SeoCollectionHeader />
+        </template>
+      </VPContent>
     </template>
     <template #footer-content>
       <div class="sellvpn-footer-inner">

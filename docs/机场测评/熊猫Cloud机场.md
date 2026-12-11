@@ -6,8 +6,8 @@ updateTime: 2026/11/19
 permalink: /posts/pandacloud-review-2026/
 description: 熊猫Cloud 的 300GB 月付验券后显示 ¥5.40。对照 500GB 季付、600GB 月付和两款 365 天红包流量包，说明设备上限与一次性包的期限差异。
 tags:
-  - 熊猫Cloud
   - 机场测评
+  - 低价机场
   - 机场优惠码
 ---
 
@@ -39,3 +39,9 @@ tags:
 历史结算中，`88888` 给四款按月发放流量的套餐及 600GB 一次性包打九折。商家公告未列活动截止日，付款前应查看所选商品和周期对应的优惠金额。以 300GB 月付为例，当时的预览显示原价 ¥6、减免 ¥0.60，这次记录止于提交订单之前。
 
 订阅弹窗支持复制地址和扫码导入，按平台列出 Windows 的 Clash Verge、Android 的 V2rayNG、macOS 的 Surge、iOS 的 Shadowrocket 等选项。资料未验证这些客户端的实际连通率，也缺少能说明晚高峰速度的测量结果。[Shadowrocket 导入教程](/blog/shadowrocket/)
+
+## 同价位可对比
+
+比较 300GB 月付时，可以先看[九云聚财月付与地区节点的倍率记录](/posts/jiuyun-review-2026/)，算自己的常用节点能传多少。若三台设备共用，还可以对照[杏花云标准版的 500GB 额度和设备限制](/posts/xinghuayun-review-2026/)。
+
+[浏览全部机场测评](/reviews/)

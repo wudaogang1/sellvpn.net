@@ -1,12 +1,14 @@
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
+import { getLocalImageDimensions } from './local-image-dimensions.mjs'
 import { plumeTheme } from 'vuepress-theme-plume'
-import { isTelegramSearchInvite } from './telegram-search-invite.mjs'
+import { getExternalHttpUrl, isAffiliateUrl } from './affiliate-hosts.mjs'
 import { planExplorerMarkdown } from './planExplorerMarkdown'
 import { homeAirportDirectory } from './homeAirports'
+import { airportCatalogMarkdown } from '../../scripts/airport-catalog.mjs'
+import airportSnapshot from '../../data/airport-status/latest.json'
 
 const siteUrl = 'https://sellvpn.net'
-const siteHostPattern = /^https?:\/\/(?:www\.)?sellvpn\.net(?=[:/]|$)/i
 const siteName = 'Sell VPN'
 const siteDescription =
   'Sell VPN 按机场、VPN、翻墙和加速器四类需求，整理 2026 机场推荐、优惠信息、概念区别、风险提示、测评与客户端教程。'
@@ -28,8 +30,8 @@ const generatedPageSeo = new Map([
     '/blog/tags/',
     {
       heading: '按标签浏览文章',
-      title: '文章标签｜机场推荐、机场测评、科学上网与客户端教程',
-      description: 'Sell VPN 文章标签页，按机场推荐、机场优惠码、机场测评、科学上网、Clash教程、ChatGPT节点和流媒体解锁等标签浏览内容。',
+      title: '文章标签｜机场推荐、机场测评与客户端教程',
+      description: '按主题浏览 Sell VPN 文章。选套餐可查看机场测评、机场优惠码和低价机场，配置客户端可查看 Clash 和 Shadowrocket，按用途可查 ChatGPT 与流媒体解锁。',
     },
   ],
   [
@@ -37,7 +39,7 @@ const generatedPageSeo = new Map([
     {
       heading: '按分类浏览文章',
       title: '文章分类｜机场推荐、机场测评与科学上网教程',
-      description: '按类别查找 Sell VPN 的机场推荐、单家服务测评、科学上网和 AI 工具教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
+      description: '按类别查找 Sell VPN 的机场推荐、机场测评和科学上网教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
     },
   ],
   [
@@ -48,36 +50,6 @@ const generatedPageSeo = new Map([
       description: 'Sell VPN 文章归档页，按时间查看2026机场推荐、各大机场优惠码、机场测评、科学上网教程和客户端配置指南的更新记录。',
     },
   ],
-])
-const affiliateHrefFragments = [
-  '99ba.net',
-  'bianyuanjiediantttt.xyz',
-  'cocoduck.live',
-  'cpdd.one',
-  'edgenovaaff.com',
-  'fireflyaff.com',
-  'gcvipaff.cc',
-  'gntvipaff.cc',
-  'goflybit.com',
-  'gsyaff.com',
-  'hello-ssone.com',
-  'jichang.best',
-  'kuailiaff.com',
-  'speedworldaff.com',
-  'v2cvipaff.cc',
-  'vipaff.cc',
-  'worryfreeaff.com',
-  'xx-yun.com',
-  'fb7777.shop',
-  'xn--66tw07h.com',
-  '快车.com',
-]
-const knownRemoteImageDimensions = new Map([
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png', { width: 256, height: 256 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103743-3935fc.png', { width: 480, height: 651 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103809-b1ab1b.png', { width: 706, height: 480 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103816-7c1edf.png', { width: 854, height: 422 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103836-d45527.png', { width: 480, height: 543 }],
 ])
 
 const toISOString = (value: unknown): string => {
@@ -95,10 +67,12 @@ const toISOString = (value: unknown): string => {
 }
 
 const modifiedISOString = (page: {
+  path?: string
   frontmatter: Record<string, unknown>
   data?: { git?: { updatedTime?: unknown } }
 }): string =>
-  toISOString(page.frontmatter.updateTime)
+  (page.path === '/status/' ? airportSnapshot.checkedAt : '')
+  || toISOString(page.frontmatter.updateTime)
   || toISOString(page.data?.git?.updatedTime)
   || toISOString(page.frontmatter.date)
   || toISOString(page.frontmatter.createTime)
@@ -181,6 +155,7 @@ const breadcrumbJsonLd = (page: {
 const seoMarkdownPlugin = () => ({
   name: 'sellvpn-seo-markdown',
   extendsMarkdown: (md: any) => {
+    md.use(airportCatalogMarkdown)
     md.use(planExplorerMarkdown)
     const defaultLinkOpen = md.renderer.rules.link_open
       || ((tokens: any[], index: number, options: unknown, _env: unknown, self: any) => self.renderToken(tokens, index, options))
@@ -191,14 +166,11 @@ const seoMarkdownPlugin = () => ({
       const token = tokens[index]
       const href = String(token.attrGet('href') || '')
 
-      if (/^https?:\/\//i.test(href) && !siteHostPattern.test(href)) {
+      const url = getExternalHttpUrl(href)
+      if (url) {
         const relations = new Set(String(token.attrGet('rel') || '').split(/\s+/).filter(Boolean))
         relations.add('noopener')
-        const normalized = href.toLowerCase()
-        const affiliate = /[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)
-          || affiliateHrefFragments.some((fragment) => normalized.includes(fragment))
-          || isTelegramSearchInvite(href)
-        if (affiliate) {
+        if (isAffiliateUrl(url)) {
           relations.add('nofollow')
           relations.add('sponsored')
         } else {
@@ -214,7 +186,7 @@ const seoMarkdownPlugin = () => ({
     md.renderer.rules.image = (tokens: any[], index: number, options: unknown, env: unknown, self: any) => {
       const token = tokens[index]
       const src = String(token.attrGet('src') || '')
-      const remoteDimensions = knownRemoteImageDimensions.get(src)
+      const dimensions = getLocalImageDimensions(src)
       const frontmatterCover = String((env as { frontmatter?: { cover?: unknown } })?.frontmatter?.cover || '')
       const cover = /(?:^|\/)cover-[^/?#]+/i.test(src) || src === frontmatterCover
       token.attrSet('decoding', 'async')
@@ -222,12 +194,9 @@ const seoMarkdownPlugin = () => ({
       if (cover) {
         token.attrSet('fetchpriority', 'high')
       }
-      if (remoteDimensions) {
-        token.attrSet('width', String(remoteDimensions.width))
-        token.attrSet('height', String(remoteDimensions.height))
-      } else if (/(?:^|\/)cover-[^/?#]+/i.test(src)) {
-        token.attrSet('width', '1200')
-        token.attrSet('height', '675')
+      if (dimensions) {
+        if (!token.attrGet('width')) token.attrSet('width', String(dimensions.width))
+        if (!token.attrGet('height')) token.attrSet('height', String(dimensions.height))
       }
       return defaultImage(tokens, index, options, env, self)
     }
@@ -344,6 +313,7 @@ export default defineUserConfig({
 
     navbar: [
       { text: '机场对比', link: '/posts/vpn-airport-ranking-2026/' },
+      { text: '入口监测', link: '/status/' },
       { text: '测评目录', link: '/reviews/' },
       { text: '优惠码', link: '/posts/airport-coupon-table/' },
       {
@@ -457,6 +427,20 @@ export default defineUserConfig({
               : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
 
           head.unshift(['meta', { name: 'robots', content: robots }])
+
+          if (page.path === '/status/') {
+            head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Dataset',
+              '@id': `${siteUrl}/status/#dataset`,
+              url: `${siteUrl}/status/`,
+              name: page.frontmatter.title,
+              description: page.frontmatter.description,
+              dateModified: airportSnapshot.checkedAt,
+              creator: organization,
+              inLanguage: 'zh-CN',
+            })])
+          }
 
           if (page.path !== '/' && page.path !== '/404.html') {
             head.unshift([

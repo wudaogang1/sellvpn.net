@@ -1,0 +1,62 @@
+name: Airport entry monitor
+
+on:
+  schedule:
+    - cron: '0 2,14 * * *' # 10:00 and 22:00 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: airport-monitor-main
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check entries and commit observations
+        id: monitor
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          for attempt in 1 2 3; do
+            base=$(git rev-parse HEAD)
+            node scripts/check-airports.mjs
+            git add -- data/airport-status/
+            if git diff --cached --quiet; then
+              # A rerun can replay the deployment notification after a successful push.
+              if [[ "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then
+                echo 'deploy=true' >> "$GITHUB_OUTPUT"
+              fi
+              exit 0
+            fi
+            stamp=$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')
+            git commit -m "chore: 更新机场入口监测数据 $stamp"
+            if git push origin HEAD:refs/heads/main; then
+              echo 'deploy=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch origin main
+            new_base=$(git rev-parse FETCH_HEAD)
+            if [[ "$new_base" == "$base" || "$attempt" == 3 ]]; then exit 1; fi
+            # Recheck against the current catalog and history after a concurrent push.
+            git checkout --detach "$new_base"
+          done
+      - name: Trigger deploy for the updated main branch
+        if: steps.monitor.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=airport-status-updated

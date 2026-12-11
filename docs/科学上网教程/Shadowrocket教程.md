@@ -9,19 +9,9 @@ sitemap:
   changefreq: monthly
   priority: 0.78
 tags:
-  - Shadowrocket教程
-  - 小火箭
-  - iOS翻墙
-  - 科学上网
-  - 机场订阅
+  - Shadowrocket
+  - 客户端教程
 description: 在 iPhone 或 iPad 上用 Shadowrocket（小火箭）导入机场订阅，了解怎样选择 Subscribe、更新节点、验证连接和查看路由规则。遇到订阅为空、节点超时或单个 App 连不上时，按症状检查订阅、网络和配置。
-keywords:
-  - Shadowrocket教程
-  - 小火箭教程
-  - iPhone翻墙
-  - iOS翻墙
-  - 机场订阅导入
-  - 科学上网
 ---
 
 内容修订于 **2026年11月19日**。
@@ -33,6 +23,8 @@ keywords:
 ## 使用前准备
 
 截至 2026 年 11 月 19 日，Apple 美国商店列出的版本为 **2.2.93**，iPhone 要求 iOS 13.0 或更高版本。安装时核对开发者 **Shadow Launch Technology Limited** 和应用 ID **932747118**。购买 App 只包含客户端。要导入节点，还需要从自己的服务商或网络管理员取得订阅。如果商店显示无法下载，以自己账户所在商店的可用情况为准。[Apple App Store 产品页与开发者截图](https://apps.apple.com/us/app/shadowrocket/id932747118)
+
+如果当前商店搜不到小火箭，打算从美国 App Store 下载，可以先看[美区 Apple ID 注册步骤](/blog/us-apple-id-register/)。
 
 还没有订阅？可以先[对比机场套餐](/posts/vpn-airport-ranking-2026/)，购买前确认你选的那一档能否导入 Shadowrocket；有些套餐只能用服务商自己的 App。
 

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import type { Plugin } from 'vuepress/core'
 import { airportReviewBrands } from './theme/airportReviewBrands'
+import { airportCatalogFile } from '../../scripts/airport-catalog.mjs'
 
 export interface HomeAirport {
   name: string
@@ -21,36 +22,45 @@ const homepagePriority = [
   'provider-xiaoming',
 ]
 
-// Public invite links from the author's 2026-12-03 catalog where the review
-// directory has no entry or has a different referral code.
-const authorInvites: Record<string, string> = {
+// These subscription-only providers have no review in the monitoring catalog.
+const subscriptionOnlyInvites: Record<string, string> = {
   'provider-lingmao': 'https://wudaogang0.civetaff.com/#/?code=NE4tKXXZ',
   'provider-yinxingren': 'https://varnexa.invisibleaff.com/#/?code=MA6zCM0Y',
-  'provider-yunjiexian': 'https://wudaogang.yunjiexianaff.com/#/?code=nneZJij1',
 }
 
 function nameKey(name: string) {
   return name.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
 }
 
-function collectAirports(reviews: string, subscriptions: string): HomeAirport[] {
+interface CatalogAirport {
+  id: string
+  name: string
+  entryUrl: string
+  reviewPath: string
+}
+
+function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptions: string): HomeAirport[] {
   const airports: HomeAirport[] = []
   const byName = new Map<string, HomeAirport>()
   const byAnchor = new Map<string, HomeAirport>()
-
+  const groups = new Map<string, string>()
   for (const [, section] of reviews.matchAll(/<section\b[^>]*\bdata-review-group\b[^>]*>([\s\S]*?)<\/section>/g)) {
     const group = section.match(/^##\s+(.+?)(?:\s+\{#[^}]+\})?\s*$/m)?.[1]
-    for (const [row, name, reviewUrl] of section.matchAll(/^\|\s*\[([^\]]+)\]\((\/[^)\s]+)\)\s*\|[^\n]*/gm)) {
-      const brand = airportReviewBrands[reviewUrl]
-      const reviewInvite = row.match(/\|\s*\[邀请入口\]\((https?:\/\/[^)\s]+)\)\s*\|\s*$/)?.[1]
-      const inviteUrl = (brand?.anchor && authorInvites[brand.anchor]) || reviewInvite
-      const airport: HomeAirport = { name, reviewUrl, inviteUrl, group, logo: brand?.src }
-      airports.push(airport)
-      // Directory names may include a second name in parentheses.
-      const names = new Set([name, ...name.split(/[（）()]/), brand?.name].filter((value): value is string => Boolean(value)))
-      for (const alias of names) byName.set(nameKey(alias), airport)
-      if (brand?.anchor) byAnchor.set(brand.anchor, airport)
+    if (group) {
+      for (const [, id] of section.matchAll(/^\| @review\(([\w-]+)\) \|/gm)) groups.set(id, group)
     }
+  }
+  for (const { id, name, entryUrl, reviewPath } of catalog) {
+    const brand = airportReviewBrands[reviewPath]
+    const airport: HomeAirport = {
+      name, reviewUrl: reviewPath, inviteUrl: entryUrl,
+      group: groups.get(id) || '机场测评', logo: brand?.src,
+    }
+    airports.push(airport)
+    // Directory names may include a second name in parentheses.
+    const names = new Set([name, ...name.split(/[（）()]/), brand?.name].filter((value): value is string => Boolean(value)))
+    for (const alias of names) byName.set(nameKey(alias), airport)
+    if (brand?.anchor) byAnchor.set(brand.anchor, airport)
   }
 
   const permalink = subscriptions.match(/^permalink:[ \t]*(\/[^\s#]+)[ \t]*$/m)?.[1]
@@ -66,7 +76,7 @@ function collectAirports(reviews: string, subscriptions: string): HomeAirport[] 
       airport.logo ??= logo
       if (nameKey(airport.name) !== nameKey(name)) airport.aliases = [name]
     } else {
-      airports.push({ name, logo, inviteUrl: authorInvites[anchor], subscriptionUrl, group: '订阅与客户端资料' })
+      airports.push({ name, logo, inviteUrl: subscriptionOnlyInvites[anchor], subscriptionUrl, group: '订阅与客户端资料' })
     }
   }
   const featured = homepagePriority
@@ -82,9 +92,10 @@ export const homeAirportDirectory: Plugin = app => ({
     const sources = [
       app.dir.source('reviews.md'),
       app.dir.source('机场推荐/机场订阅客户端与地区.md'),
+      airportCatalogFile,
     ]
-    const [reviews, subscriptions] = await Promise.all(sources.map(file => readFile(file, 'utf8')))
-    page.data.homeAirports = collectAirports(reviews, subscriptions)
+    const [reviews, subscriptions, catalog] = await Promise.all(sources.map(file => readFile(file, 'utf8')))
+    page.data.homeAirports = collectAirports(JSON.parse(catalog), reviews, subscriptions)
     page.deps.push(...sources)
   },
 })

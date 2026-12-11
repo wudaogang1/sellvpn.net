@@ -9,12 +9,8 @@ sitemap:
   changefreq: weekly
   priority: 0.8
 tags:
-  - EdgenNova机场
-  - EdgenNova机场测评
-  - 边缘节点
-  - 机场推荐
-  - VPN推荐
-  - 科学上网
+  - 机场测评
+  - 机场优惠码
 description: EdgenNova（边缘节点）机场测评，整理 15 元体验月付、25 元 120GB 标准套餐、SE888 优惠码与官网入口，补充带日期的后台节点记录和客户端试用检查项。
 ---
 
@@ -22,7 +18,7 @@ description: EdgenNova（边缘节点）机场测评，整理 15 元体验月付
 
 ![EdgenNova机场测评封面：套餐价格、优惠码SE888、官网入口与购买建议](/cover-review-edgenova-2026.jpg)
 
-> **联盟披露：** 本文部分注册入口包含推广参数。你通过这些链接注册或购买后，本站可能获得佣金。佣金关系不构成性能背书；价格、优惠与服务状态请以商家结算页为准。
+> 通过文中的推广入口购买，本站可能获得佣金。[联盟披露](/affiliate-disclosure/)
 
 **EdgenNova机场** 是近期可以作为新增候选机场关注的一款科学上网服务。它更适合已经熟悉机场订阅、想对比不同线路表现，或者需要准备备用机场的用户。
 
@@ -304,3 +300,9 @@ EdgenNova 的定位更适合“候选”和“备用”这两个场景。它是�
 - [2026机场推荐排行榜](/posts/vpn-airport-ranking-2026/)
 - [2026机场官网入口汇总](/posts/airport-official-links-2026/)
 - [2026最新机场优惠码汇总](/posts/airport-coupon-table/)
+
+## 同价位可对比
+
+如果正纠结 50GB 体验小包够不够用，[速界的 50GB 试用与 120GB 极速版](/posts/sujie-review-2026/)也有这两档额度。第一次就需要更多流量时，可以对照[极速Cloud 的 200GB 新人体验与续购规则](/posts/jisucloud-review-2026/)，把第二个月的费用一起算进去。
+
+[机场测评目录](/reviews/)

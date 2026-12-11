@@ -7,11 +7,8 @@ permalink: /blog/us-apple-id-register/
 cover: /cover-us-apple-id-2026.jpg
 description: 注册美区 Apple ID 时，如何选择美国地区、验证邮箱和手机号、填写地址？本文还讲解在 App Store 下载免费应用时怎样检查是否有 None 付款选项，以及如何确认账号已进入美国商店。
 tags:
-  - 美区AppleID
-  - 美国AppleID
-  - AppleID注册
-  - iOS教程
-  - AppStore
+  - 客户端教程
+  - 避坑指南
 ---
 
 内容修订：**2026年8月5日**

@@ -11,11 +11,11 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   '/blog/tags/': {
     title: '按标签浏览文章',
-    description: '按机场推荐、VPN、科学上网、客户端、流媒体与 AI 工具等主题查找相关内容。',
+    description: '按机场测评、低价机场、流媒体解锁、客户端教程等标签查找文章。',
   },
   '/blog/categories/': {
     title: '按分类浏览文章',
-    description: '从机场推荐、机场测评、科学上网教程和 AI 工具教程四个内容分类进入对应专题。',
+    description: '按机场推荐、机场测评和科学上网教程浏览文章。',
   },
   '/blog/archives/': {
     title: '文章更新归档',

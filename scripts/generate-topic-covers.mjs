@@ -26,12 +26,6 @@ const covers = [
     colors: ['#334155', '#2563eb', '#14b8a6'],
   },
   {
-    file: 'cover-airport-test-2026.jpg',
-    title: '机场测速体验',
-    subtitle: '晚高峰 / 节点速度 / 真实使用',
-    colors: ['#4338ca', '#0891b2', '#22c55e'],
-  },
-  {
     file: 'cover-cheap-airport-2026.jpg',
     title: '便宜机场推荐',
     subtitle: '低价套餐 / 备用机场 / 短周期测试',

@@ -7,7 +7,7 @@ permalink: /posts/jisucloud-review-2026/
 description: 对照极速Cloud 新人体验、常规 1000GB 月付和一次性流量包，整理 ikds88 验券记录、标注设备数与重复购买时的余额问题。
 tags:
   - 机场测评
-  - 极速Cloud
+  - 机场优惠码
 ---
 
 极速Cloud 的 **¥15 新人体验**可以试一个月，额度 200GB，商品卡标注 2 台设备。体验结束后无法续购同一档。若准备持续月付，应按常规套餐做预算，最低一档为 **¥30/月、每月 1000GB**，标注 3 台设备。
@@ -41,3 +41,9 @@ tags:
 极速Cloud 的 6 月 9 日公告写可叠加购买，6 月 13 日知识库则称再次购买会把余额重置为新购额度。还有余量时，应先通过账户工单确认对当前套餐生效的规则。公告也提示，改买不同名称的套餐可能覆盖旧额度，不限时包和周期套餐不能同时购买。[极速Cloud 公告和知识库截图](https://jichangceshi.com/posts/jisucloud)
 
 订阅导入菜单支持复制或扫码，并按 iOS、Android、Windows 和 macOS 列出客户端。初次导入后可固定一个节点，在自己常用的时段测试连接、延迟和扣量。[Clash Mi 导入教程](/blog/clashmi/) · [机场测速方法](/posts/airport-speed-test-method-2026/)
+
+## 同价位可对比
+
+试用期里预计要传 200GB，可以对照[极速123 的 1200G 月付与 6 倍扣量换算](/posts/jisu123-review-2026/)。如果每个月都要几百 GB，比较[熊猫Cloud 的 300GB、600GB 月付档](/posts/pandacloud-review-2026/)时也要计入同时使用的设备数。
+
+[浏览全部机场测评](/reviews/)

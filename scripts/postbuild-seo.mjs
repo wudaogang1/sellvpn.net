@@ -1,12 +1,11 @@
 import fs from 'node:fs'
+import { getLocalImageDimensions } from '../docs/.vuepress/local-image-dimensions.mjs'
 import path from 'node:path'
 import { legacyRedirects } from './legacy-redirects.mjs'
-import { isTelegramSearchInvite } from '../docs/.vuepress/telegram-search-invite.mjs'
+import { getExternalHttpUrl, isAffiliateUrl } from '../docs/.vuepress/affiliate-hosts.mjs'
 
 const distDir = path.join(process.cwd(), 'docs', '.vuepress', 'dist')
-const publicDir = path.join(process.cwd(), 'docs', '.vuepress', 'public')
 const siteUrl = 'https://sellvpn.net'
-const siteHostPattern = /^https?:\/\/(?:www\.)?sellvpn\.net(?=[:/]|$)/i
 const siteDescription =
   'Sell VPN 整理 2026 最新机场推荐、VPN 推荐、机场测评、优惠信息、科学上网教程与购买风险提示。'
 const websiteRoutes = new Set(['/', '/blog/', '/blog/tags/', '/blog/categories/', '/blog/archives/'])
@@ -24,9 +23,9 @@ const pageSeoOverrides = new Map([
     '/blog/tags/',
     {
       heading: '按标签浏览文章',
-      title: '文章标签｜机场推荐、机场测评、科学上网与客户端教程 | Sell VPN',
+      title: '文章标签｜机场推荐、机场测评与客户端教程 | Sell VPN',
       description:
-        'Sell VPN 文章标签页，按机场推荐、机场优惠码、机场测评、科学上网、Clash教程、ChatGPT节点和流媒体解锁等标签浏览内容。',
+        '按主题浏览 Sell VPN 文章。选套餐可查看机场测评、机场优惠码和低价机场，配置客户端可查看 Clash 和 Shadowrocket，按用途可查 ChatGPT 与流媒体解锁。',
     },
   ],
   [
@@ -44,45 +43,11 @@ const pageSeoOverrides = new Map([
       heading: '按分类浏览文章',
       title: '文章分类｜机场推荐、机场测评与科学上网教程 | Sell VPN',
       description:
-        '按类别查找 Sell VPN 的机场推荐、单家服务测评、科学上网和 AI 工具教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
+        '按类别查找 Sell VPN 的机场推荐、机场测评和科学上网教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
     },
   ],
 ])
 
-const affiliateHostFragments = [
-  '99ba.net',
-  'bianyuanjiediantttt.xyz',
-  'cocoduck.live',
-  'cpdd.one',
-  'edgenovaaff.com',
-  'fireflyaff.com',
-  'gcvipaff.cc',
-  'gntvipaff.cc',
-  'goflybit.com',
-  'gsyaff.com',
-  'hello-ssone.com',
-  'jichang.best',
-  'kuailiaff.com',
-  'speedworldaff.com',
-  'v2cvipaff.cc',
-  'vipaff.cc',
-  'worryfreeaff.com',
-  'xx-yun.com',
-  'fb7777.shop',
-  'xn--66tw07h.com',
-  '快车.com',
-]
-const knownRemoteImageDimensions = new Map([
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png', { width: 256, height: 256 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103743-3935fc.png', { width: 480, height: 651 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103809-b1ab1b.png', { width: 706, height: 480 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103816-7c1edf.png', { width: 854, height: 422 }],
-  ['https://image.ermao.net/images/blog/clashmi/20260305_103836-d45527.png', { width: 480, height: 543 }],
-])
-const knownPriorityImages = new Set([
-  'https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png',
-])
-const imageSizeCache = new Map()
 
 const walk = (dir, predicate = () => true) => {
   const entries = []
@@ -100,27 +65,13 @@ const walk = (dir, predicate = () => true) => {
   return entries
 }
 
-const isAffiliateUrl = (href) => {
-  const normalized = href.toLowerCase()
-
-  if (/[?&#](?:aff|affid|affiliate|code|invite|invite_code|ref|referral|r)=/i.test(normalized)) return true
-  if (affiliateHostFragments.some((fragment) => normalized.includes(fragment))) return true
-  if (isTelegramSearchInvite(href)) return true
-
-  try {
-    const hostname = new URL(href).hostname.toLowerCase()
-    return affiliateHostFragments.some((fragment) => hostname === fragment || hostname.endsWith(`.${fragment}`))
-  } catch {
-    return false
-  }
-}
-
 const addLinkRelations = (tag) => {
   const href = tag.match(/\bhref="([^"]+)"/i)?.[1] || ''
 
-  if (!/^https?:\/\//i.test(href) || siteHostPattern.test(href)) return tag
+  const url = getExternalHttpUrl(href)
+  if (!url) return tag
 
-  const affiliate = isAffiliateUrl(href)
+  const affiliate = isAffiliateUrl(url)
   const values = new Set(['noopener'])
 
   if (/\brel="/i.test(tag)) {
@@ -144,113 +95,6 @@ const addLinkRelations = (tag) => {
   return tag.replace(/<a\b/i, `<a rel="${[...values].join(' ')}"`)
 }
 
-const getImageDimensionsFromBuffer = (buffer, extension) => {
-  if (extension === '.png' && buffer.length >= 24 && buffer.toString('ascii', 1, 4) === 'PNG') {
-    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) }
-  }
-
-  if ((extension === '.jpg' || extension === '.jpeg') && buffer.length >= 4) {
-    let offset = 2
-    const startOfFrameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf])
-
-    while (offset + 8 < buffer.length) {
-      if (buffer[offset] !== 0xff) {
-        offset += 1
-        continue
-      }
-
-      const marker = buffer[offset + 1]
-      if (marker === 0xd8 || marker === 0xd9) {
-        offset += 2
-        continue
-      }
-
-      const segmentLength = buffer.readUInt16BE(offset + 2)
-      if (segmentLength < 2 || offset + segmentLength + 2 > buffer.length) break
-      if (startOfFrameMarkers.has(marker)) {
-        return {
-          width: buffer.readUInt16BE(offset + 7),
-          height: buffer.readUInt16BE(offset + 5),
-        }
-      }
-      offset += segmentLength + 2
-    }
-  }
-
-  if (extension === '.gif' && buffer.length >= 10) {
-    return { width: buffer.readUInt16LE(6), height: buffer.readUInt16LE(8) }
-  }
-
-  if (extension === '.webp' && buffer.length >= 20
-    && buffer.toString('ascii', 0, 4) === 'RIFF'
-    && buffer.toString('ascii', 8, 12) === 'WEBP') {
-    const chunkType = buffer.toString('ascii', 12, 16)
-    const chunkSize = buffer.readUInt32LE(16)
-    if (chunkSize > buffer.length - 20) return null
-
-    if (chunkType === 'VP8X' && chunkSize >= 10) {
-      return { width: buffer.readUIntLE(24, 3) + 1, height: buffer.readUIntLE(27, 3) + 1 }
-    }
-
-    if (chunkType === 'VP8L' && chunkSize >= 5 && buffer[20] === 0x2f) {
-      const size = buffer.readUInt32LE(21)
-      return { width: (size & 0x3fff) + 1, height: ((size >>> 14) & 0x3fff) + 1 }
-    }
-
-    if (chunkType === 'VP8 ' && chunkSize >= 10 && buffer.readUIntLE(23, 3) === 0x2a019d) {
-      return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff }
-    }
-  }
-
-  if (extension === '.svg') {
-    const source = buffer.toString('utf8', 0, Math.min(buffer.length, 8192))
-    const viewBox = source.match(/\bviewBox=["']\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*["']/i)
-    const width = source.match(/\bwidth=["']([\d.]+)(?:px)?["']/i)?.[1]
-    const height = source.match(/\bheight=["']([\d.]+)(?:px)?["']/i)?.[1]
-    if (width && height) return { width: Math.round(Number(width)), height: Math.round(Number(height)) }
-    if (viewBox) return { width: Math.round(Number(viewBox[1])), height: Math.round(Number(viewBox[2])) }
-  }
-
-  return null
-}
-
-const getLocalImageDimensions = (src) => {
-  if (knownRemoteImageDimensions.has(src)) return knownRemoteImageDimensions.get(src)
-
-  let pathname = src
-
-  try {
-    if (/^https?:\/\//i.test(src)) {
-      const url = new URL(src)
-      if (!/(?:^|\.)sellvpn\.net$/i.test(url.hostname)) return null
-      pathname = url.pathname
-    }
-  } catch {
-    return null
-  }
-
-  if (!pathname.startsWith('/')) return null
-  pathname = decodeURIComponent(pathname.split(/[?#]/)[0])
-
-  const candidates = [
-    path.join(publicDir, pathname.slice(1)),
-    path.join(distDir, pathname.slice(1)),
-  ]
-
-  for (const candidate of candidates) {
-    const resolved = path.resolve(candidate)
-    if (!resolved.startsWith(`${path.resolve(publicDir)}${path.sep}`) && !resolved.startsWith(`${path.resolve(distDir)}${path.sep}`)) continue
-    if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) continue
-    if (imageSizeCache.has(resolved)) return imageSizeCache.get(resolved)
-
-    const dimensions = getImageDimensionsFromBuffer(fs.readFileSync(resolved), path.extname(resolved).toLowerCase())
-    imageSizeCache.set(resolved, dimensions)
-    return dimensions
-  }
-
-  return null
-}
-
 const setTagAttribute = (tag, name, value, overwrite = false) => {
   const pattern = new RegExp(`\\s${name}=(?:"[^"]*"|'[^']*')`, 'i')
   if (pattern.test(tag)) {
@@ -262,12 +106,11 @@ const setTagAttribute = (tag, name, value, overwrite = false) => {
 const removeTagAttribute = (tag, name) =>
   tag.replace(new RegExp(`\\s${name}=(?:"[^"]*"|'[^']*')`, 'gi'), '')
 
-const isPriorityImage = (src) =>
-  /(?:^|\/)cover-[^/?#]+/i.test(src) || knownPriorityImages.has(src)
+const isPriorityImage = (src) => /(?:^|\/)cover-[^/?#]+/i.test(src)
 
 const optimizeImageTag = (tag, priority = false) => {
   const src = tag.match(/\bsrc="([^"]+)"/i)?.[1] || ''
-  const dimensions = getLocalImageDimensions(src)
+  const dimensions = getLocalImageDimensions(src, distDir)
   const eager = priority || /sellvpn-logo\.svg/i.test(src)
   let result = setTagAttribute(tag, 'decoding', 'async')
   result = setTagAttribute(result, 'loading', eager ? 'eager' : 'lazy', true)
@@ -535,7 +378,7 @@ for (const file of walk(distDir, (item) => item.endsWith('.html'))) {
     const mimeType = imageMimeType(socialImage)
     if (mimeType) next = ensureMetaProperty(next, 'og:image:type', mimeType)
 
-    const dimensions = getLocalImageDimensions(socialImage)
+    const dimensions = getLocalImageDimensions(socialImage, distDir)
     if (dimensions) {
       next = ensureMetaProperty(next, 'og:image:width', dimensions.width)
       next = ensureMetaProperty(next, 'og:image:height', dimensions.height)
@@ -624,7 +467,7 @@ for (const [source, destination] of legacyRedirects) {
 <link rel="canonical" href="${canonical}">
 <title>文章已迁移 | Sell VPN</title>
 </head>
-<body><p>文章已迁移。<a href="${canonical}">打开新地址</a></p></body>
+<body><main><p>文章已迁移。<a href="${canonical}">打开新地址</a></p></main></body>
 </html>
 `)
 }

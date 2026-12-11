@@ -1,7 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { parse as parseHtml } from 'parse5'
+import { allowedTags, readMarkdownPage } from './content-tags.mjs'
+import { airportCatalogFile, expandAirportCatalogRows } from './airport-catalog.mjs'
 import { legacyRedirects } from './legacy-redirects.mjs'
-import { isTelegramSearchInvite } from '../docs/.vuepress/telegram-search-invite.mjs'
+import { getExternalHttpUrl, isAffiliateUrl } from '../docs/.vuepress/affiliate-hosts.mjs'
 
 const root = process.cwd()
 const docsDir = path.join(root, 'docs')
@@ -24,38 +27,18 @@ const generatedRouteHeadings = new Map([
   ['/blog/categories/', '按分类浏览文章'],
   ['/blog/archives/', '文章更新归档'],
 ])
-const expectedCategoryNames = ['机场推荐', '机场测评', '科学上网教程', 'AI工具教程']
+const expectedCategoryNames = ['机场推荐', '机场测评', '科学上网教程']
 const focusTopicRoutes = new Map([
   ['机场', '/posts/vpn-airport-ranking-2026/'],
   ['VPN', '/blog/vpn-vs-airport/'],
   ['翻墙', '/posts/jieshao/'],
   ['加速器', '/posts/accelerator-vpn-ladder-difference/'],
 ])
-const affiliateHostFragments = [
-  '99ba.net',
-  'bianyuanjiediantttt.xyz',
-  'cocoduck.live',
-  'cpdd.one',
-  'edgenovaaff.com',
-  'fb7777.shop',
-  'fireflyaff.com',
-  'gcvipaff.cc',
-  'gntvipaff.cc',
-  'goflybit.com',
-  'gsyaff.com',
-  'hello-ssone.com',
-  'jichang.best',
-  'kuailiaff.com',
-  'speedworldaff.com',
-  'v2cvipaff.cc',
-  'vipaff.cc',
-  'worryfreeaff.com',
-  'xx-yun.com',
-  'xn--66tw07h.com',
-]
 
 const issues = []
 const warnings = []
+
+if (allowedTags.length > 12) issues.push('Tag allowlist must contain at most 12 entries')
 
 const walk = (dir, predicate = () => true) => {
   if (!fs.existsSync(dir)) return []
@@ -78,23 +61,6 @@ const publicFiles = walk(publicDir).map(
   (file) => `/${path.relative(publicDir, file).replaceAll(path.sep, '/')}`,
 )
 const publicAssets = new Set(publicFiles)
-
-const parseFrontmatter = (content) => {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-  const raw = match?.[1] ?? ''
-  const data = {}
-
-  for (const line of raw.split(/\r?\n/)) {
-    const field = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/)
-    if (field) data[field[1]] = field[2].trim().replace(/^['"]|['"]$/g, '')
-  }
-
-  return {
-    data,
-    raw,
-    body: match ? content.slice(match[0].length) : content,
-  }
-}
 
 const normalizeRoute = (route) => {
   if (!route || route === '/') return route || ''
@@ -135,33 +101,14 @@ const normalizeHref = (href) =>
     .replace(/^<|>$/g, '')
     .replaceAll('&amp;', '&')
 
-const isAffiliateUrl = (href) => {
-  const normalized = normalizeHref(href)
-  if (!/^https?:\/\//i.test(normalized)) return false
-
-  try {
-    const url = new URL(normalized)
-    return (
-      isTelegramSearchInvite(normalized) ||
-      affiliateHostFragments.some(
-        (fragment) => url.hostname === fragment || url.hostname.endsWith(`.${fragment}`),
-      ) ||
-      /(?:^|[.-])(?:aff|affiliate|vipaff)(?:[.-]|$)/i.test(url.hostname) ||
-      /[?&#](?:aff|affiliate|affid|ref|referral|invite|invite_code|inviter|r|code)=/i.test(normalized) ||
-      /\/(?:register|signup)(?:[/?#]|$).*?[?&#](?:code|aff|ref|r)=/i.test(normalized)
-    )
-  } catch {
-    return false
-  }
-}
-
 const markdownLinkPattern = /(!?)\[([^\]]*)\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)/g
 const rawAnchorPattern = /<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>/gi
 
 const routeOwners = new Map()
 const pages = markdownFiles.map((file) => {
-  const content = fs.readFileSync(file, 'utf8')
-  const { data, body } = parseFrontmatter(content)
+  const { content: source, data, body: rawBody } = readMarkdownPage(file)
+  const body = expandAirportCatalogRows(rawBody)
+  const content = source.slice(0, source.length - rawBody.length) + body
   const rel = path.relative(root, file)
   const isHome = data.home === 'true' || file === path.join(docsDir, 'index.md')
   const route = isHome ? '/' : normalizeRoute(data.permalink)
@@ -262,6 +209,20 @@ for (const page of pages) {
   if (!isHome && !data.permalink) issues.push(`${rel}: missing permalink`)
   if (isArticle && !data.createTime && !data.date) {
     issues.push(`${rel}: article needs createTime or date`)
+  }
+  if (Object.hasOwn(data, 'keywords')) issues.push(`${rel}: remove the unused frontmatter keywords field`)
+  if (isArticle || Object.hasOwn(data, 'tags')) {
+    if (!Array.isArray(data.tags)) {
+      issues.push(`${rel}: tags must be a list`)
+    } else {
+      if (isArticle && (data.tags.length < 2 || data.tags.length > 5)) {
+        issues.push(`${rel}: articles need 2 to 5 tags`)
+      }
+      if (new Set(data.tags).size !== data.tags.length) issues.push(`${rel}: duplicate tags`)
+      for (const tag of data.tags) {
+        if (!allowedTags.includes(tag)) issues.push(`${rel}: tag outside the allowlist: ${JSON.stringify(tag)}`)
+      }
+    }
   }
   if (h1Count > 0) {
     issues.push(`${rel}: markdown body has ${h1Count} H1 heading(s); use H2+ under the page title`)
@@ -503,6 +464,9 @@ const renderInputs = [
   ),
   postbuildFile,
   path.join(root, 'scripts', 'legacy-redirects.mjs'),
+  path.join(root, 'scripts', 'airport-catalog.mjs'),
+  airportCatalogFile,
+  ...['latest.json', 'summary-30d.json', 'changelog.json'].map(file => path.join(root, 'data', 'airport-status', file)),
 ].filter((file) => fs.existsSync(file))
 const distIndex = path.join(distDir, 'index.html')
 const newestRenderInput = Math.max(...renderInputs.map((file) => fs.statSync(file).mtimeMs), 0)
@@ -547,6 +511,15 @@ const renderedRouteForFile = (file) => {
   if (rel === 'index.html') return '/'
   if (rel.endsWith('/index.html')) return `/${rel.replace(/\/index\.html$/, '/')}`
   return `/${rel}`
+}
+
+function countMainLandmarks(node) {
+  const attrs = node.attrs || []
+  if (attrs.some(({ name, value }) => name === 'hidden' || name === 'inert'
+    || (name === 'aria-hidden' && value.toLowerCase() === 'true'))) return 0
+  const role = attrs.find(attr => attr.name === 'role')?.value.trim().toLowerCase()
+  const main = role ? role === 'main' : node.tagName === 'main'
+  return (node.childNodes || []).reduce((count, child) => count + countMainLandmarks(child), Number(main))
 }
 
 const attributeValue = (tag, name) =>
@@ -637,6 +610,8 @@ if (distIsFresh) {
   for (const htmlFile of walk(distDir, (file) => file.endsWith('.html'))) {
     const route = renderedRouteForFile(htmlFile)
     const html = fs.readFileSync(htmlFile, 'utf8')
+    const mainCount = countMainLandmarks(parseHtml(html))
+    if (mainCount !== 1) issues.push(`${route}: expected one main landmark; found ${mainCount}`)
     if (legacyRedirects.has(route)) {
       const destination = `${siteUrl}${legacyRedirects.get(route)}`
       if (
@@ -833,15 +808,8 @@ if (distIsFresh) {
 
     for (const anchor of anchors) {
       const href = normalizeHref(anchor[2])
-      if (!/^https?:\/\//i.test(href)) continue
-
-      let url
-      try {
-        url = new URL(href)
-      } catch {
-        continue
-      }
-      if (siteHostPattern.test(url.hostname)) continue
+      const url = getExternalHttpUrl(href)
+      if (!url) continue
 
       const relValues = new Set(
         (anchor[0].match(/\brel\s*=\s*(["'])(.*?)\1/i)?.[2] || '')
@@ -850,7 +818,7 @@ if (distIsFresh) {
           .filter(Boolean),
       )
 
-      if (isAffiliateUrl(href)) {
+      if (isAffiliateUrl(url)) {
         const missing = ['sponsored', 'nofollow', 'noopener'].filter(
           (value) => !relValues.has(value),
         )
@@ -875,6 +843,19 @@ if (distIsFresh) {
             `${page.rel}: ordinary external link needs noopener: ${href}`,
           )
         }
+      }
+    }
+
+    if (page.route === '/status/') {
+      const catalog = JSON.parse(fs.readFileSync(airportCatalogFile, 'utf8'))
+      const latest = JSON.parse(fs.readFileSync(path.join(root, 'data/airport-status/latest.json'), 'utf8'))
+      const dataset = parseRenderedSchemas(html, page.rel).filter(schema => hasSchemaType(schema, 'Dataset'))
+      if (dataset.length !== 1 || dataset[0].dateModified !== latest.checkedAt) {
+        issues.push('/status/: expected one Dataset dated to the latest observation')
+      }
+      const rowIds = new Set([...html.matchAll(/<tr\b[^>]*>/gi)].map(match => attributeValue(match[0], 'id')))
+      for (const { id } of catalog) {
+        if (!rowIds.has(`airport-${id}`)) issues.push(`/status/: missing rendered row for ${id}`)
       }
     }
 

@@ -90,6 +90,16 @@ let globalRenderingChanged = false
 const changedPublicAssets = []
 
 for (const { status, file } of changes) {
+  const catalogChanged = file === 'data/airports.json' || file === 'scripts/airport-catalog.mjs'
+  const statusChanged = /^data\/airport-status\/(latest|summary-30d|changelog)\.json$/.test(file)
+  if (catalogChanged || statusChanged) {
+    const routes = catalogChanged ? ['/status/', '/', '/reviews/', '/posts/airport-official-links-2026/'] : ['/status/']
+    for (const route of routes) {
+      const url = urlFromRoute(route)
+      if (currentUrls.has(url)) urls.add(url)
+    }
+    continue
+  }
   if (file.endsWith('.md') && file.startsWith('docs/') && !file.includes('/.vuepress/')) {
     markdownChanged = true
 
