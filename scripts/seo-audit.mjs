@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { parse as parseHtml } from 'parse5'
+import { parse as parseHtml, serialize } from 'parse5'
 import { allowedTags, readMarkdownPage } from './content-tags.mjs'
 import { airportCatalogFile, expandAirportCatalogRows } from './airport-catalog.mjs'
 import { legacyRedirects } from './legacy-redirects.mjs'
@@ -522,6 +522,14 @@ function countMainLandmarks(node) {
   return (node.childNodes || []).reduce((count, child) => count + countMainLandmarks(child), Number(main))
 }
 
+// Template contents are inert until a script inserts them into the document.
+function* renderedElements(node) {
+  if (node.tagName) yield node
+  for (const child of node.childNodes || []) yield* renderedElements(child)
+}
+
+const domAttribute = (node, name) => node.attrs.find(attr => attr.name === name)?.value
+
 const attributeValue = (tag, name) =>
   tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2] || ''
 
@@ -556,7 +564,15 @@ const checkAirportSubscriptionLinks = (homeHtml) => {
     headings.set(id, plainText(title))
   }
 
-  const list = homeHtml.match(/<ul\b[^>]*\bid=["']airport-list["'][^>]*>([\s\S]*?)<\/ul>/i)?.[1] || ''
+  const elements = [...renderedElements(parseHtml(homeHtml))]
+  const directory = elements.find(node => node.tagName === 'ul' && domAttribute(node, 'id') === 'airport-list')
+  const list = directory ? serialize(directory) : ''
+  for (const control of ['input', 'select']) {
+    const field = elements.find(node => node.tagName === control && domAttribute(node, 'aria-controls') === 'airport-list')
+    if (!field || domAttribute(field, 'disabled') === undefined) {
+      issues.push(`homepage airport directory: expected a disabled ${control} before hydration`)
+    }
+  }
   const cards = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
   if (!cards.length) issues.push('homepage airport directory has no rendered cards')
   const linkedIds = new Set()
@@ -584,6 +600,9 @@ const checkAirportSubscriptionLinks = (homeHtml) => {
       issues.push(`homepage airport ${name}: subscription link points to ${sectionName}`)
     }
     linkedIds.add(id)
+  }
+  for (const id of headings.keys()) {
+    if (!linkedIds.has(id)) issues.push(`homepage airport directory: missing rendered card for #${id}`)
   }
 }
 
@@ -751,6 +770,13 @@ if (distIsFresh) {
       continue
     }
     const html = fs.readFileSync(htmlFile, 'utf8')
+    if (route === '/blog/') {
+      const postList = [...renderedElements(parseHtml(html))].find(node =>
+        domAttribute(node, 'class')?.split(/\s+/).includes('vp-post-list'))
+      const hasTitleLink = postList && [...renderedElements(postList)].some(node =>
+        node.tagName === 'a' && node.parentNode.tagName === 'h3' && routePaths.has(domAttribute(node, 'href')))
+      if (!hasTitleLink) issues.push('/blog/: article title links must be present in the initial HTML outside templates')
+    }
     if (!/<meta\s+property=["']og:type["']\s+content=["']website["']/i.test(html)) {
       issues.push(`${route}: generated aggregate page must use og:type=website`)
     }

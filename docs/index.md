@@ -19,6 +19,10 @@ config:
     containerClass: sv-home-container
 ---
 
+<script setup>
+import HomeAirportDirectory from '@source/.vuepress/theme/components/HomeAirportDirectory.vue'
+</script>
+
 <main class="sv-home">
   <section class="sv-hero" aria-labelledby="home-title">
     <figure class="sv-hero-figure">

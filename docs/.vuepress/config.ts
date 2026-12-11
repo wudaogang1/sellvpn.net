@@ -281,6 +281,9 @@ const generatedPageSeoPlugin = () => ({
 })
 
 export default defineUserConfig({
+  alias: app => ({
+    '@theme/VPBackToTop.vue': app.dir.source('.vuepress/theme/components/BackToTop.vue'),
+  }),
   lang: 'zh-CN',
   title: siteName,
   description: siteDescription,
@@ -308,6 +311,7 @@ export default defineUserConfig({
     tagText: '文章标签',
     archiveText: '文章归档',
     categoryText: '文章分类',
+    transition: { postList: false },
     footer: { message: '© Sell VPN' },
     contributors: false,
 

@@ -211,7 +211,4 @@ function clear() {
   .vp-doc .home-airports .airport-name { font-size: .91rem; }
   .vp-doc .home-airports .airport-info-links a { padding-block: 3px; }
 }
-@media (scripting: none) {
-  .airport-controls { display: none; }
-}
 </style>

@@ -54,6 +54,43 @@
   outline-offset: 3px;
 }
 
+@media (max-width: 768px) {
+  .vp-layout {
+    --sellvpn-back-to-top-size: 36px;
+    --sellvpn-back-to-top-right: calc(32px + env(safe-area-inset-right, 0px));
+    --sellvpn-back-to-top-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .vp-layout > .vp-content {
+    padding-bottom: calc(var(--sellvpn-back-to-top-bottom) + var(--sellvpn-back-to-top-size) + 12px);
+  }
+
+  .vp-layout > button.vp-back-to-top {
+    right: var(--sellvpn-back-to-top-right);
+    bottom: var(--sellvpn-back-to-top-bottom);
+    width: var(--sellvpn-back-to-top-size);
+    height: var(--sellvpn-back-to-top-size);
+  }
+
+  .vp-layout > button.vp-back-to-top .percent {
+    font-size: 10px;
+    line-height: var(--sellvpn-back-to-top-size);
+  }
+
+  .vp-layout > button.vp-back-to-top .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .vp-layout > button.vp-back-to-top svg circle {
+    r: 16px;
+  }
+
+  .vp-footer .sellvpn-footer-inner {
+    padding-right: calc(var(--sellvpn-back-to-top-right) + var(--sellvpn-back-to-top-size));
+  }
+}
+
 .vp-layout .vp-navbar {
   background-color: var(--vp-c-bg);
   box-shadow: 0 1px var(--sellvpn-c-line);
@@ -492,6 +529,12 @@
 
 .vp-posts .vp-post-list {
   gap: 0;
+}
+
+/* Plume also fades the whole list when switching between collection tabs. */
+.vp-post-list:is(.fade-slide-y-enter-from, .fade-slide-y-leave-to) {
+  opacity: 1;
+  transform: none;
 }
 
 .vp-post-list .vp-post-item {
