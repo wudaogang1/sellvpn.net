@@ -1,0 +1,23 @@
+/* Allow a long URL to wrap before reaching its nonbreaking final character and arrow. */
+.vp-layout .vp-external-link-icon:not(.no-icon),
+.vp-layout .vp-doc.external-link-icon-enabled :is(a[href*="://"], a[target="_blank"]):not(:is(.no-icon, svg a, :has(img, svg))),
+.vp-layout .external-arrow {
+  overflow-wrap: normal;
+  word-break: break-all;
+}
+
+/* Use an inline glyph so it participates in the link text's line-breaking algorithm. */
+.vp-layout .vp-external-link-icon:not(.no-icon)::after,
+.vp-layout .vp-doc.external-link-icon-enabled :is(a[href*="://"], a[target="_blank"]):not(:is(.no-icon, svg a, :has(img, svg)))::after,
+.vp-layout .external-arrow::after {
+  content: '\00a0↗' / '';
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  mask: none;
+  color: inherit;
+  font-size: .78em;
+  white-space: nowrap;
+}

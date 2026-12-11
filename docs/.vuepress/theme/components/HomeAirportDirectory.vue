@@ -2,9 +2,19 @@
 import { computed, onMounted, ref } from 'vue'
 import { RouteLink, usePageData } from 'vuepress/client'
 import type { HomeAirport } from '../../homeAirports'
+import BrandMark from './BrandMark.vue'
 
 const page = usePageData<{ homeAirports: HomeAirport[] }>()
-const airports = computed(() => page.value.homeAirports ?? [])
+const airports = computed(() => (page.value.homeAirports ?? []).map(airport => {
+  const parts = airport.name.match(/^(.+?)([（(])([^（）()]+)([）)])$/u)
+  return {
+    ...airport,
+    mainName: parts?.[1] ?? airport.name,
+    open: parts?.[2],
+    alias: parts?.[3],
+    close: parts?.[4],
+  }
+}))
 const query = ref('')
 const group = ref('')
 const ready = ref(false)
@@ -55,13 +65,19 @@ function clear() {
     <p class="airport-invite-note">点击机场名称可在新标签页打开邀请入口。通过邀请链接购买，本站可能获得佣金。<RouteLink to="/affiliate-disclosure/">联盟披露</RouteLink></p>
     <ul v-if="results.length" id="airport-list" class="airport-list" role="list">
       <li v-for="airport in results" :key="airport.reviewUrl || airport.subscriptionUrl" class="airport-item">
-        <span class="airport-mark" aria-hidden="true">
-          <img v-if="airport.logo" :src="airport.logo" :alt="airport.name + '标志'" width="36" height="36" loading="lazy" decoding="async">
-          <span v-else>{{ airport.name.charAt(0) }}</span>
-        </span>
+        <BrandMark :name="airport.name" :src="airport.logo" />
         <div class="airport-info">
-          <a v-if="airport.inviteUrl" class="airport-name no-icon" :href="airport.inviteUrl" target="_blank" rel="sponsored nofollow noopener" :aria-label="airport.name + '邀请入口（新标签页打开）'">{{ airport.name }} <span class="airport-external" aria-hidden="true">↗</span></a>
-          <RouteLink v-else class="airport-name" :to="airport.reviewUrl || airport.subscriptionUrl!" :aria-label="airport.name + '资料'">{{ airport.name }}</RouteLink>
+          <component
+            :is="airport.inviteUrl ? 'a' : RouteLink"
+            class="airport-name no-icon"
+            v-bind="airport.inviteUrl
+              ? { href: airport.inviteUrl, target: '_blank', rel: 'sponsored nofollow noopener' }
+              : { to: airport.reviewUrl || airport.subscriptionUrl }"
+            :aria-label="airport.name + (airport.inviteUrl ? '邀请入口（新标签页打开）' : '资料')"
+          >
+            <span :class="{ 'external-arrow': airport.inviteUrl && !airport.alias }">{{ airport.mainName }}</span>
+            <span v-if="airport.alias" class="airport-alias" :class="{ 'external-arrow': airport.inviteUrl }"><span class="alias-bracket">{{ airport.open }}</span>{{ airport.alias }}<span class="alias-bracket">{{ airport.close }}</span></span>
+          </component>
           <div class="airport-info-links">
             <RouteLink v-if="airport.reviewUrl && airport.inviteUrl" :to="airport.reviewUrl" :aria-label="airport.name + '站内测评'">测评</RouteLink>
             <RouteLink v-if="airport.subscriptionUrl && (airport.inviteUrl || airport.reviewUrl)" :to="airport.subscriptionUrl" :aria-label="airport.name + '订阅与节点地区'">订阅资料</RouteLink>
@@ -132,7 +148,8 @@ function clear() {
 }
 .vp-doc .home-airports .airport-item {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   min-width: 0;
   align-items: center;
   gap: 12px;
@@ -146,29 +163,14 @@ function clear() {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: -2px;
 }
-.airport-mark {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--sellvpn-c-line);
-  border-radius: 9px;
-  background: var(--sellvpn-c-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-}
-.airport-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 3px;
-  object-fit: contain;
-  border-radius: inherit;
-  background: white;
-}
-.airport-info { min-width: 0; }
+.airport-info { display: grid; grid-template-rows: 1fr auto; align-self: stretch; min-width: 0; }
 .vp-doc .home-airports .airport-name {
+  display: -webkit-box;
+  align-self: start;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   color: var(--sellvpn-c-ink);
   font-size: 1rem;
   font-weight: 680;
@@ -176,7 +178,6 @@ function clear() {
   overflow-wrap: anywhere;
 }
 .airport-name::before { position: absolute; inset: 0; content: ''; }
-.airport-external { color: var(--sellvpn-c-muted); font-size: .78em; }
 .airport-item:hover .airport-name, .airport-name:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .airport-info-links {
   flex-wrap: wrap;
@@ -206,9 +207,10 @@ function clear() {
   .airport-search { width: auto; flex: 1; }
   .airport-search input { font-size: 16px; }
   .airport-controls select { max-width: 45%; padding-inline: 6px; }
-  .vp-doc .home-airports .airport-item { align-items: flex-start; gap: 7px; padding: 12px 8px; }
-  .airport-mark { width: 26px; height: 26px; border-radius: 6px; }
+  .vp-doc .home-airports .airport-item { align-items: start; gap: 7px; padding: 12px 8px; }
   .vp-doc .home-airports .airport-name { font-size: .91rem; }
+  .airport-alias { display: block; color: var(--sellvpn-c-muted); font-size: .82em; font-weight: 500; }
+  .alias-bracket { display: none; }
   .vp-doc .home-airports .airport-info-links a { padding-block: 3px; }
 }
 </style>

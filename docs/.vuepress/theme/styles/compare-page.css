@@ -55,9 +55,7 @@
 }
 
 .sellvpn-comparison-page .vp-doc-container .vp-doc #plans {
-  padding-top: 0;
-  margin: clamp(20px, 2.4vw, 32px) 0 14px;
-  border-top: 0;
+  margin: clamp(40px, 4vw, 56px) 0 14px;
 }
 
 .sellvpn-comparison-page .comparison-reading {
@@ -68,9 +66,5 @@
 @media (max-width: 700px) {
   .sellvpn-comparison-page .vp-doc-meta p:has(.tag) {
     display: none;
-  }
-
-  .sellvpn-comparison-page .vp-doc-container .vp-doc #plans {
-    margin: 16px 0 10px;
   }
 }

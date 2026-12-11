@@ -5,7 +5,7 @@ export const airportCatalogFile = path.resolve('data/airports.json')
 
 // Markdown owns table order, groups and editorial notes. The ID selects the
 // name and both link targets from the same catalog used by the HTTP monitor.
-export function expandAirportCatalogRows(source) {
+export function expandAirportCatalogRows(source, reviewLabel = airport => airport.name) {
   if (!/^\| @(entry|review)\(/m.test(source)) return source
 
   const airports = JSON.parse(readFileSync(airportCatalogFile, 'utf8'))
@@ -17,7 +17,7 @@ export function expandAirportCatalogRows(source) {
       if (!airport) throw new Error(`Unknown airport ID in Markdown table: ${id}`)
       const { name, entryUrl, reviewPath } = airport
       if (first === 'review' && last === '@invite') {
-        return `| [${name}](${reviewPath}) | ${notes} | [邀请入口](${entryUrl}) |`
+        return `| [${reviewLabel(airport)}](${reviewPath}) | ${notes} | [邀请入口](${entryUrl}) |`
       }
       if (first === 'entry') {
         let review = `[${name}测评](${reviewPath})`
@@ -32,9 +32,14 @@ export function expandAirportCatalogRows(source) {
     })
 }
 
-export function airportCatalogMarkdown(md) {
+export function airportCatalogMarkdown(md, reviewBrands) {
+  const reviewLabel = reviewBrands && (({ name, reviewPath }) => {
+    const src = reviewBrands[reviewPath]?.src
+    const image = src ? ` src="${md.utils.escapeHtml(src)}"` : ''
+    return `<BrandMark name="${md.utils.escapeHtml(name)}"${image} />${name}`
+  })
   md.core.ruler.before('block', 'airport_catalog_rows', state => {
-    const expanded = expandAirportCatalogRows(state.src)
+    const expanded = expandAirportCatalogRows(state.src, reviewLabel)
     if (expanded === state.src) return
     state.src = expanded
     state.env.importedFiles ??= []

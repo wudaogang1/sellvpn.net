@@ -35,8 +35,9 @@
 }
 
 .sv-home p {
+  max-inline-size: 42.5rem;
   color: var(--sellvpn-c-muted);
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 /* One featured guide, with the existing network atlas filling the right side. */
@@ -145,7 +146,7 @@
   font-size: clamp(2.25rem, 4.35vw, 3.9rem);
   font-weight: 760;
   line-height: 1.14;
-  letter-spacing: -.04em;
+  letter-spacing: normal;
 }
 
 .sv-home h1 span {
@@ -316,7 +317,7 @@
 .sv-section,
 .sv-guide-grid,
 .sv-reference-grid {
-  margin-top: clamp(36px, 4.4vw, 64px);
+  margin-top: clamp(40px, 4.8vw, 72px);
 }
 
 .sv-section-heading {
@@ -328,11 +329,17 @@
 }
 
 .vp-doc .sv-home h2 {
+  padding-inline-start: .65em;
+  border-inline-start: 3px solid var(--vp-c-brand-1);
   color: var(--sellvpn-c-ink);
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
   font-weight: 720;
   line-height: 1.35;
-  letter-spacing: -.035em;
+  letter-spacing: normal;
+}
+
+.vp-doc .sv-home h3 {
+  letter-spacing: normal;
 }
 
 .vp-doc .sv-home .sv-text-link {

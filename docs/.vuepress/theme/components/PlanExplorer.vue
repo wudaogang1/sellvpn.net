@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { RouteLink } from 'vuepress/client'
 import type { ExplorerPlan } from '../../planExplorerMarkdown'
 import { airportReviewBrands } from '../airportReviewBrands'
+import BrandMark from './BrandMark.vue'
 
 const props = defineProps<{ plans: ExplorerPlan[] }>()
 const ready = ref(false)
@@ -131,7 +132,7 @@ function reset() {
       <details v-for="{ plan, brand, quote } in results" :key="plan.reviewUrl" class="pe-entry">
         <summary class="pe-columns">
           <span class="pe-provider">
-            <img v-if="brand" :src="brand.src" width="36" height="36" loading="lazy" decoding="async" alt="">
+            <BrandMark :name="brand?.name ?? plan.name" :src="brand?.src" />
             <strong>{{ plan.name }}</strong>
           </span>
           <span class="pe-quote">
@@ -153,7 +154,7 @@ function reset() {
           </dl>
           <div class="pe-links">
             <RouteLink class="pe-report" :to="plan.reviewUrl">{{ plan.reviewLabel === '查看详情' ? '阅读测评' : plan.reviewLabel }} <span aria-hidden="true">→</span></RouteLink>
-            <a :href="plan.inviteUrl" rel="sponsored nofollow noopener" target="_blank">站外邀请入口 <span aria-hidden="true">↗</span></a>
+            <a class="no-icon" :href="plan.inviteUrl" rel="sponsored nofollow noopener" target="_blank"><span class="external-arrow">站外邀请入口</span></a>
           </div>
         </div>
       </details>
@@ -249,7 +250,6 @@ function reset() {
 .pe-entry summary:hover, .pe-entry[open] { background: var(--vp-c-brand-soft); }
 .pe-entry:last-child, .pe-entry:last-child:not([open]) summary { border-radius: 0 0 12px 12px; }
 .pe-provider { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.pe-provider img { width: 36px; height: 36px; flex: none; object-fit: contain; padding: 3px; border: 1px solid var(--sellvpn-c-line); border-radius: 7px; background: white; }
 .pe-provider strong { font-size: 1rem; color: var(--sellvpn-c-ink); line-height: 1.4; }
 .pe-quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .pe-price { white-space: nowrap; color: var(--sellvpn-c-ink); font-variant-numeric: tabular-nums; }
@@ -302,7 +302,6 @@ function reset() {
     gap: 6px 8px;
   }
   .pe-provider { gap: 8px; }
-  .pe-provider img { width: 28px; height: 28px; }
   .pe-quote { grid-column: 1 / -1; grid-row: 2; gap: 2px 8px; }
   .pe-promo { grid-column: 2; grid-row: 1; }
   .pe-toggle { grid-column: 3; grid-row: 1; width: 18px; }

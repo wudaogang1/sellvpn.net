@@ -34,6 +34,7 @@ export const airportReviewBrands: Record<string, AirportReviewBrand> = {
   '/posts/sujie-review-2026/': { name: '速界', src: '/images/airport-logos/sujie.webp', anchor: 'provider-sujie' },
   '/posts/u1s1-review-2026/': { name: 'U1s1', src: '/images/airport-logos/u1s1.webp', anchor: 'provider-u1s1' },
   '/posts/wangjikuai-review-2026/': { name: '网际快车', src: '/kuaiche.png', anchor: 'provider-wangji-kuaiche' },
+  '/posts/weituyun/': { name: '唯兔云', src: '/weituyun.png', anchor: 'provider-weitu' },
   '/posts/wenlianyun-review-2026/': { name: '稳连云', src: '/images/airport-logos/wenlian.webp', anchor: 'provider-wenlian' },
   '/posts/wuyou-review-2026/': { name: '无忧链接', src: '/images/airport-logos/wuyou.webp', anchor: 'provider-wuyou' },
   '/posts/xiaomingcloud-review-2026/': { name: '小明Cloud', src: '/images/airport-logos/xiaoming.webp', anchor: 'provider-xiaoming' },

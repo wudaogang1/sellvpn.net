@@ -5,6 +5,7 @@
 }
 
 .vp-doc .table-scroll {
+  --table-shadow-opacity: 30%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--sellvpn-c-line);
@@ -13,8 +14,12 @@
   /* The opaque cover travels with the last column and conceals the shadow at the end. */
   background:
     linear-gradient(to left, var(--sellvpn-c-panel) 55%, transparent) right / 36px 100% no-repeat local,
-    linear-gradient(to left, color-mix(in srgb, var(--sellvpn-c-ink) 30%, transparent), transparent) right / 18px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--sellvpn-c-ink) var(--table-shadow-opacity), transparent), transparent) right / 18px 100% no-repeat scroll,
     var(--sellvpn-c-panel);
+}
+
+[data-theme="dark"] .vp-doc .table-scroll {
+  --table-shadow-opacity: 14%;
 }
 
 .vp-doc .table-scroll:focus-visible {

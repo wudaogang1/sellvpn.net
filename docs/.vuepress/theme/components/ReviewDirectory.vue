@@ -168,6 +168,10 @@ function clearSearch() {
 }
 
 .review-directory tbody td:first-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  vertical-align: middle;
   font-weight: 650;
 }
 

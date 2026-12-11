@@ -7,6 +7,7 @@ import { planExplorerMarkdown } from './planExplorerMarkdown'
 import { responsiveTables } from './responsiveTables'
 import { homeAirportDirectory } from './homeAirports'
 import { airportCatalogMarkdown } from '../../scripts/airport-catalog.mjs'
+import { airportReviewBrands } from './theme/airportReviewBrands'
 import airportSnapshot from '../../data/airport-status/latest.json'
 
 const siteUrl = 'https://sellvpn.net'
@@ -156,7 +157,7 @@ const breadcrumbJsonLd = (page: {
 const seoMarkdownPlugin = () => ({
   name: 'sellvpn-seo-markdown',
   extendsMarkdown: (md: any) => {
-    md.use(airportCatalogMarkdown)
+    md.use(airportCatalogMarkdown, airportReviewBrands)
     md.use(planExplorerMarkdown)
     md.use(responsiveTables)
     const defaultLinkOpen = md.renderer.rules.link_open
