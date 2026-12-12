@@ -1,3 +1,4 @@
+import { collections as pageSeoOverrides } from '../docs/.vuepress/collectionSeo.mjs'
 import fs from 'node:fs'
 import { getLocalImageDimensions } from '../docs/.vuepress/local-image-dimensions.mjs'
 import path from 'node:path'
@@ -9,45 +10,6 @@ const siteUrl = 'https://sellvpn.net'
 const siteDescription =
   'Sell VPN 整理 2026 最新机场推荐、VPN 推荐、机场测评、优惠信息、科学上网教程与购买风险提示。'
 const websiteRoutes = new Set(['/', '/blog/', '/blog/tags/', '/blog/categories/', '/blog/archives/'])
-const pageSeoOverrides = new Map([
-  [
-    '/blog/',
-    {
-      heading: '所有文章',
-      title: '所有文章｜2026机场推荐、机场测评与科学上网教程 | Sell VPN',
-      description:
-        'Sell VPN 所有文章列表，汇总2026最新机场推荐、各大机场优惠码、机场测评、VPN推荐、科学上网教程、Clash Mi与Shadowrocket配置指南。',
-    },
-  ],
-  [
-    '/blog/tags/',
-    {
-      heading: '按标签浏览文章',
-      title: '文章标签｜机场推荐、机场测评与客户端教程 | Sell VPN',
-      description:
-        '按主题浏览 Sell VPN 文章。选套餐可查看机场测评、机场优惠码和低价机场，配置客户端可查看 Clash 和 Shadowrocket，按用途可查 ChatGPT 与流媒体解锁。',
-    },
-  ],
-  [
-    '/blog/archives/',
-    {
-      heading: '文章更新归档',
-      title: '文章归档｜2026机场推荐与科学上网教程更新记录 | Sell VPN',
-      description:
-        'Sell VPN 文章归档页，按时间查看2026机场推荐、各大机场优惠码、机场测评、科学上网教程和客户端配置指南的更新记录。',
-    },
-  ],
-  [
-    '/blog/categories/',
-    {
-      heading: '按分类浏览文章',
-      title: '文章分类｜机场推荐、机场测评与科学上网教程 | Sell VPN',
-      description:
-        '按类别查找 Sell VPN 的机场推荐、机场测评和科学上网教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
-    },
-  ],
-])
-
 
 const walk = (dir, predicate = () => true) => {
   const entries = []
@@ -349,7 +311,7 @@ for (const file of walk(distDir, (item) => item.endsWith('.html'))) {
   const override = pageSeoOverrides.get(route)
 
   if (override) {
-    next = replaceTitle(next, override.title)
+    next = replaceTitle(next, override.title + ' | Sell VPN')
     next = upsertMetaName(next, 'description', override.description)
     next = upsertCollectionJsonLd(next, route, override)
   }

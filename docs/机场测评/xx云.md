@@ -43,6 +43,6 @@ XXYUN 的 100GB 初级套餐标价 **¥9.99/月**。机场测试在 **2026 年 1
 
 ## 同价位可对比
 
-想把月费控制在十元左右，可以比较[99 吧的 99GB 入门套餐](/posts/99ba-review-2026/)与 XXYUN 的 100GB 初级档。若用量不固定，再看[山水云的 100GB 月付和 128GB 福利包](/posts/shanshuiyun-review-2026/)，比较按月重置和跨月使用的成本。
+想把月费控制在十元左右，可以[筛选十元以内的月付档](/posts/vpn-airport-ranking-2026/?budget=under10#plans)。[99 吧的 99GB 报价](/posts/99ba-review-2026/)来自 3 月资料，现售容量和价格待确认。若用量不固定，再看[山水云的 100GB 月付和 128GB 福利包](/posts/shanshuiyun-review-2026/)，比较按月重置和跨月使用的成本。
 
 [机场测评目录](/reviews/)

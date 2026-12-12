@@ -163,7 +163,7 @@ cocoduck机场可以作为新手体验对象，但不建议首次直接购买长
 
 ## 推荐阅读
 
-- [2026年7月机场推荐排行榜](/posts/vpn-airport-ranking-2026/)
+- [按月费和流量比较其他套餐](/posts/vpn-airport-ranking-2026/#plans)
 - [2026年7月最新机场优惠码汇总](/posts/airport-coupon-table/)
 - [2026机场官网入口汇总](/posts/airport-official-links-2026/)
 - [Clash Mi 使用教程](/blog/clashmi/)

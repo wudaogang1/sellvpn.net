@@ -2,7 +2,7 @@
 title: ChatGPT unsupported country 排查
 createTime: 2026/07/18
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/10
+updateTime: 2026/12/12
 permalink: /posts/chatgpt-airport-ranking-2026/
 cover: /cover-chatgpt-airport-2026.jpg
 showAffiliateDisclosure: false
@@ -64,6 +64,18 @@ description: 遇到 ChatGPT 提示 unsupported country，先核对实际所在�
 
 查询状态时选对服务。ChatGPT 对话和 API 请求要分别查看对应的事件。状态页没有公告时，仍可以提交自己账号遇到的持续故障。[OpenAI 常见错误排查](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages) · [OpenAI 服务状态](https://status.openai.com/)
 
+## 恢复后，怎样确认常用任务正常？ {#task-check}
+
+已确认实际所在地受支持且地区提示消失后，用平时的设备和网络复查一次。只测自己会用的功能。记录时写明时间、时区和错误原文，避免把账号信息放进截图。
+
+| 你要做的事 | 怎样复查 | 哪一步还有问题 |
+| --- | --- | --- |
+| 浏览器登录 | 用原登录方式进入账号，刷新一次页面 | 若又跳回登录页，记录跳转位置并检查浏览器会话 |
+| 日常对话 | 新建对话，请它把 15 分钟换算成秒，再追问 30 分钟的结果 | 若中途停止，记下哪一轮失败、是否出现连接提示 |
+| 自己的应用调用 API | 在原应用里重试一次不含敏感信息的简单请求 | 若仍返回 403，按 [API 报错排查](#api-403)核对实际请求来源和错误内容 |
+
+如果网页能对话而应用仍报错，分别保留这两次结果。两端的请求可能来自不同网络，排查时应向支持人员说明失败的是哪一端。
+
 ## 常见问题
 
 ### 测评里写“OpenAI 可用”，为什么我仍会报错？ {#怎么看机场的-chatgpt-测试记录}
@@ -85,5 +97,6 @@ XXYUN 的另一份用户截图中，工具检测了 42 条地区线路，37 条�
 - [VPN 和机场有什么区别，各自适合哪些用途](/blog/vpn-vs-airport/)
 - [怎样记录节点在不同时段的测速结果](/posts/airport-speed-test-method-2026/)
 - [如何挑选机场，核对套餐和连接需求](/article/jeslp91s/)
+- [怎样看不同网络的测速样本及其局限](/posts/vpn-airport-ranking-2026/#samples)
 
 本站部分测评含推广入口，详情见[联盟披露](/affiliate-disclosure/)。

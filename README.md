@@ -11,6 +11,10 @@ pnpm install --frozen-lockfile
 pnpm run docs:dev
 ```
 
+## 本地设计检查
+
+仓库保留 Codex 的 Impeccable 检查配置。新机器需要在仓库根目录运行 `impeccable install --project --providers=codex` 安装项目技能。重新加载 Codex 设置后，在 `/hooks` 中查看并确认项目钩子。可用 `.agents/skills/impeccable/scripts/impeccable doctor --json` 检查配置。技能文件和个人授权只保存在本地。未安装技能时，钩子会跳过检查，网站仍可正常构建。
+
 ## 构建与审计
 
 ```sh
@@ -37,6 +41,13 @@ pnpm run test:e2e
 | `node scripts/unused-public-assets.mjs` | 构建后核对源文件和产物，列出未引用的静态资源及体积 |
 
 合并或删除页面时，把旧地址与目标地址加入 `scripts/legacy-redirects.mjs`，并更新站内链接。推送到 `main` 会触发 GitHub Actions，构建、SEO 审计和 Playwright 回归测试全部通过后才发布到 `gh-pages`。Cloudflare Pages 读取产物根目录的 `_headers`，对 `/assets/` 下带内容指纹的文件使用一年缓存。
+
+## 维护机场推荐和套餐对比
+
+1. 在 `docs/机场推荐/2026-07-21-15家机场横向对照.md` 的首张表中，每家只选一个默认档。用 `@entry(id)` 和 `@review` 引用名录。要指向单评内的小节，末列写 `[说明](@review#锚点)`。保留原有 ID，便于继续引用 `#plan-id`。
+2. 在 `docs/.vuepress/planFacts.ts` 按同一 ID 维护首个报价、周期、额度、资料日期及限制。在同文件的 trafficPacks 单列该品牌额外的一次性包。优惠状态对应同一档的订单。只在明确有该档记录时填写倍率和设备数。缺少周期的历史报价不参与比价。构建会核对表格的首个价格、周期、流量和优惠码有无。
+3. 首页和主文的订阅筛选读取 `docs/机场推荐/机场订阅客户端与地区.md`。保留四个 `subscription-group-N` 分组、单家 `provider-*` 小节和 `by-region` 下各地区的链接。具体客户端记录见 `docs/.vuepress/clientEvidence.ts`，只列有明确配置或导入入口的记录。新别名可在 `docs/.vuepress/theme/airportReviewBrands.ts` 里指定锚点。
+4. 数量或结论变动时同步修改导语、相关专题和 `tests/e2e/` 的预期名单。运行构建、SEO 审计和浏览器测试。抽查筛选结果、导出的 CSV 以及一条单档链接。价格资料日期独立于文章修订日和入口检测日。
 
 ## 机场入口监测
 

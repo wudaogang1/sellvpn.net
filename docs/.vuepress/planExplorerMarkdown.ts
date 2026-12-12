@@ -1,8 +1,20 @@
 import type { Markdown } from 'vuepress/markdown'
+import catalog from '../../data/airports.json'
+import latest from '../../data/airport-status/latest.json'
+import summary from '../../data/airport-status/summary-30d.json'
+import { planFacts, type PlanFact } from './planFacts'
 
 type Token = ReturnType<Markdown['parse']>[number]
 
 export interface ExplorerPlan {
+  id: string
+  fact: PlanFact
+  monitor?: {
+    source: string
+    checkedAt: string
+    available: boolean
+    history?: string
+  }
   name: string
   inviteUrl: string
   reviewUrl: string
@@ -20,22 +32,47 @@ function cellText(cell: Token): string {
   return (cell.children || []).map(child => child.content).join('')
 }
 
-function readPlan(cells: Token[]): ExplorerPlan | undefined {
-  if (cells.length !== planHeaders.length) return
+function readPlan(cells: Token[]): ExplorerPlan {
+  if (cells.length !== planHeaders.length) throw new Error('套餐表缺少字段')
 
   const [provider, coupon, price, features, evidence, review] = cells
   const inviteUrl = provider.children?.find(child => child.type === 'link_open')?.attrGet('href')
   const reviewUrl = review.children?.find(child => child.type === 'link_open')?.attrGet('href')
-  if (!inviteUrl || !reviewUrl) return
+  const airport = catalog.find(item => item.reviewPath === reviewUrl?.split('#')[0])
+  if (!airport || !inviteUrl || !reviewUrl || inviteUrl !== airport.entryUrl)
+    throw new Error('套餐入口或测评与目录不一致 ' + cellText(provider))
+
+  const { id } = airport
+  const fact = planFacts[id]
+  // Only the first quote is comparable. A later amount may describe an upgrade or a coupon.
+  const priceText = cellText(price)
+  const quote = priceText.match(/[¥￥]\s*([\d.]+)\s*\/\s*(月|[\d.]+\s*GB)/i)
+  const quota = priceText.match(/(\d+)\s*G(?:B)?/i)
+  const couponCode = coupon.children?.find(child => child.type === 'code_inline')?.content || ''
+  if (!fact || fact.price !== (quote?.[1] ?? null) || fact.gb !== (quota ? Number(quota[1]) : null)
+    || fact.cycle !== (!quote ? 'unknown' : quote[2] === '月' ? 'monthly' : 'once')
+    || (fact.couponState === 'none') !== !couponCode)
+    throw new Error('请同步套餐表与 planFacts.ts 中的报价、流量及验券资料 ' + id)
+
+  const observation = latest.results.find(row => row.id === id && row.entryUrl === inviteUrl)
+  const counts = summary.asOf === latest.checkedAt && summary.results.find(row => row.id === id)
 
   return {
+    id,
+    fact,
+    monitor: observation ? {
+      source: latest.source === 'github-actions' ? 'GitHub Actions' : '本地检测',
+      checkedAt: observation.checkedAt.slice(0, 16).replace('T', ' ') + ' UTC',
+      available: observation.available,
+      history: counts && counts.checks ? counts.availableChecks + ' / ' + counts.checks : undefined,
+    } : undefined,
     name: cellText(provider),
     inviteUrl,
     reviewUrl,
-    reviewLabel: cellText(review),
+    reviewLabel: reviewUrl.includes('#') ? cellText(review) : '阅读测评',
     coupon: cellText(coupon),
-    couponCode: coupon.children?.find(child => child.type === 'code_inline')?.content || '',
-    priceText: cellText(price),
+    couponCode,
+    priceText,
     features: cellText(features),
     evidence: cellText(evidence),
   }
@@ -47,7 +84,7 @@ export function planExplorerMarkdown(md: Markdown): void {
 
     const tokens = state.tokens
     const label = tokens.findIndex((token, i) => token.content === planHeaders[0] && tokens[i - 1]?.type === 'th_open')
-    if (label < 0) return
+    if (label < 0) throw new Error('缺少套餐对照表')
 
     const start = tokens.slice(0, label).findLastIndex(token => token.type === 'table_open')
     const end = tokens.findIndex((token, i) => i > label && token.type === 'table_close')
@@ -62,9 +99,11 @@ export function planExplorerMarkdown(md: Markdown): void {
     }
 
     const [headers, ...data] = rows
-    if (headers?.length !== planHeaders.length || !headers.every((cell, i) => cell.content === planHeaders[i])) return
+    if (headers?.length !== planHeaders.length || !headers.every((cell, i) => cell.content === planHeaders[i]))
+      throw new Error('请核对套餐表表头')
     const plans = data.map(readPlan)
-    if (!plans.length || plans.some(plan => !plan)) return
+    if (!plans.length || new Set(plans.map(p => p.id)).size !== plans.length)
+      throw new Error('套餐表为空或包含重复服务商')
 
     const component = new state.Token('html_block', '', 0)
     component.content = `<PlanExplorer :plans="${md.utils.escapeHtml(JSON.stringify(plans))}" />\n`

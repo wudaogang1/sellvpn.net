@@ -291,7 +291,7 @@ A：安卓推荐 Clash，iOS 推荐 Clash MI或 Shadowrocket。
 
 如果你想查看更多机场推荐：
 
-- [2026机场推荐排行榜](/posts/vpn-airport-ranking-2026/)  
+- [月付套餐与不限时流量包对比](/posts/vpn-airport-ranking-2026/)
 
 ---
 

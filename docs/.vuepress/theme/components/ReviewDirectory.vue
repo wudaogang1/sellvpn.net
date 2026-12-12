@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
+import { normalizeAirportQuery } from '../../airportSearch'
 
 const query = ref('')
 const searchInput = ref<HTMLInputElement>()
 const directory = ref<HTMLElement>()
 const matches = ref(0)
 
-const normalize = (name: string) => name.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
-const term = computed(() => normalize(query.value))
+const term = computed(() => normalizeAirportQuery(query.value))
 
 // The Markdown tables are the directory's single source of names and links.
 watchEffect(() => {
@@ -19,7 +19,7 @@ watchEffect(() => {
     let groupCount = 0
     for (const row of section.querySelectorAll<HTMLTableRowElement>('tbody tr')) {
       const name = row.cells[0]?.textContent || ''
-      const visible = normalize(name).includes(term.value)
+      const visible = normalizeAirportQuery(name).includes(term.value)
       row.hidden = !visible
       if (visible) groupCount++
     }

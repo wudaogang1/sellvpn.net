@@ -121,10 +121,10 @@ VPN 是 Virtual Private Network 的缩写，中文是“虚拟专用网络”。
 
 ## 推荐阅读
 
-- [2026机场推荐与VPN推荐排行榜](/posts/vpn-airport-ranking-2026/)
+- [机场推荐与对比 · 月付和按量包怎么选](/posts/vpn-airport-ranking-2026/)
 - [各大机场优惠码汇总](/posts/airport-coupon-table/)
 - [2026便宜机场推荐与低价VPN](/posts/cheap-airport-ranking-2026/)
-- [使用 ChatGPT 时怎样排查网络故障](/posts/chatgpt-airport-ranking-2026/)
+- [ChatGPT 提示 unsupported country 怎么办](/posts/chatgpt-airport-ranking-2026/#unsupported-country)
 - [2026流媒体机场推荐与VPN节点选择](/posts/streaming-airport-ranking-2026/)
 - [机场测速怎么测才准确？](/posts/airport-speed-test-method-2026/)
 - [机场防跑路与避坑指南](/posts/airport-risk-checklist-2026/)

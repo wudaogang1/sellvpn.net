@@ -6,5 +6,11 @@ docs/.vuepress/.temp
 docs/.vuepress/dist
 /test-results/
 
+# Impeccable stores its installed skill, local consent and transient state here.
+/.agents/skills/impeccable/
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
+/.impeccable/hook.pending.json
+
 .DS_Store
 *.log

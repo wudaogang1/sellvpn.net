@@ -1,10 +1,10 @@
 ---
 home: true
 pageClass: sellvpn-home-page
-title: 机场推荐、VPN、翻墙与加速器指南（2026）
+title: 机场测评与订阅指南｜VPN 和客户端教程
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/10
-description: 按名称查找本站收录的机场，查看单家测评、订阅与节点地区资料。对比 25 家套餐的参考价格、流量和优惠条件，再按设备查阅客户端教程。
+updateTime: 2026/12/12
+description: 在 Sell VPN 按名称和订阅方式查找 40 家机场的客户端与节点地区资料。首次选购可对比 25 家套餐的月费、流量和设备限制，查看测速样本与官网入口监测记录。
 tags:
   - 机场推荐
   - 机场优惠码
@@ -33,13 +33,18 @@ import HomeAirportDirectory from '@source/.vuepress/theme/components/HomeAirport
       <figcaption>东亚网络线路示意</figcaption>
     </figure>
     <div class="sv-hero-copy">
-      <p class="sv-hero-meta"><strong>选购指南</strong><span>更新于 <time datetime="2026-12-10">2026.12.10</time></span></p>
-      <h1 id="home-title">机场推荐与测评<span>VPN 使用指南</span></h1>
-      <p class="sv-hero-description">按名称查找机场，查看套餐、节点测试记录与客户端配置教程。</p>
+      <h1 id="home-title">机场测评与<span>订阅指南</span></h1>
+      <p class="sv-hero-description">第一次选机场？先比较 25 家的套餐价格、流量和设备限制。已经在用 Clash 或小火箭，还要看能否导入订阅。</p>
       <div class="sv-hero-actions">
-        <a class="sv-button" href="#airports">浏览全部机场 <span aria-hidden="true">↓</span></a>
-        <a class="sv-hero-link" href="/posts/vpn-airport-ranking-2026/">对比 25 家套餐 <span aria-hidden="true">→</span></a>
+        <a class="sv-button" href="/posts/vpn-airport-ranking-2026/">机场推荐与套餐对比 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="sv-hero-link" href="#airports">查单家测评 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
       </div>
+      <nav class="sv-plan-links" aria-label="按需求对比套餐">
+        <a href="/posts/vpn-airport-ranking-2026/?budget=under10#plans">月付 10 元以内</a>
+        <a href="/posts/vpn-airport-ranking-2026/?budget=traffic#plans">按量付费</a>
+        <a href="/posts/vpn-airport-ranking-2026/?client=supported#plans">通用订阅</a>
+        <a href="/posts/vpn-airport-ranking-2026/#samples">测速样本</a>
+      </nav>
     </div>
   </section>
   <nav class="sv-shortcuts" id="need-title" aria-label="快速入口">
@@ -59,7 +64,7 @@ import HomeAirportDirectory from '@source/.vuepress/theme/components/HomeAirport
   <HomeAirportDirectory />
   <section class="sv-section" aria-labelledby="topic-title">
     <div class="sv-section-heading">
-      <h2 id="topic-title">按使用场景选机场</h2>
+      <h2 id="topic-title">选购与使用指南</h2>
       <a class="sv-text-link" href="/blog/">全部文章 <span aria-hidden="true">→</span></a>
     </div>
     <div class="sv-topic-grid">
@@ -69,11 +74,11 @@ import HomeAirportDirectory from '@source/.vuepress/theme/components/HomeAirport
       </a>
       <a class="sv-topic-card" href="/posts/chatgpt-airport-ranking-2026/">
         <svg class="sv-topic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg>
-        <div class="sv-topic-copy"><h3>ChatGPT 连接测试</h3><p>查可用地区，排查登录问题。</p></div>
+        <div class="sv-topic-copy"><h3>ChatGPT 地区报错排查</h3><p>核对支持地区，排查登录和 API 报错。</p></div>
       </a>
       <a class="sv-topic-card" href="/posts/streaming-airport-ranking-2026/">
         <svg class="sv-topic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
-        <div class="sv-topic-copy"><h3>流媒体机场推荐</h3><p>查看 Netflix 和 YouTube 播放体验。</p></div>
+        <div class="sv-topic-copy"><h3>流媒体播放测试</h3><p>检查 Netflix 片库和 YouTube 播放流畅度。</p></div>
       </a>
     </div>
   </section>

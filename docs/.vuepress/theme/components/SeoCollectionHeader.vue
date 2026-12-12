@@ -1,29 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouteLink, useRoute } from 'vuepress/client'
+import { collections } from '../../collectionSeo.mjs'
 
 const route = useRoute()
 
-const pages: Record<string, { title: string; description: string }> = {
-  '/blog/': {
-    title: '所有文章',
-    description: '查找机场测评、选购指南和客户端教程，也可以按分类、标签或发布日期浏览。',
-  },
-  '/blog/tags/': {
-    title: '按标签浏览文章',
-    description: '按机场测评、低价机场、流媒体解锁、客户端教程等标签查找文章。',
-  },
-  '/blog/categories/': {
-    title: '按分类浏览文章',
-    description: '按机场推荐、机场测评和科学上网教程浏览文章。',
-  },
-  '/blog/archives/': {
-    title: '文章更新归档',
-    description: '按首次发布日期查看文章。每篇文章的核对日期见正文开头。',
-  },
-}
-
-const content = computed(() => pages[route.path])
+const content = computed(() => collections.get(route.path))
 const sections = [
   { path: '/blog/', label: '全部文章' },
   { path: '/reviews/', label: '机场测评' },
@@ -36,8 +18,9 @@ const sections = [
 <template>
   <div v-if="content" class="seo-collection-header">
     <header>
-      <h1>{{ content.title }}</h1>
-      <p>{{ content.description }}</p>
+      <h1>{{ content.heading }}</h1>
+      <p v-if="route.path === '/blog/'">第一次选购？先看 <RouteLink to="/posts/vpn-airport-ranking-2026/">机场推荐与套餐对比</RouteLink>，按预算、流量和客户端筛选。</p>
+      <p v-else>{{ content.description }}</p>
     </header>
     <nav aria-label="文章索引">
       <RouteLink
@@ -68,7 +51,7 @@ const sections = [
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 750;
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   color: var(--sellvpn-c-ink);
 }
 
@@ -78,6 +61,8 @@ const sections = [
   line-height: 1.75;
   color: var(--sellvpn-c-muted);
 }
+
+.seo-collection-header p a { color: var(--vp-c-brand-1); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 
 .seo-collection-header nav {
   display: flex;

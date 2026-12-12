@@ -2,7 +2,7 @@
 title: EdgenNova（边缘节点）机场测评 2026：套餐、节点与 SE888 优惠码
 createTime: 2026/07/18
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/09
+updateTime: 2026/12/12
 permalink: /posts/edgenova-review-2026/
 cover: /cover-review-edgenova-2026.jpg
 sitemap:
@@ -20,7 +20,7 @@ description: EdgenNova（边缘节点）机场测评，整理 15 元体验月付
 
 > 通过文中的推广入口购买，本站可能获得佣金。[联盟披露](/affiliate-disclosure/)
 
-**EdgenNova机场** 是近期可以作为新增候选机场关注的一款科学上网服务。它更适合已经熟悉机场订阅、想对比不同线路表现，或者需要准备备用机场的用户。
+**已经在用 Clash 或小火箭？** 12 月 9 日核对的 EdgenNova 仪表板有客户端下载，未见通用订阅导出入口。需要继续使用现有客户端时，请先确认所选档位能否导出，也可[比较有第三方订阅记录的其他套餐](/posts/vpn-airport-ranking-2026/?client=supported#plans)。
 
 - 官网入口：[https://sell.edgenovaaff.com](https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8)
 - 入门价格：**15元/月，限时体验月付小包**
@@ -228,12 +228,10 @@ EdgenNova 是否适合这些场景，需要购买后按节点实际测试。尤�
 - 套餐说明显示不限速、不限制设备数量
 - 适合做新增机场横向对比
 - 可作为主力机场之外的备用订阅
-- 适合日常访问 Google、Telegram、GitHub、AI 工具
-- 适合已经熟悉代理客户端的用户
 
 ### 缺点
 
-- 节点实时状态仍需要购买后测试
+- 12 月 9 日未见通用订阅导出入口，现有客户端能否沿用待核实
 - 首次购买前需要自己测试本地网络表现
 - 不建议新手首次直接长周期购买
 - 流媒体解锁能力需要按节点实时测试
@@ -270,7 +268,7 @@ EdgenNova 的定位更适合“候选”和“备用”这两个场景。它是�
 
 ### EdgenNova机场支持 ChatGPT 吗？
 
-是否支持 ChatGPT 要看实际节点。建议优先测试美国、日本、新加坡等节点，并观察是否能连续对话、是否频繁出现访问限制。
+套餐页列有 AI 工具支持，本文没有同一账号连续对话的实测记录。遇到地区错误时，先[核对 ChatGPT 支持地区和出错环节](/posts/chatgpt-airport-ranking-2026/#unsupported-country)。
 
 ### EdgenNova机场最低多少钱？
 
@@ -297,7 +295,7 @@ EdgenNova 的定位更适合“候选”和“备用”这两个场景。它是�
 
 更多机场对比可以继续阅读：
 
-- [2026机场推荐排行榜](/posts/vpn-airport-ranking-2026/)
+- [对比体验包与常规月付](/posts/vpn-airport-ranking-2026/#plans)
 - [2026机场官网入口汇总](/posts/airport-official-links-2026/)
 - [2026最新机场优惠码汇总](/posts/airport-coupon-table/)
 

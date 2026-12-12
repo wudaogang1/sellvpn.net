@@ -4,6 +4,7 @@ import { airportReviewBrands } from './theme/airportReviewBrands'
 import { airportCatalogFile } from '../../scripts/airport-catalog.mjs'
 
 export interface HomeAirport {
+  id: string
   name: string
   aliases?: string[]
   logo?: string
@@ -53,7 +54,7 @@ function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptio
   for (const { id, name, entryUrl, reviewPath } of catalog) {
     const brand = airportReviewBrands[reviewPath]
     const airport: HomeAirport = {
-      name, reviewUrl: reviewPath, inviteUrl: entryUrl,
+      id, name, reviewUrl: reviewPath, inviteUrl: entryUrl,
       group: groups.get(id) || '机场测评', logo: brand?.src,
     }
     airports.push(airport)
@@ -76,7 +77,10 @@ function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptio
       airport.logo ??= logo
       if (nameKey(airport.name) !== nameKey(name)) airport.aliases = [name]
     } else {
-      airports.push({ name, logo, inviteUrl: subscriptionOnlyInvites[anchor], subscriptionUrl, group: '订阅与客户端资料' })
+      airports.push({
+        id: anchor.slice('provider-'.length), name, logo,
+        inviteUrl: subscriptionOnlyInvites[anchor], subscriptionUrl, group: '订阅与客户端资料',
+      })
     }
   }
   const featured = homepagePriority

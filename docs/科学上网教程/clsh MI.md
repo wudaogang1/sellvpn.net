@@ -54,7 +54,7 @@ Clash Mi 的定位是多平台 `mihomo` 客户端。兼容性和连接表现仍�
 ::: tip 先准备好订阅链接
 Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 Clash 订阅地址。
 
-如果你还没有可用节点，可以先参考：[便宜好用的翻墙机场推荐评测](/posts/vpn-airport-ranking-2026/)
+还没有订阅时，先确认服务商能提供 Clash Mi 可导入的配置，再[比较月付套餐和设备限制](/posts/vpn-airport-ranking-2026/#plans)。
 :::
 
 ---
@@ -201,7 +201,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 - [Shadowrocket 使用教程：iPhone 小火箭导入机场订阅](/blog/shadowrocket/)
 - [机场测速怎么测才准确？](/posts/airport-speed-test-method-2026/)
 - [机场防跑路与避坑指南](/posts/airport-risk-checklist-2026/)
-- [2026 ChatGPT机场推荐](/posts/chatgpt-airport-ranking-2026/)
+- [ChatGPT 提示地区不受支持时怎么排查](/posts/chatgpt-airport-ranking-2026/#unsupported-country)
 - [2026流媒体机场推荐](/posts/streaming-airport-ranking-2026/)
 
 ## 总结

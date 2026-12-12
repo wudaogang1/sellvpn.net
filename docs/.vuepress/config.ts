@@ -1,3 +1,5 @@
+import { collections as generatedPageSeo } from './collectionSeo.mjs'
+import { subscriptionIndex } from './subscriptionIndex'
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { getLocalImageDimensions } from './local-image-dimensions.mjs'
@@ -19,41 +21,6 @@ const websiteId = `${siteUrl}/#website`
 const authorUrl = `${siteUrl}/about/`
 const postsUrl = `${siteUrl}/blog/`
 const defaultSocialImage = `${siteUrl}/cover-airport-ranking-2026.jpg`
-const generatedPageSeo = new Map([
-  [
-    '/blog/',
-    {
-      heading: '所有文章',
-      title: '所有文章｜2026机场推荐、机场测评与科学上网教程',
-      description: 'Sell VPN 所有文章列表，汇总2026最新机场推荐、各大机场优惠码、机场测评、VPN推荐、科学上网教程、Clash Mi与Shadowrocket配置指南。',
-    },
-  ],
-  [
-    '/blog/tags/',
-    {
-      heading: '按标签浏览文章',
-      title: '文章标签｜机场推荐、机场测评与客户端教程',
-      description: '按主题浏览 Sell VPN 文章。选套餐可查看机场测评、机场优惠码和低价机场，配置客户端可查看 Clash 和 Shadowrocket，按用途可查 ChatGPT 与流媒体解锁。',
-    },
-  ],
-  [
-    '/blog/categories/',
-    {
-      heading: '按分类浏览文章',
-      title: '文章分类｜机场推荐、机场测评与科学上网教程',
-      description: '按类别查找 Sell VPN 的机场推荐、机场测评和科学上网教程。选购时可浏览套餐比较、优惠信息与风险提示，配置时可查找 Clash、Shadowrocket 等客户端的安装和订阅导入指南。',
-    },
-  ],
-  [
-    '/blog/archives/',
-    {
-      heading: '文章更新归档',
-      title: '文章归档｜2026机场推荐与科学上网教程更新记录',
-      description: 'Sell VPN 文章归档页，按时间查看2026机场推荐、各大机场优惠码、机场测评、科学上网教程和客户端配置指南的更新记录。',
-    },
-  ],
-])
-
 const toISOString = (value: unknown): string => {
   if (!value) return ''
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? '' : value.toISOString()
@@ -306,7 +273,7 @@ export default defineUserConfig({
       },
     },
   },
-  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin(), homeAirportDirectory],
+  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin(), homeAirportDirectory, subscriptionIndex],
   theme: plumeTheme({
     home: '/',
     hostname: siteUrl,
@@ -326,8 +293,9 @@ export default defineUserConfig({
       {
         text: '场景专题',
         items: [
+          { text: '订阅与节点地区', link: '/posts/airport-subscription-clients-regions/' },
           { text: '便宜机场推荐', link: '/posts/cheap-airport-ranking-2026/' },
-          { text: 'ChatGPT 机场推荐', link: '/posts/chatgpt-airport-ranking-2026/' },
+          { text: 'ChatGPT 地区报错排查', link: '/posts/chatgpt-airport-ranking-2026/' },
           { text: '流媒体机场推荐', link: '/posts/streaming-airport-ranking-2026/' },
           { text: '机场测速方法', link: '/posts/airport-speed-test-method-2026/' },
           { text: '机场防跑路指南', link: '/posts/airport-risk-checklist-2026/' },

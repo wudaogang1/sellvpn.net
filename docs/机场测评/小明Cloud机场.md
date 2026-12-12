@@ -55,4 +55,4 @@ tags:
 
 同样标称每月 200GB，[宝云福宝月付的节点倍率](/posts/baoyun-review-2026/)会影响实际能传多少数据。家里有多台设备时，还可以看[杏花云轻量版和标准版的设备上限](/posts/xinghuayun-review-2026/)，按同时在线的台数挑档。
 
-[浏览全部机场测评](/reviews/)
+[按月费和设备数比较其他套餐](/posts/vpn-airport-ranking-2026/#plans) · [浏览全部机场测评](/reviews/)
