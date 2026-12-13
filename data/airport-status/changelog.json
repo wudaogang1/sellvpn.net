@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "weituyun",
+    "name": "唯兔云",
+    "checkedAt": "2026-12-13T05:26:38.173Z",
+    "available": false,
+    "source": "github-actions"
+  }
+]
