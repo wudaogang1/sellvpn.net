@@ -16,6 +16,7 @@ export default defineClientConfig({
     app.component('BrandMark', BrandMark)
     app.component('AirportStatus', defineAsyncComponent(() => import('./theme/components/AirportStatus.vue')))
     app.component('PlanExplorer', defineAsyncComponent(() => import('./theme/components/PlanExplorer.vue')))
+    app.component('EntryDirectory', defineAsyncComponent(() => import('./theme/components/EntryDirectory.vue')))
     app.component('ReviewDirectory', defineAsyncComponent(() => import('./theme/components/ReviewDirectory.vue')))
   },
   layouts: {

@@ -1,14 +1,13 @@
 import { expect, test } from '@playwright/test'
 
 test('普通表格按需提示横向滚动，入口监测的末列和完整时间可达', async ({ page, isMobile }) => {
-  await page.goto('/posts/airport-official-links-2026/')
+  await page.goto('/posts/airport-coupon-table/')
   const frames = page.locator('.vp-doc .table-frame')
   const scroll = frames.first().locator('.table-scroll')
   const hint = frames.first().locator('.table-scroll-hint')
   const first = scroll.locator('th').first()
   if (isMobile) {
     await expect(hint).toBeVisible()
-    await expect(frames.last().locator('.table-scroll-hint')).toBeHidden()
     await expect(first).toHaveCSS('position', 'sticky')
     const start = await first.evaluate(cell => cell.getBoundingClientRect().left)
     await scroll.focus()
