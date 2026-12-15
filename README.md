@@ -8,14 +8,14 @@
 
 下表摘自 [SellVPN](https://sellvpn.net/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) 的 2026 年套餐记录，按使用场景选例。点击名称可查看资料来源和限制。价格以人民币计，日期为当时的报价记录日，购买前请重新核对结算页。
 
-| 需求 | 机场测评 | 记录价与额度 | 付款前要看什么 |
-| :--- | :--- | :--- | :--- |
-| 偶尔备用 | [网际快车](https://sellvpn.net/posts/wangjikuai-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥6.80 一次买 20 GB · 11/04 | 按总量扣费。若全程用 5 倍线路，约能传 4 GB。 |
-| 每月约 200 GB | [小明 Cloud](https://sellvpn.net/posts/xiaomingcloud-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥5/月 · 200 GB · 11/20 | 按已记录的 1 倍节点估算，换线路要再看倍率。 |
-| 多台设备共用 | [极速 123](https://sellvpn.net/posts/jisu123-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥15.99/月 · 1,200 GB · 11/17 | 按 6 倍扣量约能传 200 GB，这一档同时限 3 台。 |
-| 已有客户端 | [XXYUN](https://sellvpn.net/posts/xxyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥9.99/月 · 100 GB · 11/08 | 记录中使用官方客户端或专用 x86 软路由插件，先确认设备兼容。 |
-| 在意重置日 | [山水云](https://sellvpn.net/posts/shanshuiyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥12/月 · 100 GB · 11/12 | 次月购买日重置，月初未必恢复额度。 |
-| 比较首购与续费 | [U1S1](https://sellvpn.net/posts/u1s1-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥24.50/月 · 150 GB · 12/03 | 当次验券预览为 ¥19.60，续费能否继续打折待核。 |
+| 使用场景与测评 | 记录价与购买限制 |
+| :--- | :--- |
+| **偶尔备用**<br>[网际快车](https://sellvpn.net/posts/wangjikuai-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥6.80 一次买 20 GB · 11/04<br>按总量扣费。若全程用 5 倍线路，约能传 4 GB。 |
+| **每月约 200 GB**<br>[小明 Cloud](https://sellvpn.net/posts/xiaomingcloud-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥5/月 · 200 GB · 11/20<br>按已记录的 1 倍节点估算，换线路要再看倍率。 |
+| **多台设备共用**<br>[极速 123](https://sellvpn.net/posts/jisu123-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥15.99/月 · 1,200 GB · 11/17<br>按 6 倍扣量约能传 200 GB，这一档同时限 3 台。 |
+| **已有客户端**<br>[XXYUN](https://sellvpn.net/posts/xxyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥9.99/月 · 100 GB · 11/08<br>记录中使用官方客户端或专用 x86 软路由插件，先确认设备兼容。 |
+| **在意重置日**<br>[山水云](https://sellvpn.net/posts/shanshuiyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥12/月 · 100 GB · 11/12<br>次月购买日重置，月初未必恢复额度。 |
+| **比较首购与续费**<br>[U1S1](https://sellvpn.net/posts/u1s1-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥24.50/月 · 150 GB · 12/03<br>当次验券预览为 ¥19.60，续费能否继续打折待核。 |
 
 **算一笔账。** 按表中的倍率用足 200 GB，小明 Cloud 每 100 GB 约 ¥2.50，极速 123 约 ¥8.00。这个算法只比较流量成本，晚高峰速度要另测。很少用的人可以先看 [按量包与月付对照](https://sellvpn.net/posts/vpn-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme#samples)。
 
