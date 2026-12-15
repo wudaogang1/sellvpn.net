@@ -1,4 +1,47 @@
-# Sell VPN
+# SellVPN · 2026 机场推荐与 VPN 选购指南
+
+[**对比 25 家套餐**](https://sellvpn.net/posts/vpn-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme#plans)　·　[**查官网入口状态**](https://sellvpn.net/status/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**按客户端找订阅**](https://sellvpn.net/posts/airport-subscription-clients-regions/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**查优惠码**](https://sellvpn.net/posts/airport-coupon-table/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)
+
+**同样能用约 200 GB，为什么一档标 200 GB，另一档标 1,200 GB？** 如果线路按 6 倍扣量，传输 1 GB 会扣掉 6 GB 额度。比较价格前，先把套餐换算成自己能用的流量，再核对有效期和同时在线设备数。
+
+## 六个套餐，六种容易看漏的限制
+
+下表摘自 [SellVPN](https://sellvpn.net/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) 的 2026 年套餐记录，按使用场景选例。点击名称可查看资料来源和限制。价格以人民币计，日期为当时的报价记录日，购买前请重新核对结算页。
+
+| 需求 | 机场测评 | 记录价与额度 | 付款前要看什么 |
+| :--- | :--- | :--- | :--- |
+| 偶尔备用 | [网际快车](https://sellvpn.net/posts/wangjikuai-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥6.80 一次买 20 GB · 11/04 | 按总量扣费。若全程用 5 倍线路，约能传 4 GB。 |
+| 每月约 200 GB | [小明 Cloud](https://sellvpn.net/posts/xiaomingcloud-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥5/月 · 200 GB · 11/20 | 按已记录的 1 倍节点估算，换线路要再看倍率。 |
+| 多台设备共用 | [极速 123](https://sellvpn.net/posts/jisu123-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥15.99/月 · 1,200 GB · 11/17 | 按 6 倍扣量约能传 200 GB，这一档同时限 3 台。 |
+| 已有客户端 | [XXYUN](https://sellvpn.net/posts/xxyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥9.99/月 · 100 GB · 11/08 | 记录中使用官方客户端或专用 x86 软路由插件，先确认设备兼容。 |
+| 在意重置日 | [山水云](https://sellvpn.net/posts/shanshuiyun-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥12/月 · 100 GB · 11/12 | 次月购买日重置，月初未必恢复额度。 |
+| 比较首购与续费 | [U1S1](https://sellvpn.net/posts/u1s1-review-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) | ¥24.50/月 · 150 GB · 12/03 | 当次验券预览为 ¥19.60，续费能否继续打折待核。 |
+
+**算一笔账。** 按表中的倍率用足 200 GB，小明 Cloud 每 100 GB 约 ¥2.50，极速 123 约 ¥8.00。这个算法只比较流量成本，晚高峰速度要另测。很少用的人可以先看 [按量包与月付对照](https://sellvpn.net/posts/vpn-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme#samples)。
+
+> 站内部分文章含推广链接。通过这些链接注册或购买服务，我可能获得佣金。[查看联盟披露](https://sellvpn.net/affiliate-disclosure/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)
+
+## 按问题查资料
+
+| 你想了解什么 | 从这里开始 |
+| :--- | :--- |
+| 第一次买，怎么选？ | [机场和 VPN 的区别](https://sellvpn.net/blog/vpn-vs-airport/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [估算每月用量](https://sellvpn.net/article/jeslp91s/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [低价套餐对比](https://sellvpn.net/posts/cheap-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) |
+| 常用 AI 工具或看视频？ | [AI 使用场景与限制](https://sellvpn.net/posts/chatgpt-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [流媒体套餐与测试记录](https://sellvpn.net/posts/streaming-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) |
+| 手机和电脑怎么配置？ | [Clash Verge](https://sellvpn.net/blog/clash-verge/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [Clash Mi](https://sellvpn.net/blog/clashmi/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [Shadowrocket 小火箭](https://sellvpn.net/blog/shadowrocket/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) |
+| 付款前还要查什么？ | [品牌测评目录](https://sellvpn.net/reviews/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [购买风险清单](https://sellvpn.net/posts/airport-risk-checklist-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [测速方法](https://sellvpn.net/posts/airport-speed-test-method-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) |
+
+## 官网打不开时，先查最近 30 天
+
+[官网入口与优惠记录](https://sellvpn.net/posts/airport-official-links-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [近 30 天监测结果](https://sellvpn.net/status/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme) · [最新一轮 JSON](data/airport-status/latest.json) · [运行日志](https://github.com/wudaogang1/sellvpn.net/actions/workflows/airport-monitor.yml)
+
+监测任务计划在北京时间每天 10:00 和 22:00 运行。入口能打开，只能说明检测当时网页有响应。登录、付款和实际线路表现需要分别验证。偶发失败时，可以先查看前后几次的结果。
+
+发现价格变化或失效链接，欢迎[提交纠错](https://github.com/wudaogang1/sellvpn.net/issues/new)。请附上品牌、套餐、页面地址和查看日期。截图请遮住邮箱、订单号和订阅链接。
+
+---
+
+<details>
+<summary><strong>开发与维护 · 本地运行、构建审计、监测和新增机场</strong></summary>
 
 sellvpn.net 是用 VuePress 2 和 vuepress-theme-plume 构建的中文静态站，收录机场对照、单家测评、客户端教程和官网入口监测。文章位于 `docs/`，公开 URL 取自 Markdown frontmatter 的 `permalink`。站点和导航配置在 `docs/.vuepress/config.ts`，自定义布局与组件在 `docs/.vuepress/theme/`。
 
@@ -67,3 +110,5 @@ GitHub Actions 按北京时间每天 10:00 和 22:00 检测，也支持在 **Act
 3. 如入口属于新的联盟域名，把域名加入 `docs/.vuepress/affiliate-hosts.mjs` 的 `affiliateHostFragments`。域名条目涵盖其子域名，IP 入口填实际 IP。Markdown、浏览器、构建后处理和审计都使用同一份规则。
 4. 在 `docs/reviews.md` 的适当分组用 `@review(id)` 和 `@invite` 增加表格行。若也收录进官网汇总，在 `docs/机场推荐/2026机场官网入口汇总.md` 用 `@entry(id)` 和 `@review` 建行。表格从名录取名称和链接。首页名录的“订阅资料”链接取自 `docs/机场推荐/机场订阅客户端与地区.md`，为新机场添加对应的 `### 名称 {#provider-id}` 小节。
 5. 执行入口检测、构建和审计。核对 `/reviews/` 的测评链接、首页的订阅资料链接和 `/status/` 的新行。
+
+</details>
