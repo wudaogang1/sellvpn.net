@@ -12,5 +12,12 @@
     "checkedAt": "2026-12-16T06:50:41.086Z",
     "available": false,
     "source": "github-actions"
+  },
+  {
+    "id": "liyun",
+    "name": "鲤云",
+    "checkedAt": "2026-12-16T21:58:18.357Z",
+    "available": true,
+    "source": "github-actions"
   }
 ]
