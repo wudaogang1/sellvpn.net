@@ -14,6 +14,7 @@ export default defineClientConfig({
   enhance({ app }) {
     app.component('TableScroll', TableScroll)
     app.component('BrandMark', BrandMark)
+    app.component('Benchmark', defineAsyncComponent(() => import('./theme/components/Benchmark.vue')))
     app.component('AirportStatus', defineAsyncComponent(() => import('./theme/components/AirportStatus.vue')))
     app.component('PlanExplorer', defineAsyncComponent(() => import('./theme/components/PlanExplorer.vue')))
     app.component('EntryDirectory', defineAsyncComponent(() => import('./theme/components/EntryDirectory.vue')))

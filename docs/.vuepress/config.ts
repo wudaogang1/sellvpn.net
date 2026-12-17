@@ -287,6 +287,7 @@ export default defineUserConfig({
 
     navbar: [
       { text: '机场对比', link: '/posts/vpn-airport-ranking-2026/' },
+      { text: '在线测速', link: '/speedtest/' },
       { text: '入口监测', link: '/status/' },
       { text: '测评目录', link: '/reviews/' },
       { text: '优惠码', link: '/posts/airport-coupon-table/' },
