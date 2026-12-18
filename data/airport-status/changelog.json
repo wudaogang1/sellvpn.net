@@ -19,5 +19,12 @@
     "checkedAt": "2026-12-16T21:58:18.357Z",
     "available": true,
     "source": "github-actions"
+  },
+  {
+    "id": "jisu123",
+    "name": "极速123",
+    "checkedAt": "2026-12-18T07:29:42.632Z",
+    "available": false,
+    "source": "github-actions"
   }
 ]
