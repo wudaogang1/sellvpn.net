@@ -2,7 +2,7 @@
 title: Clash Verge 订阅更新失败怎么办？导入与排查教程
 createTime: 2026/07/18
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/10
+updateTime: 2026/12/18
 permalink: /blog/clash-verge/
 cover: /cover-clash-verge.jpg
 showAffiliateDisclosure: false
@@ -23,9 +23,11 @@ Clash Verge 订阅更新失败时，先保留还能用的节点。打开「订�
 
 ## 按报错排查订阅更新失败 {#subscription-update-failed}
 
-下面的菜单按 Windows 和 macOS 使用的 Clash Verge Rev v2.5.10 中文界面核对。右键菜单里有「编辑信息」「更新」和「更新（代理）」。旧版 Clash Verge 或其他语言界面的名称以你使用的版本为准。[订阅菜单与字段](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/locales/zh/profiles.json#L70-L128)
+下面的菜单按 Windows 和 macOS 使用的 Clash Verge Rev v2.5.10 中文界面核对。右键菜单里有「编辑信息」「更新」和「更新（代理）」。旧版 Clash Verge 或其他语言界面的名称以你使用的版本为准。
 
-如果弹窗只写“更新订阅失败”，记下操作时间，打开「设置 → Verge 高级设置 → 日志目录」，在应用日志中找同一时间带有 `[订阅更新]` 的行。发给客服时保留错误文字和状态码，遮住个人订阅地址和二维码。[日志目录入口](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/locales/zh/settings.json#L182-L202)
+如果弹窗只写“更新订阅失败”，记下操作时间，打开「设置 → Verge 高级设置 → 日志目录」，在应用日志中找同一时间带有 `[订阅更新]` 的行。发给客服时保留错误文字和状态码，遮住个人订阅地址和二维码。
+
+如果菜单名称对不上，可以打开 [Clash Verge Rev v2.5.10 的中文界面文件目录](https://github.com/clash-verge-rev/clash-verge-rev/tree/v2.5.10/src/locales/zh)。订阅菜单见 `profiles.json` 第 76–85 行，更新选项见第 124–127 行。高级设置和日志目录见 `settings.json` 第 183–201 行。
 
 ### 刚换过订阅地址，更新提示 401、403 或 404
 

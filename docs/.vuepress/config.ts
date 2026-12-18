@@ -10,6 +10,7 @@ import { responsiveTables } from './responsiveTables'
 import { homeAirportDirectory } from './homeAirports'
 import { airportCatalogMarkdown } from '../../scripts/airport-catalog.mjs'
 import { airportReviewBrands } from './theme/airportReviewBrands'
+import airportCatalog from '../../data/airports.json'
 import airportSnapshot from '../../data/airport-status/latest.json'
 
 const siteUrl = 'https://sellvpn.net'
@@ -235,6 +236,17 @@ const generatedPageSeoPlugin = () => ({
     data: { title: string }
     frontmatter: Record<string, any>
   }) => {
+    // Only expose a failed check when it covers the current entry for this review.
+    const airport = airportCatalog.find(item => item.reviewPath === page.frontmatter.permalink)
+    const failure = airport && airportSnapshot.results.find(item =>
+      item.id === airport.id && item.entryUrl === airport.entryUrl && item.available === false,
+    )
+    if (failure) {
+      page.frontmatter.entryFailure = {
+        id: failure.id,
+        time: failure.checkedAt.slice(0, 16).replace('T', ' '),
+      }
+    }
     const title = page.frontmatter.title
     if (page.filePathRelative && title && page.data.title === `${title} | 所有文章`) {
       page.data.title = title

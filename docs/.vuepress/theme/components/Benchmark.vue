@@ -1,8 +1,17 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { useRoute } from 'vuepress/client'
 import CurrentIp from './CurrentIp.vue'
 import BatchProbe from './BatchProbe.vue'
 import samples from '../../../../data/benchmark-history.json'
+
+const route = useRoute()
+const localTool = ref<HTMLDetailsElement>()
+function revealLocalTool() {
+  if (route.hash === '#local-test' && localTool.value) localTool.value.open = true
+}
+watch(() => route.hash, revealLocalTool)
+onMounted(revealLocalTool)
 
 const network = ref<InstanceType<typeof CurrentIp> | null>(null)
 function batchBusy(value: boolean) {
@@ -164,7 +173,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </section>
-    <details v-if="!preview" id="local-test">
+    <details v-if="!preview" id="local-test" ref="localTool">
       <summary>想一次测多个节点？下载本地批量测速工具</summary>
       <p>
         适用于装有 Docker 的电脑。解压后在该目录执行 <code>docker compose up -d --build</code>，打开
@@ -346,6 +355,7 @@ small {
   margin-top: 18px;
 }
 .ab details {
+  scroll-margin-top: 120px;
   padding: 16px 0;
   border-bottom: 1px solid var(--sellvpn-c-line);
 }

@@ -49,6 +49,10 @@ const modifiedDate = computed(() => toDateOnly(
       <span>最近核对：<time :datetime="modifiedDate">{{ modifiedDate }}</time></span>
     </template>
   </p>
+  <p v-if="frontmatter.entryFailure" class="entry-check">
+    {{ frontmatter.entryFailure.time }} UTC，监测服务器未能打开该服务的入口网页。已购节点能否连接需另行验证。
+    <a :href="'/status/#airport-' + frontmatter.entryFailure.id">查看最近检测记录</a>
+  </p>
 </template>
 
 <style scoped>
@@ -61,6 +65,21 @@ const modifiedDate = computed(() => toDateOnly(
   margin: 0;
   font-size: 0.8125rem;
   color: var(--sellvpn-c-muted);
+}
+
+.entry-check {
+  flex-basis: 100%;
+  order: 2;
+  margin: 0;
+  color: var(--sellvpn-c-ink);
+  font-size: .875rem;
+  line-height: 1.65;
+  white-space: normal;
+}
+
+.entry-check a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
 }
 
 .seo-byline-label {

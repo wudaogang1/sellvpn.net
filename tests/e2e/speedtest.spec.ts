@@ -27,3 +27,12 @@ test('静态测速页能查询线路和导出结果，不收集订阅', async ({
   await expect(page.locator('a[download][href="/sellvpn-local-test.zip"]')).toBeVisible()
   await expect(page.getByLabel('按机场筛选')).toBeVisible()
 })
+
+test('从测速教程进入本地工具说明时直接显示操作步骤', async ({ page }) => {
+  await page.route('https://api.github.com/**', route => route.abort())
+  await page.route('https://speed.cloudflare.com/**', route => route.abort())
+  await page.goto('/posts/airport-speed-test-method-2026/')
+  await page.getByRole('link', { name: '本地运行说明' }).click()
+  await expect(page.locator('#local-test a[download]')).toBeVisible()
+  await expect(page.locator('#local-test summary')).toBeInViewport()
+})
