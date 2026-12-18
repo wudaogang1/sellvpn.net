@@ -2,7 +2,7 @@
 title: Clash Mi 使用教程（2026）：iPhone、iPad 订阅导入与排错
 createTime: 2026/03/24 10:34:23
 date: 2026-03-24T10:34:23.000Z
-updateTime: 2026/08/05
+updateTime: 2026/12/18
 permalink: /blog/clashmi/
 cover: /images/clashmi/cover-clashmi.png
 description: 在 iPhone 或 iPad 上安装 Clash Mi，添加 YAML 订阅链接、启用配置并验证连接。遇到导入失败、全局模式无法联网或连接后流量为 0 时，按订阅格式、代理组和 TUN 设置逐项排查。
@@ -10,31 +10,23 @@ tags:
   - Clash
   - 客户端教程
 ---
-内容修订：**2026年8月5日**
+内容修订：**2026年12月18日**
 
-Clash Mi 是一款集成 `mihomo`（Clash Meta）核心的代理客户端。本文以 iPhone 和 iPad 为例演示订阅导入和连接设置，并列出其他平台的官方下载入口。
+在 iPhone 或 iPad 上使用 Clash Mi，要先从服务商后台复制 **Clash 格式的订阅链接**。打开「我的配置」，点右上角的「+」，选择「添加配置链接」。导入后选中这份配置，再回到首页打开连接开关。
 
-如果你是第一次接触 Clash Mi，本教程将按照「下载安装 → 导入订阅 → 建立连接 → 解决问题」的顺序进行讲解，即使是新手用户，也可以按照步骤顺利完成配置。
+如果手里只有账号和密码，先确认服务商是否支持第三方客户端。有些套餐只能在服务商自己的 App 里登录。[了解账号登录和订阅导入的区别](/blog/vpn-vs-airport/#一句话结论)
 
 <!-- more -->
 
 ![Clash Mi 官网与应用概览](/images/clashmi/cover-clashmi.png)
 
-官网地址：[https://clashmi.app/](https://clashmi.app/)
+在 [Clash Mi 官方网站](https://clashmi.app/) 可以找到用户手册和各平台的安装包。
 
 ---
 
 ## Clash Mi 有什么特点
 
-Clash Mi 的定位是多平台 `mihomo` 客户端。兼容性和连接表现仍取决于配置文件、内核版本、系统权限与订阅节点，不能只凭客户端名称判断。
-
-主要特点包括：
-
-- 内置并持续维护 `mihomo` 内核；具体版本以官方发布页为准。
-- 只需导入订阅链接即可快速连接，配置流程简单。
-- 用户界面清晰直观，非常适合新手用户上手。
-- 支持多平台同步使用，提高使用灵活性。
-- 官方提供稳定版与测试版下载，更新前建议先备份现有配置。
+Clash Mi 是免费的代理客户端，使用 `mihomo`（Clash Meta）内核读取 YAML 配置。配置里可以包含节点、代理组和分流规则。客户端负责执行这些规则，节点的可用地区、流量和设备限制由订阅服务商决定。
 
 ![Clash Mi 主界面预览](/images/clashmi/main-screen.png)
 
@@ -42,17 +34,17 @@ Clash Mi 的定位是多平台 `mihomo` 客户端。兼容性和连接表现仍�
 
 ## 使用前准备
 
-在开始使用 Clash Mi 之前，请确认你的设备满足以下基本要求：
+先按 [Clash Mi 官方用户手册](https://clashmi.app/guide/) 和 App Store 的兼容性说明核对系统版本。
 
 | 项目 | 要求 |
 | --- | --- |
-| iOS | >= 15 |
-| macOS | >= 12 |
-| Android | >= 8 |
-| Windows | >= 10 |
+| iPhone / iPad | iOS 15 或 iPadOS 15 及以上 |
+| macOS | 12 及以上 |
+| Android | 8 及以上 |
+| Windows | 10 及以上 |
 
 ::: tip 先准备好订阅链接
-Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 Clash 订阅地址。
+如果后台同时列出「官网」「邀请链接」和「复制订阅」，选择「复制订阅」里的 Clash 格式。订阅地址可能包含个人凭据，向客服反馈时请遮住完整链接和二维码。
 
 还没有订阅时，先确认服务商能提供 Clash Mi 可导入的配置，再[比较月付套餐和设备限制](/posts/vpn-airport-ranking-2026/#plans)。
 :::
@@ -61,44 +53,25 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 ## 一、下载安装 Clash Mi
 
-### iOS / iPadOS / macOS
+### iPhone 和 iPad {#ios-ipados-macos}
 
-可以通过以下方式下载安装 Clash Mi：
+日常使用可以选择 [App Store 的 Clash Mi 正式版](https://apps.apple.com/us/app/clash-mi/id6744321968)。在美区商店核对开发者 **Supernova Nebula LLC** 和应用 ID **6744321968**，避免下载同名应用。
 
-- 官方稳定版：  
-  [AppStore 下载](https://apps.apple.com/us/app/clash-mi/id6744321968)
-
-- Beta 测试版（体验最新功能）：  
-  [TestFlight 测试版](https://testflight.apple.com/join/bjHXktB3)
-
-注意事项：
-
-- 如果当前商店搜不到 Clash Mi，准备使用上面的美区下载入口，可以先看[如何注册美区 Apple ID](/blog/us-apple-id-register/)。
-- App Store 正式版与 TestFlight 测试版不能同时安装，安装新版本会覆盖旧版本。
+如果当前商店搜不到 Clash Mi，可以先看[如何注册美区 Apple ID](/blog/us-apple-id-register/)。需要试用新功能时可查看 [Clash Mi 的 TestFlight 测试版](https://testflight.apple.com/join/bjHXktB3)。正式版和测试版会互相覆盖，切换前请备份配置。
 
 ---
 
-### Android / Harmony / Windows / Linux
+### macOS、Android、Harmony、Windows 和 Linux {#android-harmony-windows-linux}
 
-其他平台用户可以通过官方页面下载安装：
-
-[下载页面](https://clashmi.app/download)
+打开 [Clash Mi 各平台官方下载页](https://clashmi.app/download) 选择系统。Mac 用户找 macOS 栏的稳定版，Windows 用户可选安装包或压缩包。Android 手机和平板与 Android TV 有各自的下载入口。
 
 ---
 
 ## 二、3 步快速上手（iOS 示例）
 
-完成安装后，只需要三个步骤即可成功连接。
-
----
-
 ### 第 1 步：导入订阅
 
-打开 Clash Mi 后，进入：
-
-`我的配置` → 点击右上角 `+` → 选择 `添加配置链接`
-
-然后将你的订阅 URL 粘贴进去即可完成导入。
+打开「我的配置」，点右上角的「+」，选择「添加配置链接」。粘贴从服务商后台复制的完整地址，保留问号后面的参数。
 
 ![Clash Mi 添加配置](/images/clashmi/add-profile.png)
 
@@ -106,9 +79,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 ### 第 2 步：确认配置已生效
 
-成功导入订阅后，在配置列表中可以看到新添加的配置。
-
-点击该配置，使其处于选中状态，即表示已经启用。
+在配置列表中点选刚导入的那一项。如果列表里已有多份订阅，回到首页前确认选中的是本次要用的配置。
 
 ![Clash Mi 配置列表](/images/clashmi/profile-list.png)
 
@@ -118,7 +89,7 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 返回主界面，打开连接开关。
 
-如果配置正确，系统会提示 VPN 连接成功，此时即可开始使用。
+连接后，在浏览器中打开一个平时需要通过所选节点访问的页面。回到 Clash Mi 的「面板」查看这次连接匹配的规则和节点。若页面走的是 `DIRECT`（直连），只能说明它通过本地网络打开了，还需要用匹配代理规则的页面验证节点。
 
 ![Clash Mi 开启连接](/images/clashmi/connect.png)
 
@@ -126,70 +97,33 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 ## 三、在线面板怎么用
 
-如果你习惯通过 Web 界面管理节点，可以直接使用 Clash Mi 内置的在线控制面板。
+从主菜单进入「面板」。想知道某次访问为什么没走预期的节点，可以先在「连接」里找到目标域名，再对照「代理」里对应代理组的选择。每次只切换一个节点，然后重新打开页面，便于比较结果。
 
-使用方法如下：
-
-- 在 `核心设置` 中可以查看 `secret` 参数。
-- 如果默认内置面板无法访问，可以切换为其他在线面板地址。
-- 注意：当前仅支持 `http` 协议类型的面板地址。
-
-在线面板可以方便进行：
-
-- 节点切换  
-- 规则查看  
-- 流量统计  
-- 配置管理  
+如果面板要求验证，可在「核心设置」中查看 `secret`。这是面板访问密钥，请勿贴到公开截图、群聊或陌生网页里。界面与默认连接参数可查阅 [Clash Mi 在线面板说明](https://clashmi.app/guide/online-panel)。
 
 ---
 
 ## 四、常见问题（FAQ）
 
-下面整理了一些 Clash Mi 用户常见问题及对应解决方法。
-
----
-
 ### 1) 开启全局模式后无法连接
 
-**问题表现：**
-
-开启 `GLOBAL` 模式后仍然无法访问网络。
-
-**解决方法：**
-
-- 打开 `代理 → GLOBAL`
-- 将模式改为「节点选择」或「自动选择」
-- 或在 `yaml` 配置文件中为 `proxy-groups` 添加 `GLOBAL` 并设置为节点选择
+打开「代理 → GLOBAL」，查看当前选项。若显示 `DIRECT`，全局流量仍然直连。改选配置中已有的「节点选择」或「自动选择」组，并确认组内有可用节点，再重新打开之前失败的网页。
 
 ---
 
 ### 2) 连接成功但流量一直为 0
 
-**可能原因：**
-
-未正确启用 TUN 或规则异常。
-
-**解决方法：**
-
-- 开启 TUN 覆写功能，并重新连接
-- Windows 用户需使用管理员身份启动 Clash Mi
-- 如果使用机场默认配置，建议联系服务商优化订阅规则
+先发起一次新的访问，观察「连接」中是否出现记录。如果没有记录，检查 TUN 是否设为「覆写」并已启用，然后重新连接。使用服务商原始配置且不想覆写时，可请服务商核对 TUN 设置。Windows 用户如果遇到 `configure tun interface: Access is denied`，可以管理员身份重启 Clash Mi 再连接。
 
 ---
 
 ### 3) 订阅添加失败
 
-**建议按照以下顺序排查：**
+1. 核对后台的导出选项。Clash Mi 需要 Clash YAML 配置，不能直接导入 sing-box 或 V2Ray 格式。给地址末尾加上 `.yaml` 也不会转换配置内容。
+2. 如果已选 Clash 格式，查看服务商是否要求特定的 `User-Agent`。如有要求，在「应用设置 → UserAgent」按其说明填写，重新更新订阅。
+3. 如果下载成功但连接时报 `yaml: line`，记下报错行号，重新更新配置。若仍然报错，将行号和脱敏后的错误信息发给配置提供方。
 
-- Clash Mi 仅支持 `.yml` 或 `.yaml` 格式配置
-- 不支持 sing-box 或 v2ray 格式订阅
-- 在浏览器中测试订阅地址是否可以打开
-- 某些服务商需要设置 `User-Agent`
-- 如果订阅域名被拦截，可以先通过其他代理访问
-
-提示：
-
-如果需要关闭默认覆写，可以在订阅链接后添加对应参数；不同机场面板支持的参数不完全相同，建议优先查看机场后台教程或工单说明。
+其他错误可在 [Clash Mi 官方常见问题](https://clashmi.app/guide/faq) 中按报错文字查找。
 
 ---
 
@@ -206,4 +140,4 @@ Clash Mi 本身只是客户端工具，要正常连接网络还需要有效的 C
 
 ## 总结
 
-Clash Mi 的核心流程是：安装客户端、导入机场订阅、选中配置、开启连接。新手遇到连接异常时，优先检查订阅链接、节点状态、系统代理和规则模式。
+排错时先确定在哪一步出错。配置没出现在列表里，先检查订阅地址和格式。已有配置却打不开网页，再去面板查看访问记录、实际匹配的规则和节点。

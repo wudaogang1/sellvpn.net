@@ -2,7 +2,7 @@
 title: 机场 VPN 是什么？机场和传统 VPN 的区别与选择
 createTime: 2026/07/18
 date: 2026-07-18T00:00:00.000Z
-updateTime: 2026/12/14
+updateTime: 2026/12/18
 permalink: /blog/vpn-vs-airport/
 seoFocus: VPN
 cover: /cover-vpn-vs-airport-2026.jpg
@@ -44,7 +44,7 @@ description: 拿到订阅链接该用哪个客户端？对比机场订阅、个�
 | 只想让工作 App 使用单位网络 | 询问管理员是否为该 App 配置了按 App 启用的 VPN。其他应用可能继续使用原网络 |
 | 已有的网络能顺利完成所有任务 | 保留当前方案。出现具体的连接、速度或设备需求时，再决定是否需要购买服务 |
 
-Apple 在平台安全指南中说明了按 App 启用 VPN、按需连接等部署方式。设备显示已连接时，某个 App 的流量如何处理，仍取决于单位或客户端配置。[Apple 的 VPN 安全说明](https://support.apple.com/zh-cn/guide/security/sec802e8ab55/web)
+以公司的 iPhone 为例，管理员可以[为指定 App 配置 VPN（Apple 开发者文档）](https://developer.apple.com/documentation/devicemanagement/applayervpn)。工作 App 能打开内部文档，个人浏览器却打不开同一个地址，可能是两者使用了不同的网络。先向管理员确认哪些 App 允许访问内网，单看状态栏的 VPN 图标无法判断。
 
 ![VPN和机场区别封面：传统VPN、机场订阅与新手选择](/cover-vpn-vs-airport-2026.jpg)
 

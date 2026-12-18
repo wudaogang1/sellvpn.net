@@ -29,23 +29,23 @@ tags:
 | 一次付，商品名标 365 天 | ¥30/次 | 共 500GB | 商品卡标 5 台 |
 | 年付 | ¥39/年 | 100GB，发放周期待确认 | 商品卡标 2 台 |
 
-**每月稳定用 250GB** 时，¥10 档是这三款月付中能覆盖用量的最低档。若只为某次出行在短时间内用 250GB，单买一个月 ¥10 比买 500GB 一次性包少付 ¥20。反过来，全年每月只扣 25GB，总共 300GB，逐月买 200GB 要 ¥60。如果服务商确认 500GB 一次性包能覆盖这段使用期，一包 ¥30 就够。上述比较按 11 月商品原价计算。[年付与月付商品卡](https://jichangceshi.com/images/xiaomingcloud-plans-top.webp) · [一次付商品卡](https://jichangceshi.com/images/xiaomingcloud-plans-mid.webp)
+**每月稳定用 250GB** 时，¥10 档是这三款月付中能覆盖用量的最低档。若只为某次出行在短时间内用 250GB，单买一个月 ¥10 比买 500GB 一次性包少付 ¥20。反过来，全年每月只扣 25GB，总共 300GB，逐月买 200GB 要 ¥60。如果服务商确认 500GB 一次性包能覆盖这段使用期，一包 ¥30 就够。上述比较按 11 月商品原价计算。[月付、年付与一次付商品卡](https://jichangceshi.com/posts/xiaomingcloud#小明cloud套餐价格与设备数)
 
 ¥39 年付折合 ¥3.25/月，但卡上只写 100GB。若每月发放 100GB，一年累计可发 1200GB。若全年共用，一年就只有 100GB。另外，机场推荐View 还列过 **¥3/月的 100GB 档**，与上述截图中的年付商品有别。要按月付款，先在自己的商店确认是否有这个选项。要买年付，则看订单是否写明每月发放的额度和重置日。[机场推荐View 的套餐记录](https://view.jichang.io/xiaomingcloud)
 
 ## 200GB 月付能同时用几台设备 {#device-limits}
 
-**¥5 的 200GB 月付同时在线设备不限。** 12 月 8 日，Sell VPN 站长针对这款月付确认了这一点。服务商 11 月 11 日的《续费跟流量重置说明》也写着「不限设备数量」，但 11 月 20 日的月付商品卡标了 3 台。站长此次确认只涉及这款月付。同为 200GB 的 ¥20 一次性包和其他档位，表中保留各自的商品标注。[月付商品卡](https://jichangceshi.com/images/xiaomingcloud-plans-top.webp) · [通用帮助原文](https://jichangceshi.com/images/xiaomingcloud-rules.webp)
+**¥5 的 200GB 月付同时在线设备不限。** 12 月 8 日，Sell VPN 站长针对这款月付确认了这一点。服务商 11 月 11 日的《续费跟流量重置说明》也写着「不限设备数量」，但 11 月 20 日的月付商品卡标了 3 台。站长此次确认只涉及这款月付。同为 200GB 的 ¥20 一次性包和其他档位，表中保留各自的商品标注。[设备数标注](https://jichangceshi.com/posts/xiaomingcloud#小明cloud套餐价格与设备数) · [续费与重置说明原文](https://jichangceshi.com/posts/xiaomingcloud#一次性流量会过期吗-续费会重置吗)
 
 ## 365 天包到期和续买怎么算
 
-商家 11 月 11 日的帮助文档写明一次性流量用完为止。11 月 20 日两张在售商品卡都把「365天」写进了名称。另一个 **1000GB** 型号的在用订阅显示「长期有效」。如果准备购买 200GB 或 500GB 包，仍要按所选型号确认到期日。[商家续费说明截图](https://jichangceshi.com/images/xiaomingcloud-rules.webp) · [1000GB 订阅的到期栏](https://jichangceshi.com/images/xiaomingcloud-account-term.webp)
+商家 11 月 11 日的帮助文档写明一次性流量用完为止。11 月 20 日两张在售商品卡都把「365天」写进了名称。另一个 **1000GB** 型号的在用订阅显示「长期有效」。如果准备购买 200GB 或 500GB 包，仍要按所选型号确认到期日。[续费说明与在用订阅到期栏截图](https://jichangceshi.com/posts/xiaomingcloud#一次性流量会过期吗-续费会重置吗)
 
-余额也会影响续买时机。按该帮助文档，若一次性包里还剩 40GB，再买 200GB 后，余额会被覆盖成 **200GB**。如果是月付 200GB 提前用完，续购同一档只会延长期限，当期余额仍要等账单日才刷新。急需继续使用时，先比较面板里的当月重置费用和升级差价。[续费与流量重置规则](https://jichangceshi.com/images/xiaomingcloud-rules.webp)
+余额也会影响续买时机。按该帮助文档，若一次性包里还剩 40GB，再买 200GB 后，余额会被覆盖成 **200GB**。如果是月付 200GB 提前用完，续购同一档只会延长期限，当期余额仍要等账单日才刷新。急需继续使用时，先比较面板里的当月重置费用和升级差价。
 
 ## 节点、延迟与下载表现
 
-11 月 20 日的订阅账户里，面板把 32 条记录全部标为在线，其中一条是官网提示。截图中的香港、日本、新加坡和台湾线路标注 VLESS、1 倍扣量。导入菜单列有 Clash、Shadowrocket 和 sing-box。[节点列表](https://jichangceshi.com/images/xiaomingcloud-nodes.webp) · [其他地区样本](https://jichangceshi.com/images/xiaomingcloud-nodes-regions.webp) · [客户端导入菜单](https://jichangceshi.com/images/xiaomingcloud-clients.webp)
+11 月 20 日的订阅账户里，面板把 32 条记录全部标为在线，其中一条是官网提示。截图中的香港、日本、新加坡和台湾线路标注 VLESS、1 倍扣量。导入菜单列有 Clash、Shadowrocket 和 sing-box。[节点列表与客户端导入截图](https://jichangceshi.com/posts/xiaomingcloud#小明cloud节点状态与客户端)
 
 机场推荐View 对随机节点做自动测速。其 12 月 3 日的记录列出下载 **241.4 Mbps、延迟 32.9 ms**。12 月 5 日的下载值达到探针的 **400 Mbps 上限**，延迟也升到 **119.7 ms**。后一天的记录同时出现了更高的吞吐量和更长的延迟。两条记录没有列出各自的节点和接入运营商，无法据此判断同一条线路在晚高峰有多快。[小明Cloud 的逐日测速记录](https://view.jichang.io/xiaomingcloud) · [探针采样说明](https://view.jichang.io/methodology)
 

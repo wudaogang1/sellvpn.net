@@ -629,7 +629,8 @@ if (distIsFresh) {
   for (const htmlFile of walk(distDir, (file) => file.endsWith('.html'))) {
     const route = renderedRouteForFile(htmlFile)
     const html = fs.readFileSync(htmlFile, 'utf8')
-    const mainCount = countMainLandmarks(parseHtml(html))
+    const document = parseHtml(html)
+    const mainCount = countMainLandmarks(document)
     if (mainCount !== 1) issues.push(`${route}: expected one main landmark; found ${mainCount}`)
     if (legacyRedirects.has(route)) {
       const destination = `${siteUrl}${legacyRedirects.get(route)}`
@@ -641,6 +642,20 @@ if (distIsFresh) {
         issues.push(`${route}: static redirect must immediately refresh, link and canonicalize to ${destination}`)
       }
       continue
+    }
+    if (route === '/article/w4q5524n/' && !/<!--email_off--><a\b[^>]*href="mailto:[^"]+"[^>]*>[^<]+<\/a><!--\/email_off-->/.test(html)) {
+      issues.push(`${route}: protect the public mailto link from Cloudflare rewriting`)
+    }
+    for (const element of renderedElements(document)) {
+      if (element.tagName !== 'a') continue
+      const href = domAttribute(element, 'href') || ''
+      if (href.startsWith('/cdn-cgi/l/email-protection')) {
+        issues.push(`${route}: Cloudflare email protection URL is not a page`)
+      }
+      if (/^\/(?!\/).+\.(?:csv|zip)$/i.test(href)) {
+        if (!publicAssets.has(href)) issues.push(`${route}: missing download ${href}`)
+        if (domAttribute(element, 'download') === undefined) issues.push(`${route}: missing download attribute on ${href}`)
+      }
     }
     const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0])
     const linkTags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0])

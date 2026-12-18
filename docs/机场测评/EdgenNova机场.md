@@ -22,7 +22,7 @@ description: EdgenNova（边缘节点）机场测评，整理 15 元体验月付
 
 **已经在用 Clash 或小火箭？** 12 月 9 日核对的 EdgenNova 仪表板有客户端下载，未见通用订阅导出入口。需要继续使用现有客户端时，请先确认所选档位能否导出，也可[比较有第三方订阅记录的其他套餐](/posts/vpn-airport-ranking-2026/?client=supported#plans)。
 
-- 官网入口：[https://sell.edgenovaaff.com](https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8)
+- 官网入口：[EdgenNova 邀请注册页](https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8)
 - 入门价格：**15元/月，限时体验月付小包**
 - 8 月 4 日推广资料列有首单 7.8 折码 `SE888`，适用套餐与订单金额待核对。
 - 推荐定位：**备用机场 / 横向对比 / 短周期体验**
@@ -52,7 +52,7 @@ EdgenNova机场更适合以下用户：
 
 EdgenNova机场官网入口：
 
-[https://sell.edgenovaaff.com](https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8)
+[EdgenNova 邀请注册页](https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8)
 
 通常购买流程如下：
 

@@ -22,7 +22,7 @@ description: COCODUCK 个人套餐每月 100 GB，迷你鸭年付档每月 40 GB
 
 **cocoduck机场** 是一款适合轻量使用、新手体验和备用订阅观察的机场服务。对于首次接触机场的用户来说，建议先关注官网入口、套餐透明度、节点稳定性、客户端教程和售后渠道，不要只看宣传词。
 
-- 官网入口：[https://www.cocoduck.live](https://www.cocoduck.live/auth/register?code=cdb08a39e6)
+- 官网入口：[COCODUCK 邀请注册页](https://www.cocoduck.live/auth/register?code=cdb08a39e6)
 - 优惠码：**暂无公开优惠码**
 - 推荐定位：**新手体验 / 轻量备用 / 短周期测试**
 - 购买建议：**先短周期体验，确认稳定后再续费**
@@ -46,7 +46,7 @@ cocoduck机场是一个提供代理节点订阅的科学上网服务。用户购
 
 cocoduck机场官网入口：
 
-[https://www.cocoduck.live](https://www.cocoduck.live/auth/register?code=cdb08a39e6)
+[COCODUCK 邀请注册页](https://www.cocoduck.live/auth/register?code=cdb08a39e6)
 
 注册链接中的 `code` 是邀请参数。机场测试 8 月整理的活动资料没有列出固定折扣，优惠金额需要在所选订单上核对。[COCODUCK 活动记录](https://jichangceshi.com/posts/airport-compare)
 

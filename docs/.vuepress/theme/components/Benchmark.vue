@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </section>
-    <details v-if="!preview">
+    <details v-if="!preview" id="local-test">
       <summary>想一次测多个节点？下载本地批量测速工具</summary>
       <p>
         适用于装有 Docker 的电脑。解压后在该目录执行 <code>docker compose up -d --build</code>，打开
