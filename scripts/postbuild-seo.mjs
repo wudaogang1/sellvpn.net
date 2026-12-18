@@ -297,6 +297,13 @@ for (const file of walk(distDir, (item) => item.endsWith('.html'))) {
     if (updated !== tag) updatedImages += 1
     return updated
   })
+  // Keep Cloudflare from replacing the public contact link with /cdn-cgi/l/email-protection.
+  if (route === '/article/w4q5524n/') {
+    next = next.replace(
+      /(?<!<!--email_off-->)<a\b[^>]*\bhref="mailto:[^"]+"[^>]*>[^<]*<\/a>/gi,
+      '<!--email_off-->$&<!--/email_off-->',
+    )
+  }
   next = removeMetaName(next, 'keywords')
 
   next = upsertMetaName(
