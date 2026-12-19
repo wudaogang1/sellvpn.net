@@ -1,0 +1,1 @@
+function e(e){return e.normalize(`NFKC`).toLowerCase().replace(/\s+/g,``).replace(/机场$/,``)}export{e as t};

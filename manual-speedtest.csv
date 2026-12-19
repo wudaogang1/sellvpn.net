@@ -1,0 +1,10 @@
+﻿服务商,测试日期,当地时间,时区,大致地区,网络运营商及接入方式,官方客户端和版本,客户端所选节点代号,标称地区,出口国家或地区,出口与直连是否相同,测速目标,单次下载量(MiB),轮次,状态（成功、失败或未测）,首字节(ms),下载速度(Mbps),失败原因或备注,脱敏截图文件名,与服务商的关系
+,,,,,,,直连,,,,speed.cloudflare.com,4,1,未测,,,,,
+,,,,,,,直连,,,,speed.cloudflare.com,4,2,未测,,,,,
+,,,,,,,直连,,,,speed.cloudflare.com,4,3,未测,,,,,
+,,,,,,,A,,,,speed.cloudflare.com,4,1,未测,,,,,
+,,,,,,,A,,,,speed.cloudflare.com,4,2,未测,,,,,
+,,,,,,,A,,,,speed.cloudflare.com,4,3,未测,,,,,
+,,,,,,,B,,,,speed.cloudflare.com,4,1,未测,,,,,
+,,,,,,,B,,,,speed.cloudflare.com,4,2,未测,,,,,
+,,,,,,,B,,,,speed.cloudflare.com,4,3,未测,,,,,
