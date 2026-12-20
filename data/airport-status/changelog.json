@@ -33,5 +33,12 @@
     "checkedAt": "2026-12-20T07:20:22.840Z",
     "available": true,
     "source": "github-actions"
+  },
+  {
+    "id": "cocoduck",
+    "name": "COCODUCK",
+    "checkedAt": "2026-12-20T18:03:12.207Z",
+    "available": false,
+    "source": "github-actions"
   }
 ]
