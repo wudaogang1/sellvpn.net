@@ -1,234 +1,234 @@
 {
   "windowDays": 30,
-  "asOf": "2026-12-19T17:58:43.948Z",
+  "asOf": "2026-12-20T07:20:26.553Z",
   "results": [
     {
       "id": "xxyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "dalaoyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "guangnianti",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "huanqiuti",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "jisu123",
-      "checks": 14,
-      "availableChecks": 10,
-      "availabilityPct": 71.43
+      "checks": 15,
+      "availableChecks": 11,
+      "availabilityPct": 73.33
     },
     {
       "id": "kuaili",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "liulianyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "shanshuiyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "shandianshu",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "shenxing",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "wangjikuai",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "xiaomingcloud",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "xinghuayun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "yunjiexian",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "cocoduck",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "edgenova",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "u1s1",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "andy",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "baoyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "guangsucloud",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "jisucloud",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "jinyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "jiuyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "liyun",
-      "checks": 14,
-      "availableChecks": 13,
-      "availabilityPct": 92.86
+      "checks": 15,
+      "availableChecks": 14,
+      "availabilityPct": 93.33
     },
     {
       "id": "miaomiaoyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "quanqiuyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "sujie",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "wenlianyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "wuyou",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "pandacloud",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "yihao-one",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "99ba",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "firefly",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "flybit",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "ssone",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "chongshangyunxiao",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "shunyun",
-      "checks": 14,
-      "availableChecks": 14,
+      "checks": 15,
+      "availableChecks": 15,
       "availabilityPct": 100
     },
     {
       "id": "weituyun",
-      "checks": 14,
+      "checks": 15,
       "availableChecks": 3,
-      "availabilityPct": 21.43
+      "availabilityPct": 20
     }
   ]
 }
