@@ -1,7 +1,7 @@
 {
-  "runId": "50756303311",
+  "runId": "50908022592",
   "source": "github-actions",
-  "checkedAt": "2026-12-21T08:02:24.612Z",
+  "checkedAt": "2026-12-21T21:57:01.142Z",
   "results": [
     {
       "id": "xxyun",
@@ -9,13 +9,19 @@
       "entryUrl": "https://www.xx-yun.com/?code=lZlwmBj9",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:19.587Z",
+      "checkedAt": "2026-12-21T21:54:54.782Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://www.xx-yun.com/?code=lZlwmBj9",
-      "latencyMs": 234,
+      "latencyMs": 91,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "dalaoyun",
@@ -23,13 +29,18 @@
       "entryUrl": "https://wudaogang0.dalaoyunaff.com/#/?code=oP4w0Bbh",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:19.938Z",
+      "checkedAt": "2026-12-21T21:54:12.189Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang0.dalaoyunaff.com/",
-      "latencyMs": 531,
+      "latencyMs": 469,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "guangnianti",
@@ -37,13 +48,18 @@
       "entryUrl": "https://sellvpn.gntvipaff.cc/#/?code=btzIT9Fo",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.068Z",
+      "checkedAt": "2026-12-21T21:56:05.586Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://sellvpn.gntvipaff.cc/",
-      "latencyMs": 660,
+      "latencyMs": 564,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": "NETWORK"
+      }
     },
     {
       "id": "huanqiuti",
@@ -51,13 +67,18 @@
       "entryUrl": "https://wudaogang.huanqiutiaff.com/#/?code=vRWVDhFs",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.034Z",
+      "checkedAt": "2026-12-21T21:54:12.458Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.huanqiutiaff.com/",
-      "latencyMs": 624,
+      "latencyMs": 477,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "jisu123",
@@ -65,13 +86,18 @@
       "entryUrl": "https://se.jisuyun666.com/#/register?code=c6J3RYiY",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.965Z",
+      "checkedAt": "2026-12-21T21:53:57.865Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://103.112.99.15/",
-      "latencyMs": 1555,
+      "latencyMs": 1282,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "kuaili",
@@ -79,13 +105,18 @@
       "entryUrl": "https://wudao01.kuailiaff.com/#/?code=ngH6LgR6",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.016Z",
+      "checkedAt": "2026-12-21T21:54:12.466Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudao01.kuailiaff.com/",
-      "latencyMs": 605,
+      "latencyMs": 480,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "liulianyun",
@@ -93,13 +124,18 @@
       "entryUrl": "https://wudaogang.liulianyunaff.com/#/?code=qrZTGPlG",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.144Z",
+      "checkedAt": "2026-12-21T21:54:19.659Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.liulianyunaff.com/",
-      "latencyMs": 556,
+      "latencyMs": 417,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "shanshuiyun",
@@ -107,13 +143,18 @@
       "entryUrl": "https://47.86.34.254:5210/#/register?code=34VmQtXl",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.479Z",
+      "checkedAt": "2026-12-21T21:54:18.344Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://47.86.34.254:5210/",
-      "latencyMs": 541,
+      "latencyMs": 460,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "shandianshu",
@@ -121,13 +162,18 @@
       "entryUrl": "https://wudaogang.shandianshuaff.com/#/?code=oE1NhRah",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.567Z",
+      "checkedAt": "2026-12-21T21:54:34.214Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.shandianshuaff.com/",
-      "latencyMs": 551,
+      "latencyMs": 413,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "shenxing",
@@ -135,13 +181,18 @@
       "entryUrl": "https://wudaogang0.shenxingaff.com/#/?code=V3kBm6Cv",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.564Z",
+      "checkedAt": "2026-12-21T21:54:36.547Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang0.shenxingaff.com/",
-      "latencyMs": 530,
+      "latencyMs": 457,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "wangjikuai",
@@ -149,13 +200,19 @@
       "entryUrl": "https://ygduea.xn--66tw07h.com",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.436Z",
+      "checkedAt": "2026-12-21T21:55:22.777Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://ygduea.xn--66tw07h.com/",
-      "latencyMs": 367,
+      "latencyMs": 310,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "xiaomingcloud",
@@ -163,13 +220,18 @@
       "entryUrl": "https://se.xiaomingtg.com/#/register?invite_code=MTlZ4Jth",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.515Z",
+      "checkedAt": "2026-12-21T21:54:27.230Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://47.239.8.1/",
-      "latencyMs": 1371,
+      "latencyMs": 1339,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "xinghuayun",
@@ -177,13 +239,18 @@
       "entryUrl": "https://se.xinghuatg.com/#/register?code=sOmtqz6S",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.854Z",
+      "checkedAt": "2026-12-21T21:54:34.744Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://216.236.61.23:8888/",
-      "latencyMs": 1418,
+      "latencyMs": 1367,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "yunjiexian",
@@ -191,13 +258,18 @@
       "entryUrl": "https://wudaogang0.yunjiexianaff.com/#/?code=C5fSiHQU",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.007Z",
+      "checkedAt": "2026-12-21T21:54:56.282Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang0.yunjiexianaff.com/",
-      "latencyMs": 528,
+      "latencyMs": 417,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "cocoduck",
@@ -205,11 +277,11 @@
       "entryUrl": "https://www.cocoduck.live/auth/register?code=cdb08a39e6",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:20.664Z",
+      "checkedAt": "2026-12-21T21:54:34.810Z",
       "available": false,
       "httpStatus": 403,
       "finalUrl": "https://www.cocoduck.live/auth/register?code=cdb08a39e6",
-      "latencyMs": 100,
+      "latencyMs": 66,
       "tlsValid": true,
       "error": "HTTP_403"
     },
@@ -219,13 +291,18 @@
       "entryUrl": "https://sell.edgenovaaff.com/#/register?code=0hcQ2OF8",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.108Z",
+      "checkedAt": "2026-12-21T21:54:46.405Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://sell.edgenovaaff.com/",
-      "latencyMs": 540,
+      "latencyMs": 387,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "u1s1",
@@ -233,13 +310,18 @@
       "entryUrl": "https://sellvpn.vipaff.cc/#/?code=efD0Kxqq",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.313Z",
+      "checkedAt": "2026-12-21T21:54:40.347Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://sellvpn.vipaff.cc/",
-      "latencyMs": 649,
+      "latencyMs": 567,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": "NETWORK"
+      }
     },
     {
       "id": "andy",
@@ -247,13 +329,18 @@
       "entryUrl": "https://se.andygg.com/#/register?code=lAiIqFaC",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.328Z",
+      "checkedAt": "2026-12-21T21:54:47.057Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://69.63.217.12/",
-      "latencyMs": 1363,
+      "latencyMs": 1548,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "baoyun",
@@ -261,13 +348,18 @@
       "entryUrl": "https://141.11.77.85:8888/#/register?code=nOhXZZTH",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.586Z",
+      "checkedAt": "2026-12-21T21:54:52.592Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://141.11.77.85:8888/",
-      "latencyMs": 578,
+      "latencyMs": 471,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "guangsucloud",
@@ -275,13 +367,19 @@
       "entryUrl": "https://wudaogang.gsyaff.com/#/?code=3t2CE1r6",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:21.564Z",
+      "checkedAt": "2026-12-21T21:55:52.017Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.gsyaff.com/",
-      "latencyMs": 456,
+      "latencyMs": 379,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": 200,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "jisucloud",
@@ -289,13 +387,18 @@
       "entryUrl": "https://se.jisu518.com/#/register?code=IJv17tXC",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.793Z",
+      "checkedAt": "2026-12-21T21:55:01.214Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://8.218.129.235:44301/",
-      "latencyMs": 1479,
+      "latencyMs": 1291,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "jinyun",
@@ -303,13 +406,18 @@
       "entryUrl": "https://216.236.63.115/#/register?code=zWJ7xL3p",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.105Z",
+      "checkedAt": "2026-12-21T21:55:01.063Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://216.236.63.115/",
-      "latencyMs": 590,
+      "latencyMs": 453,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "jiuyun",
@@ -317,27 +425,37 @@
       "entryUrl": "https://216.236.63.122/#/register?invite_code=ME4z89ej",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.219Z",
+      "checkedAt": "2026-12-21T21:55:02.371Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://216.236.63.122/",
-      "latencyMs": 655,
+      "latencyMs": 539,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "liyun",
       "name": "鲤云",
-      "entryUrl": "https://103.73.220.148:8888/app.html#/register?code=HrOwGxY9",
+      "entryUrl": "https://103.73.220.148:8888/#/register?code=HrOwGxY9",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.160Z",
+      "checkedAt": "2026-12-21T21:55:08.796Z",
       "available": true,
       "httpStatus": 200,
-      "finalUrl": "https://103.73.220.148:8888/app.html",
-      "latencyMs": 574,
+      "finalUrl": "https://103.73.220.148:8888/",
+      "latencyMs": 463,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "miaomiaoyun",
@@ -345,13 +463,18 @@
       "entryUrl": "https://141.11.77.26/#/register?code=L09kqV2V",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.439Z",
+      "checkedAt": "2026-12-21T21:55:07.436Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://141.11.77.26/",
-      "latencyMs": 585,
+      "latencyMs": 452,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "quanqiuyun",
@@ -359,13 +482,19 @@
       "entryUrl": "https://sellvpn.gcvipaff.cc/#/?code=eZQbQpGe",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.787Z",
+      "checkedAt": "2026-12-21T21:56:07.174Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://sellvpn.gcvipaff.cc/",
-      "latencyMs": 681,
+      "latencyMs": 557,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "sujie",
@@ -373,13 +502,18 @@
       "entryUrl": "https://wudaogang.speedworldaff.com/#/register?code=ITNrq6EJ",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.633Z",
+      "checkedAt": "2026-12-21T21:55:19.965Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.speedworldaff.com/",
-      "latencyMs": 473,
+      "latencyMs": 351,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "wenlianyun",
@@ -387,13 +521,18 @@
       "entryUrl": "https://w2.wenliandl.com/#/register?invite_code=lZq8qX8V",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.073Z",
+      "checkedAt": "2026-12-21T21:55:14.975Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://w2.wenliandl.com/",
-      "latencyMs": 854,
+      "latencyMs": 706,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "wuyou",
@@ -401,13 +540,19 @@
       "entryUrl": "https://wudaogang.worryfreeaff.com/#/?code=vKiprwPh",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.148Z",
+      "checkedAt": "2026-12-21T21:55:50.744Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang.worryfreeaff.com/",
-      "latencyMs": 821,
+      "latencyMs": 478,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": "NETWORK"
+      },
+      "pageAttempts": 2
     },
     {
       "id": "pandacloud",
@@ -415,13 +560,18 @@
       "entryUrl": "https://103.73.220.147:8888/#/register?code=L9ROkS1X",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.027Z",
+      "checkedAt": "2026-12-21T21:55:52.623Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://103.73.220.147:8888/",
-      "latencyMs": 589,
+      "latencyMs": 465,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": 0,
+        "navigationError": null
+      }
     },
     {
       "id": "yihao-one",
@@ -429,13 +579,18 @@
       "entryUrl": "https://47.243.112.133:5111/#/register?code=QJYEY3Rx",
       "isIpEntry": true,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.207Z",
+      "checkedAt": "2026-12-21T21:55:29.520Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://47.243.112.133:5111/",
-      "latencyMs": 574,
+      "latencyMs": 497,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "99ba",
@@ -443,13 +598,19 @@
       "entryUrl": "https://99ba.net/#/register?code=bWUJsTG0",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:22.953Z",
+      "checkedAt": "2026-12-21T21:56:33.801Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://99ba.net/",
-      "latencyMs": 166,
+      "latencyMs": 137,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "firefly",
@@ -457,13 +618,18 @@
       "entryUrl": "https://wudaogang0.fireflyaff.com/#/?code=PZlWmWbX",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.474Z",
+      "checkedAt": "2026-12-21T21:55:59.635Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://wudaogang0.fireflyaff.com/",
-      "latencyMs": 681,
+      "latencyMs": 544,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     },
     {
       "id": "flybit",
@@ -471,13 +637,18 @@
       "entryUrl": "https://www.fb7777.shop/#/register?code=gsg1tyG4",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.900Z",
+      "checkedAt": "2026-12-21T21:55:55.410Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://www.fb7777.shop/",
-      "latencyMs": 947,
+      "latencyMs": 1541,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": "HTTP 403"
+      }
     },
     {
       "id": "ssone",
@@ -485,13 +656,19 @@
       "entryUrl": "https://hello-ssone.com/register?aff=WHsNTynH",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.453Z",
+      "checkedAt": "2026-12-21T21:56:57.098Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://hello-ssone.com/register?aff=WHsNTynH",
-      "latencyMs": 426,
+      "latencyMs": 296,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "chongshangyunxiao",
@@ -499,13 +676,19 @@
       "entryUrl": "https://cpdd.one/?r=16656",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:24.612Z",
+      "checkedAt": "2026-12-21T21:57:01.113Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://789.999865.xyz/?r=16656",
-      "latencyMs": 1539,
+      "latencyMs": 1140,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": null,
+        "navigationError": null
+      },
+      "pageAttempts": 2
     },
     {
       "id": "shunyun",
@@ -513,13 +696,18 @@
       "entryUrl": "https://ddd.jichang.best/#/register?code=BBP8rqS8",
       "isIpEntry": false,
       "attempts": 1,
-      "checkedAt": "2026-12-21T08:02:23.921Z",
+      "checkedAt": "2026-12-21T21:56:32.593Z",
       "available": true,
       "httpStatus": 200,
       "finalUrl": "https://ddd.jichang.best/",
-      "latencyMs": 772,
+      "latencyMs": 707,
       "tlsValid": true,
-      "error": null
+      "error": null,
+      "accountPage": {
+        "formVisible": false,
+        "configStatus": 0,
+        "navigationError": null
+      }
     },
     {
       "id": "weituyun",
@@ -527,13 +715,32 @@
       "entryUrl": "https://sellvpn.v2cvipaff.cc/#/?code=hr6gESut",
       "isIpEntry": false,
       "attempts": 2,
-      "checkedAt": "2026-12-21T08:02:23.572Z",
+      "checkedAt": "2026-12-21T21:56:05.908Z",
       "available": false,
       "httpStatus": null,
       "finalUrl": "https://sellvpn.v2cvipaff.cc/",
-      "latencyMs": 73,
+      "latencyMs": 37,
       "tlsValid": null,
       "error": "ENOTFOUND"
+    },
+    {
+      "id": "yinxingren",
+      "name": "隐形人",
+      "entryUrl": "https://varnexa.invisibleaff.com/",
+      "isIpEntry": false,
+      "attempts": 1,
+      "checkedAt": "2026-12-21T21:56:30.117Z",
+      "available": true,
+      "httpStatus": 200,
+      "finalUrl": "https://varnexa.invisibleaff.com/",
+      "latencyMs": 611,
+      "tlsValid": true,
+      "error": null,
+      "accountPage": {
+        "formVisible": true,
+        "configStatus": 200,
+        "navigationError": null
+      }
     }
   ]
 }
