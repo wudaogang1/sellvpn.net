@@ -14,3 +14,6 @@ docs/.vuepress/dist
 
 .DS_Store
 *.log
+
+# Locally generated public subscriptions
+/docs/.vuepress/public/sub/

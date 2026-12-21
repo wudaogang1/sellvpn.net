@@ -306,6 +306,7 @@ export default defineUserConfig({
       {
         text: '场景专题',
         items: [
+          { text: '免费机场订阅', link: '/free/' },
           { text: '订阅与节点地区', link: '/posts/airport-subscription-clients-regions/' },
           { text: '便宜机场推荐', link: '/posts/cheap-airport-ranking-2026/' },
           { text: 'ChatGPT 地区报错排查', link: '/posts/chatgpt-airport-ranking-2026/' },

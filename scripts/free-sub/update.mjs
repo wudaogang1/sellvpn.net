@@ -1,0 +1,108 @@
+import { isIPv4 } from 'node:net'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
+import { stringify } from 'yaml'
+
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+
+async function configuredUrls() {
+  const config = process.env.SELLVPN_SUB_URLS ??
+    await readFile(join(homedir(), '.config/sellvpn/subscriptions.txt'), 'utf8').catch(() => '')
+  const urls = config.trim().split(/\s+/)
+  if (!urls.every(value => URL.canParse(value) && new URL(value).protocol === 'https:')) {
+    throw Error('Configure SELLVPN_SUB_URLS with HTTPS URLs, one per line.')
+  }
+  return [...new Set(urls)]
+}
+
+// Only accept literal public IPv4 endpoints. Never import upstream rules, DNS,
+// scripts, providers, labels or client settings.
+function publicAddress(host) {
+  if (!isIPv4(host)) return false
+  const [a,b,c] = host.split('.').map(Number)
+  return a > 0 && a < 224 && ![10,127].includes(a)
+    && !(a === 100 && b >= 64 && b <= 127)
+    && !(a === 169 && b === 254)
+    && !(a === 172 && b >= 16 && b <= 31)
+    && !(a === 192 && (b === 168 || (b === 0 && [0,2].includes(c)) || (b === 88 && c === 99)))
+    && !(a === 198 && ([18,19].includes(b) || (b === 51 && c === 100)))
+    && !(a === 203 && b === 0 && c === 113)
+}
+
+export function parseNode(line) {
+  if (line.length > 2048 || !/^(ss|vless):\/\//.test(line) || !URL.canParse(line)) return
+  const url = new URL(line)
+  const { hostname: server, username, searchParams: params } = url
+  const port = Number(url.port)
+  if (!publicAddress(server) || !port || url.password || !['','/'].includes(url.pathname)) return
+  if (url.protocol === 'ss:') {
+    const encoded = username.replace(/%3d/gi, '=').replace(/%2b/gi, '+').replace(/%2f/gi, '/')
+    if (url.search || !/^[\w+/-]+={0,2}$/.test(encoded)) return
+    const auth = Buffer.from(encoded, 'base64')
+    if (auth.toString('base64url') !== encoded.replace(/=+$/, '').replaceAll('+','-').replaceAll('/','_')) return
+    const match = /^(aes-(?:128|192|256)-gcm|chacha20-ietf-poly1305):([!-~]{1,256})$/.exec(auth.toString())
+    if (!match) return
+    return { proxy: { type: 'ss', server, port, cipher: match[1], password: match[2] },
+      uri: `ss://${auth.toString('base64url')}@${server}:${port}` }
+  }
+  if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(username)) return
+  const allowed = ['type','security','sni','host','path','encryption','allowInsecure','fp']
+  if ([...params.keys()].some(k => !allowed.includes(k) || params.getAll(k).length !== 1)) return
+  const { type, security, sni, host = sni, path = '/', encryption = 'none', allowInsecure = '0', fp } = Object.fromEntries(params)
+  if (type !== 'ws' || security !== 'tls' || encryption !== 'none' || !['0','false'].includes(allowInsecure)) return
+  if (![sni,host].every(v => v && /^[a-z0-9.-]{1,253}$/i.test(v)) || !/^\/[!-~]{0,512}$/.test(path)) return
+  if (fp && !['chrome','firefox','safari','ios','android','edge'].includes(fp)) return
+  const proxy = { type: 'vless', server, port, uuid: username, network: 'ws', tls: true,
+    servername: sni, 'ws-opts': { path, headers: { Host: host } } }
+  if (fp) proxy['client-fingerprint'] = fp
+  params.sort()
+  return { proxy, uri: `vless://${username}@${server}:${port}?${params}` }
+}
+
+async function download(url) {
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) })
+  if (!response.ok) throw Error('HTTP ' + response.status)
+  const chunks = []
+  let size = 0
+  for await (const chunk of response.body) {
+    size += chunk.length
+    if (size > 4_000_000) throw Error('Source too large')
+    chunks.push(chunk)
+  }
+  return Buffer.concat(chunks).toString()
+}
+
+export async function generate(urls, read = download) {
+  const results = await Promise.allSettled(urls.map(async url => {
+    const body = (await read(url)).replace(/\s/g, '')
+    if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(body)) throw Error('Invalid subscription')
+    return Buffer.from(body, 'base64').toString().split(/\r?\n/).map(parseNode).filter(Boolean)
+  }))
+  const nodes = new Map()
+  for (const result of results) {
+    const list = result.status === 'fulfilled' ? result.value : []
+    for (const node of list) nodes.set(JSON.stringify(node.proxy), node)
+  }
+  if (!nodes.size) throw Error('No supported nodes. Keeping previous subscription.')
+  const proxies = [], links = []
+  for (const { proxy, uri } of nodes.values()) {
+    const name = `SellVPN ${proxy.type.toUpperCase()} ${String(links.length + 1).padStart(3,'0')}`
+    proxies.push({ name, ...proxy })
+    links.push(uri + '#' + encodeURIComponent(name))
+  }
+  const clash = stringify({ mode: 'rule', 'allow-lan': false, proxies,
+    'proxy-groups': [{ name: 'SellVPN', type: 'select', proxies: proxies.map(p => p.name) }],
+    rules: ['MATCH,SellVPN'] }, { lineWidth: 0 })
+  const status = { updatedAt: new Date().toISOString(), count: nodes.size }
+  return { 'clash.yaml': clash, 'v2ray.txt': Buffer.from(links.join('\n')).toString('base64'),
+    'status.json': JSON.stringify(status, null, 2) + '\n' }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const files = await generate(await configuredUrls())
+  const dir = new URL('../../docs/.vuepress/public/sub/', import.meta.url)
+  await mkdir(dir, { recursive: true })
+  for (const [file, body] of Object.entries(files)) await writeFile(new URL(file, dir), body)
+  console.log(files['status.json'])
+}

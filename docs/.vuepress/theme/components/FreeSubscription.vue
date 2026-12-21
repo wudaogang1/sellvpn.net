@@ -1,0 +1,76 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const formats = [
+  { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', file: 'clash.yaml' },
+  { name: 'V2Ray', clients: 'v2rayN、v2rayNG', file: 'v2ray.txt' },
+]
+const origin = ref('https://sellvpn.net')
+const status = ref('正在读取订阅信息…')
+const feedback = ref('')
+const ready = ref(false)
+
+onMounted(async () => {
+  origin.value = window.location.origin
+  try {
+    const response = await fetch('/sub/status.json', { cache: 'no-store' })
+    if (!response.ok) throw Error()
+    const { updatedAt, count } = await response.json()
+    const time = Date.parse(updatedAt)
+    if (!Number.isInteger(count) || count < 1 || !Number.isFinite(time)) throw Error()
+    const date = new Date(time).toLocaleString('zh-CN', {
+      timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short',
+    })
+    const stale = Date.now() - time > 24 * 3600000
+    status.value = `${count} 个节点 · 北京时间 ${date} 生成${stale ? ' · 已超过 24 小时，请留意节点失效' : ''}`
+    ready.value = true
+  } catch {
+    status.value = '无法读取订阅信息，请稍后刷新页面重试。'
+  }
+})
+
+async function copy(name: string, file: string, event: MouseEvent) {
+  const input = (event.currentTarget as HTMLElement).parentElement?.querySelector('input')
+  try {
+    await navigator.clipboard.writeText(`${origin.value}/sub/${file}`)
+    feedback.value = `已复制 ${name} 订阅地址`
+  } catch {
+    input?.select()
+    feedback.value = '请手动复制选中的地址'
+  }
+}
+</script>
+
+<template>
+  <section class="free-sub" aria-label="免费订阅地址">
+    <p role="status">{{ status }}</p>
+    <p>按客户端复制一条地址即可。两种格式包含相同节点，未检测连通性。请勿用于登录或支付。</p>
+    <div v-for="item in formats" :key="item.file" class="format">
+      <label :for="item.file"><strong>{{ item.name }}</strong> {{ item.clients }}</label>
+      <div class="address">
+        <input :id="item.file" readonly :value="origin + '/sub/' + item.file" @focus="($event.target as HTMLInputElement).select()">
+        <button type="button" :disabled="!ready" :aria-label="'复制 ' + item.name + ' 地址'" @click="copy(item.name, item.file, $event)">复制地址</button>
+      </div>
+    </div>
+    <div class="feedback" role="status">{{ feedback }}</div>
+  </section>
+</template>
+
+<style scoped>
+.free-sub { margin-block: 1rem; }
+.free-sub p:first-child, label { color: var(--vp-c-text-2); font-size: .9rem; }
+.format { margin-top: 1.25rem; }
+strong { color: var(--vp-c-text-1); margin-right: .5rem; font-size: 1.05rem; }
+.address { display: flex; gap: .6rem; margin-top: .45rem; }
+input, button { border-radius: 8px; padding: .65rem .85rem; min-height: 44px; }
+input { flex: 1; min-width: 0; font: .9rem var(--vp-font-family-mono); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); }
+button { color: white; font-weight: 600; background: #136557; }
+button:hover { background: #0e5045; }
+button:disabled { opacity: .6; cursor: wait; }
+:is(input,button):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.feedback { margin-top: .5rem; min-height: 1.5rem; color: var(--vp-c-brand-1); }
+@media (max-width: 540px) {
+  .address { flex-direction: column; }
+  input { font-size: .8rem; padding-inline: .5rem; width: 100%; }
+}
+</style>

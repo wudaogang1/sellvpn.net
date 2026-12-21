@@ -1,6 +1,8 @@
 name: deploy
 
 on:
+  schedule:
+    - cron: '23 0,12 * * *' # 08:23 and 20:23 Asia/Shanghai
   # 每当 push 到 main 分支时触发部署
   # Deployment is triggered whenever a push is made to the main branch.
   push:
@@ -21,6 +23,7 @@ concurrency:
 
 jobs:
   docs:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -45,6 +48,26 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+
+      - name: Test subscription generator
+        run: node --test scripts/free-sub/update.test.mjs
+
+      - name: Restore or refresh SellVPN subscriptions
+        env:
+          SELLVPN_SUB_URLS: ${{ secrets.SELLVPN_SUB_URLS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          public=docs/.vuepress/public
+          if git cat-file -e origin/gh-pages:sub/status.json 2>/dev/null; then
+            git archive origin/gh-pages sub | tar -x -C "$public"
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch || ! -s "$public/sub/status.json" ]]; then
+            node scripts/free-sub/update.mjs
+          fi
+          for file in status.json clash.yaml v2ray.txt; do
+            test -s "$public/sub/$file"
+          done
 
       # 运行构建脚本
       # Run the build script

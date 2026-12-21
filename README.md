@@ -1,5 +1,36 @@
 # SellVPN · 2026 机场推荐与 VPN 选购指南
 
+## 免费机场订阅 · 开发预览
+
+SellVPN 将公开分享的节点去重后，生成 Clash 和 V2Ray 两种订阅。两种格式包含相同的节点，按客户端选一种即可。
+
+**当前是开发分支，尚未上线。** 截图中的地址仅用于本机预览。节点数量来自一次采集，未验证连通性。请勿用于登录重要账号、付款或传输敏感信息。
+
+[手机预览](scripts/free-sub/mobile.png) · [桌面预览](scripts/free-sub/desktop.png) · [采集代码](scripts/free-sub/update.mjs) · [定时任务](.github/workflows/deploy.yml)
+
+![SellVPN 免费机场订阅页面本地预览](scripts/free-sub/desktop.png)
+
+<details>
+<summary>本地运行及更新机制</summary>
+
+使用 Node.js 22 和项目指定的 pnpm 版本，在仓库根目录执行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+node --test scripts/free-sub/update.test.mjs
+node scripts/free-sub/update.mjs
+pnpm docs:build
+pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
+```
+
+打开 `http://127.0.0.1:4189/free/`。订阅文件位于 `/sub/clash.yaml`、`/sub/v2ray.txt`，生成记录位于 `/sub/status.json`。本地生成结果由 Git 忽略。
+
+本地配置保存在仓库外的 `~/.config/sellvpn/subscriptions.txt`，每行一个 HTTPS 订阅地址。GitHub Actions 从仓库密钥 `SELLVPN_SUB_URLS` 读取同样的配置。仅保留使用公网 IPv4 的部分 Shadowsocks AEAD 和 VLESS WebSocket TLS 配置。上线前需确认再分发授权。
+
+合并到 main 后，GitHub Actions 计划每天北京时间 08:23、20:23 重新生成并部署。手动运行 deploy 也会刷新。普通构建沿用 gh-pages 上次生成的文件。未获取到有效配置时终止更新，保留原站内容。
+
+</details>
+
 [**对比 25 家套餐**](https://sellvpn.net/posts/vpn-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme#plans)　·　[**查官网入口状态**](https://sellvpn.net/status/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**按客户端找订阅**](https://sellvpn.net/posts/airport-subscription-clients-regions/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**查优惠码**](https://sellvpn.net/posts/airport-coupon-table/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)
 
 **同样能用约 200 GB，为什么一档标 200 GB，另一档标 1,200 GB？** 如果线路按 6 倍扣量，传输 1 GB 会扣掉 6 GB 额度。比较价格前，先把套餐换算成自己能用的流量，再核对有效期和同时在线设备数。
