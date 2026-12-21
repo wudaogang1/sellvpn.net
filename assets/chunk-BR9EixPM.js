@@ -1,0 +1,1 @@
+import{y as e}from"./chunk-BSppT4Gl.js";import{h as t}from"./chunk-Cz8V4b-T.js";var n={supported:`有通用订阅记录`,conditional:`有条件提供`,limited:`暂停或受限`,unknown:`通用订阅待核`};function r(){let n=t();return e(()=>n.value.subscriptions??{})}export{r as n,n as t};

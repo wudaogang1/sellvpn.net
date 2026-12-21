@@ -1,0 +1,1 @@
+var e=`/images/kuaili/coupon-monthly-2026-11-14.webp`;export{e as t};
