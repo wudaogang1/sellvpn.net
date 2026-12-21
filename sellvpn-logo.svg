@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Sell VPN</title>
-  <desc id="desc">青色盾牌与网络节点组成的 Sell VPN 标志</desc>
-  <rect width="512" height="512" rx="120" fill="#145956"/>
-  <path d="M256 108 375 151v88c0 70-46 128-119 157-73-29-119-87-119-157v-88Z" fill="none" stroke="#d7f3df" stroke-width="24" stroke-linejoin="round"/>
-  <path d="m203 261 53-50 53 50" fill="none" stroke="#d7f3df" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="203" cy="261" r="20" fill="#d7f3df"/>
-  <circle cx="256" cy="211" r="20" fill="#d7f3df"/>
-  <circle cx="309" cy="261" r="20" fill="#d7f3df"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">SellVPN 的微笑电脑</title>
+  <path fill="#233d37" d="M4 0h24v2h2v2h2v24h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+  <path fill="#94aa98" d="M6 2h20v2h2v2h2v20h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z"/>
+  <path fill="#f3edcf" d="M6 2h20v2h2v22H2V6h2V4h2z"/>
+  <path fill="#fffced" d="M6 2h20v1H6zM2 6h1v19H2z"/>
+  <path fill="#233d37" d="M6 4h20v2h2v14h-2v2H6v-2H4V6h2zM18 24h8v2h-8zM5 24h4v2H5z"/>
+  <path fill="#18554d" d="M7 5h18v2h2v12h-2v2H7v-2H5V7h2z"/>
+  <path fill="#367364" d="M7 5h11v1H8v1H6v4H5V7h2z"/>
+  <path fill="#c4fac4" d="M10 8h2v4h-2zM20 8h2v4h-2zM10 14h2v2h8v-2h2v2h-2v2h-8v-2h-2z"/>
+  <path fill="#72c8a0" d="M7 13h3v2H7zM22 13h3v2h-3z"/>
+  <path fill="#edab58" d="M6 24h2v2H6z"/>
+  <path fill="#d9dbc1" d="M6 28h19v1H6z"/>
 </svg>

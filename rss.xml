@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SellVPN</title>
+    <link>https://sellvpn.net/</link>
+    <atom:link href="https://sellvpn.net/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>SellVPN 的网络笔记、客户端教程与机场测评</description>
+    <language>zh-CN</language>
+    <item>
+      <title>40 家机场订阅与客户端对照｜Clash 支持、官方客户端和节点地区</title>
+      <link>https://sellvpn.net/posts/airport-subscription-clients-regions/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/airport-subscription-clients-regions/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>按机场查找第三方订阅能否导入 Clash、小火箭或 sing-box，比较官方客户端下载平台、付费和客服申请条件，并查看对应的节点地区、记录日期及资料来源。</description>
+    </item>
+    <item>
+      <title>极速123 机场测评｜1200G 月付折合多少流量，年付和备用包怎么选</title>
+      <link>https://sellvpn.net/posts/jisu123-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/jisu123-review-2026/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>极速123 标价 15.99 元的 1200G 月付按 6 倍扣量折合约 200GB。对照首单验券、备用包成本和珠海联通香港节点的 Ping 与丢包记录。</description>
+    </item>
+    <item>
+      <title>小明Cloud 机场测评｜5 元月付和 365 天流量包怎么选</title>
+      <link>https://sellvpn.net/posts/xiaomingcloud-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/xiaomingcloud-review-2026/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>小明Cloud 的 5 元 200GB 月付已由站长确认同时在线设备不限。对照商品卡的设备标注，比较三档月付、365 天流量包及续购后的余额。</description>
+    </item>
+    <item>
+      <title>杏花云机场测评｜3 元月付、31 条节点的流量倍率与晚间测速</title>
+      <link>https://sellvpn.net/posts/xinghuayun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/xinghuayun-review-2026/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>对比杏花云六款套餐的价格、标称流量和设备上限，核对 365 天包 31 条节点的倍率，并解读广西移动 21 个节点的晚间测速。</description>
+    </item>
+    <item>
+      <title>Telegram 极搜停运后怎么办？退款已截止，如何查账和找回频道</title>
+      <link>https://sellvpn.net/posts/telegram-jisou-shutdown/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/telegram-jisou-shutdown/</guid>
+      <pubDate>Wed, 02 Dec 2026 17:30:00 GMT</pubDate>
+      <description>Telegram 极搜已停运，退款申请于 2026 年 12 月 7 日截止。了解团队对停运的回应，按原公告核对广告退款、推广收益、防封保险和 UT 钱包记录，也可找回旧频道或使用其他中文搜索机器人。</description>
+    </item>
+    <item>
+      <title>安迪 AnDy Cloud 机场｜100GB 月付、50GB 年付与流量覆盖规则</title>
+      <link>https://sellvpn.net/posts/andy-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/andy-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>对照安迪 100GB 月付与 50GB 年付的验券金额、同时可用设备数，说明月度重置和重复购买一次性 1000GB 的处理方式。</description>
+    </item>
+    <item>
+      <title>宝云机场｜200GB 月付价格、500GB 季付与节点倍率</title>
+      <link>https://sellvpn.net/posts/baoyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/baoyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>宝云 200GB 月付券后预览 3.20 元。对照两款 500GB 季付的设备数、五地节点的 2 倍扣量标注，以及 365 天备用包的有效期。</description>
+    </item>
+    <item>
+      <title>锦云机场套餐｜50GB 月付、365 天流量包和 2026888 优惠码</title>
+      <link>https://sellvpn.net/posts/jinyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/jinyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>锦云 50GB 月付验券后显示 ¥4.80。对照按月重置的五档套餐、365 天总量包与不限时包，说明优惠码 2026888 适用范围和设备数标注差异。</description>
+    </item>
+    <item>
+      <title>极速Cloud 机场｜新人体验、1000GB 月付与不限时包怎么选</title>
+      <link>https://sellvpn.net/posts/jisucloud-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/jisucloud-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>对照极速Cloud 新人体验、常规 1000GB 月付和一次性流量包，整理 ikds88 验券记录、标注设备数与重复购买时的余额问题。</description>
+    </item>
+    <item>
+      <title>九云机场｜9yun 月付折扣、365 天流量包和节点倍率</title>
+      <link>https://sellvpn.net/posts/jiuyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/jiuyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>九云 150GB 月付验券预览为 4.80 元。对照三档月付、两种有效期的流量包及节点倍率，说明换套餐前应核对的旧额度。</description>
+    </item>
+    <item>
+      <title>鲤云机场套餐｜100GB 月付 ¥5，大鲤月付与季付费用对比</title>
+      <link>https://sellvpn.net/posts/liyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/liyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>鲤云后台的小鲤 100GB 月付标价 ¥5，大鲤 400GB 季付标价 ¥30。本文比较四种月度额度、三种总量包，并区分新人券验券结果与实际账单。</description>
+    </item>
+    <item>
+      <title>秒秒云机场套餐｜探花月付、特惠季付与福气包怎么选</title>
+      <link>https://sellvpn.net/posts/miaomiaoyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/miaomiaoyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>秒秒云探花月付与特惠季付的区别在于首次付款金额和每月额度。本文对照 11 月 14 日的验券报价，并说明福气包期限与设备数的标注差异。</description>
+    </item>
+    <item>
+      <title>熊猫Cloud 机场套餐｜300GB 月付、红包流量包与 88888 优惠码</title>
+      <link>https://sellvpn.net/posts/pandacloud-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/pandacloud-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>熊猫Cloud 的 300GB 月付验券后显示 ¥5.40。对照 500GB 季付、600GB 月付和两款 365 天红包流量包，说明设备上限与一次性包的期限差异。</description>
+    </item>
+    <item>
+      <title>稳连云机场套餐｜月付价格、wenlian 验券范围与流量重置</title>
+      <link>https://sellvpn.net/posts/wenlianyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/wenlianyun-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>稳连云 100GB 月付标价 ¥8。根据 11 月 15 日的商店记录，说明 wenlian 在哪些套餐通过验证、哪些流量包无法用券，以及流量按哪一天重置。</description>
+    </item>
+    <item>
+      <title>一号 One 机场套餐｜¥7 月付、128GB 季付和一次性流量包</title>
+      <link>https://sellvpn.net/posts/yihao-one-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/yihao-one-review-2026/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>一号 One（一号 Cloud）100GB 月付与 128GB 特惠季付的价格对照，附 365 天流量包期限差异、优惠码 yihao 的核验进度及客户端导入方式。</description>
+    </item>
+    <item>
+      <title>大佬云机场测评（2026）｜财云 100GB 套餐、dly88 与 iOS 配置</title>
+      <link>https://sellvpn.net/posts/dalaoyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/dalaoyun-review-2026/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>大佬云财云 100GB 月付原价 19.99 元，用 dly88 曾结算为 13.99 元。查看月付和年付差价、香港超时样本，以及 iOS 识别码和订阅导入限制。</description>
+    </item>
+    <item>
+      <title>Firefly 机场测评 2026｜套餐价格、优惠码与不限时流量包</title>
+      <link>https://sellvpn.net/posts/firefly-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/firefly-review-2026/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Firefly 机场怎么样？对比 2026 年 8 月记录的 ¥25/月 Lite、¥96 年付与 100GB 不限时包，整理节点地区、客户端入口和优惠码 firefly 的适用情况。</description>
+    </item>
+    <item>
+      <title>环球梯机场测评（2026）｜HQ66 券后价、流量有效期与通用订阅</title>
+      <link>https://sellvpn.net/posts/huanqiuti-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/huanqiuti-review-2026/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>环球梯微享月付 15 元含 60GB，轻享用 HQ66 曾结算为 15.20 元。核对轻享额度差异、一次性包的 365 天有效期和客服领取订阅的流程。</description>
+    </item>
+    <item>
+      <title>榴莲云机场测评（2026）｜ll88 优惠码、140GB 月付与不限时流量包</title>
+      <link>https://sellvpn.net/posts/liulianyun-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/liulianyun-review-2026/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>榴莲云小榴莲 140GB 用 ll88 曾结算为 16.80 元月付。对比 50GB 入门档、96 元年付和 100GB 不限时包，并说明五地节点样本的差异。</description>
+    </item>
+    <item>
+      <title>闪电鼠机场测评（2026）｜sd88 券后价、50GB 与 100GB 月付怎么选</title>
+      <link>https://sellvpn.net/posts/shandianshu-review-2026/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/shandianshu-review-2026/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>闪电鼠机场限时版原价 15 元含 50GB，性价版用 sd88 曾降至 13.92 元含 100GB。对照优惠适用范围、一次性包额度差异及五地节点延迟。</description>
+    </item>
+  </channel>
+</rss>
