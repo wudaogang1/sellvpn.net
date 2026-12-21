@@ -7,6 +7,7 @@ import { plumeTheme } from 'vuepress-theme-plume'
 import { getExternalHttpUrl, isAffiliateUrl } from './affiliate-hosts.mjs'
 import { planExplorerMarkdown } from './planExplorerMarkdown'
 import { responsiveTables } from './responsiveTables'
+import { blogFeed } from './blogFeed'
 import { homeAirportDirectory } from './homeAirports'
 import { airportCatalogMarkdown } from '../../scripts/airport-catalog.mjs'
 import { airportReviewBrands } from './theme/airportReviewBrands'
@@ -275,7 +276,10 @@ export default defineUserConfig({
     ['meta', { name: 'theme-color', content: '#f8f8f5', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#111f29', media: '(prefers-color-scheme: dark)' }],
     ['meta', { name: 'format-detection', content: 'telephone=no' }],
-    ['link', { rel: 'icon', href: '/sellvpn-logo.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'SellVPN', href: '/rss.xml' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
+    ['link', { rel: 'icon', href: '/sellvpn-logo.svg?v=2', type: 'image/svg+xml', sizes: 'any' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }],
   ],
   markdown: {
     links: {
@@ -285,7 +289,7 @@ export default defineUserConfig({
       },
     },
   },
-  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin(), homeAirportDirectory, subscriptionIndex],
+  plugins: [seoMarkdownPlugin(), generatedPageSeoPlugin(), homeAirportDirectory, subscriptionIndex, blogFeed],
   theme: plumeTheme({
     home: '/',
     hostname: siteUrl,
@@ -298,14 +302,17 @@ export default defineUserConfig({
     contributors: false,
 
     navbar: [
-      { text: '机场对比', link: '/posts/vpn-airport-ranking-2026/' },
-      { text: '在线测速', link: '/speedtest/' },
-      { text: '入口监测', link: '/status/' },
-      { text: '测评目录', link: '/reviews/' },
-      { text: '优惠码', link: '/posts/airport-coupon-table/' },
+      { text: '首页', link: '/' },
+      { text: '归档', link: '/blog/archives/' },
+      { text: '免费机场', link: '/free/' },
       {
-        text: '场景专题',
+        text: '机场指南',
         items: [
+          { text: '机场名录', link: '/airports/' },
+          { text: '套餐对比', link: '/posts/vpn-airport-ranking-2026/' },
+          { text: '测评目录', link: '/reviews/' },
+          { text: '入口监测', link: '/status/' },
+          { text: '优惠码', link: '/posts/airport-coupon-table/' },
           { text: '订阅与节点地区', link: '/posts/airport-subscription-clients-regions/' },
           { text: '便宜机场推荐', link: '/posts/cheap-airport-ranking-2026/' },
           { text: 'ChatGPT 地区报错排查', link: '/posts/chatgpt-airport-ranking-2026/' },
@@ -315,7 +322,7 @@ export default defineUserConfig({
         ],
       },
       {
-        text: '使用指南',
+        text: '教程',
         items: [
           {
             text: '入门与选购',
@@ -337,9 +344,10 @@ export default defineUserConfig({
           },
         ],
       },
-      { text: '文章索引', link: '/blog/' },
+      { text: '友链', link: '/friends/' },
+      { text: '关于', link: '/about/' },
     ],
-    navbarSocialInclude: ['Telegram'],
+    navbarSocialInclude: [],
     social: [
       {
         icon: {

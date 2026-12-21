@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { RouteLink, useRouteLocale } from 'vuepress/client'
 import { NotFound as PlumeNotFound, useData } from 'vuepress-theme-plume/client'
+import NavLogo from '../components/NavLogo.vue'
+import SiteFooter from '../components/SiteFooter.vue'
 
 const { theme } = useData()
 const home = useRouteLocale()
@@ -8,6 +10,12 @@ const home = useRouteLocale()
 
 <template>
   <PlumeNotFound>
+    <template #nav-bar-title-before>
+      <NavLogo />
+    </template>
+    <template #footer-content>
+      <SiteFooter />
+    </template>
     <template #not-found>
       <main class="not-found">
         <p class="code">{{ theme.notFound?.code ?? '404' }}</p>

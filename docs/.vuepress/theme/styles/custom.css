@@ -97,7 +97,7 @@
 }
 
 .vp-navbar:not(.has-sidebar) .wrapper > .container {
-  max-width: 1200px;
+  max-width: 1000px;
 }
 
 .vp-navbar:not(.has-sidebar) .wrapper {
@@ -119,10 +119,16 @@
 
 .vp-navbar .vp-navbar-menu {
   align-items: center;
-  gap: clamp(0px, 0.45vw, 8px);
-  margin-right: auto;
-  margin-left: clamp(12px, 3vw, 48px);
+  gap: clamp(2px, .8vw, 14px);
+  margin-inline: auto 18px;
   order: -1;
+}
+
+@media (max-width: 880px) {
+  .vp-navbar .vp-navbar-menu {
+    margin-inline: auto 6px;
+    gap: 0;
+  }
 }
 
 .vp-navbar-menu .navbar-menu-link,
@@ -141,14 +147,23 @@
   font-weight: 600;
 }
 
-.vp-navbar-menu .navbar-menu-link:is(.active, :hover),
-.vp-navbar-menu .vp-navbar-menu-group:is(.active, :hover) > .button,
+.vp-navbar-menu .navbar-menu-link:hover,
+.vp-navbar-menu .vp-navbar-menu-group:hover > .button,
 .vp-navbar-menu .vp-navbar-menu-group > .button[aria-expanded="true"] {
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
 }
 
-.vp-navbar-menu .vp-navbar-menu-group:is(.active, :hover) .text,
+.vp-navbar-menu .navbar-menu-link.active,
+.vp-navbar-menu .vp-navbar-menu-group.active > .button .text {
+  color: var(--vp-c-brand-1);
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.vp-navbar-menu .vp-navbar-menu-group:hover .text,
 .vp-navbar-menu .vp-navbar-menu-group > .button[aria-expanded="true"] .text {
   color: var(--vp-c-brand-1);
 }
@@ -165,20 +180,20 @@
   box-shadow: var(--sellvpn-shadow);
 }
 
-.vp-navbar-search .mini-search-button {
-  width: 40px;
+.vp-navbar .vp-navbar-search .mini-search-button {
+  width: 36px;
   height: 38px;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--sellvpn-c-line);
+  border: 0;
   border-radius: 7px;
-  background: var(--sellvpn-c-panel);
+  background: transparent;
 }
 
 .vp-navbar-search .mini-search-button .mini-search-search-icon {
   top: auto;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin: 0;
 }
 
@@ -200,28 +215,12 @@
   .vp-navbar .vp-navbar-search {
     margin-left: 16px;
   }
-
-  .vp-navbar-search .mini-search-button {
-    width: auto;
-    gap: 12px;
-    padding: 0 10px;
-  }
-
-  .vp-navbar-search .mini-search-button .mini-search-button-placeholder {
-    display: block;
-    margin: 0 0 0 7px;
-    padding: 0;
-  }
-
-  .vp-navbar-search .mini-search-button .mini-search-button-keys {
-    display: flex;
-  }
 }
 
 .vp-layout .vp-footer {
-  padding: 20px clamp(20px, 4.2vw, 52px);
-  border-top: 1px solid var(--sellvpn-c-line);
-  background: var(--sellvpn-c-soft);
+  padding: 24px clamp(20px, 4.2vw, 52px);
+  border-top: 1px solid transparent;
+  background: transparent;
 }
 
 .sellvpn-footer-inner {
@@ -230,7 +229,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px 32px;
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -359,8 +358,23 @@
   color: var(--sellvpn-c-muted);
 }
 
-.sellvpn-reviews-page .vp-doc-meta {
+.sellvpn-reviews-page .vp-doc-meta,
+.sellvpn-about-page .vp-breadcrumb,
+.sellvpn-about-page .vp-doc-meta,
+.sellvpn-friends-page .vp-doc-meta {
   display: none;
+}
+
+.sellvpn-about-page .vp-doc-title,
+.sellvpn-friends-page .vp-doc-title {
+  margin-bottom: 26px;
+}
+
+.sellvpn-about-page .vp-doc-container .vp-doc.plume-content h2 {
+  margin-top: clamp(32px, 4vw, 46px);
+  padding: 0;
+  border: 0;
+  font-size: 1.32rem;
 }
 
 .sellvpn-review-jump {

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { RouteLink, usePageData } from 'vuepress/client'
 import { normalizeAirportQuery } from '../../airportSearch'
+import { clientEvidence } from '../../clientEvidence'
 import type { HomeAirport } from '../../homeAirports'
 import { groupLabels, useSubscriptions } from '../../subscriptionGroups'
 import BrandMark from './BrandMark.vue'
@@ -14,6 +15,21 @@ const subscriptionOptions = {
   limited: '受限',
   unknown: '待核实',
 } satisfies Record<keyof typeof groupLabels, string>
+// 首页还覆盖套餐对比表以外的服务商。依据订阅与客户端对照页，优先采用导入菜单记录。
+const bothInMenu = new Set(['flybit', 'jiuyun', 'wenlianyun', 'jisucloud'])
+const bothInGuidesOrHistory = new Set([
+  'miaomiaoyun', 'yihao-one', 'jinyun', 'pandacloud', 'baoyun', 'xinghuayun', 'andy', 'ssone',
+])
+
+function clientPriority(id: string, group: keyof typeof groupLabels) {
+  if (id === 'wangjikuai') return -2
+  if (id === 'xxyun') return -1
+  if (group !== 'supported') return 3
+  const apps = clientEvidence[id]
+  if ((apps?.clash && apps.shadowrocket) || bothInMenu.has(id)) return 0
+  return bothInGuidesOrHistory.has(id) ? 1 : 2
+}
+
 const airports = computed(() => (page.value.homeAirports ?? []).map(airport => {
   const parts = airport.name.match(/^(.+?)([（(])([^（）()]+)([）)])$/u)
   return {
@@ -35,9 +51,13 @@ const input = ref<HTMLInputElement>()
 onMounted(() => { ready.value = true })
 
 const groups = computed(() => [...new Set(airports.value.map(airport => airport.group).filter(Boolean))])
+// Keep the existing editorial order within each tier and leave the filter options unchanged.
+const orderedAirports = computed(() => [...airports.value].sort((a, b) =>
+  clientPriority(a.id, a.subscription) - clientPriority(b.id, b.subscription),
+))
 const results = computed(() => {
   const term = normalizeAirportQuery(query.value)
-  return airports.value.filter(airport => {
+  return orderedAirports.value.filter(airport => {
     if (group.value && airport.group !== group.value) return false
     if (subscription.value && airport.subscription !== subscription.value) return false
     return [airport.name, ...(airport.aliases ?? [])].some(name => normalizeAirportQuery(name).includes(term))

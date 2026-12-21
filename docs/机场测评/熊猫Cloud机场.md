@@ -2,7 +2,7 @@
 title: 熊猫Cloud 机场套餐｜300GB 月付、红包流量包与 88888 优惠码
 createTime: 2026/11/19
 date: 2026-11-19T00:00:00.000Z
-updateTime: 2026/12/18
+updateTime: 2026/12/21
 permalink: /posts/pandacloud-review-2026/
 description: 熊猫Cloud 的 300GB 月付验券后显示 ¥5.40。对照 500GB 季付、600GB 月付和两款 365 天红包流量包，说明设备上限与一次性包的期限差异。
 tags:
@@ -44,7 +44,7 @@ tags:
 
 11 月的第三方月报列有台湾。12 月 9 日，本站在熊猫Cloud 后台节点页能辨认出香港、日本、新加坡和美国四地，当天未核到台湾。两次记录之间的差异还不足以判断台湾线路是否下架。若主要为台湾节点购买，先向客服核对所选套餐的节点清单，再决定要不要预付三个月。[熊猫Cloud 后台记录和第三方月报](/posts/airport-subscription-clients-regions/#provider-panda)
 
-12 月的面板提供「复制订阅地址」和「导入订阅」。历史教程列出 Windows 的 Clash Verge、Android 的 v2rayNG、macOS 的 Surge 和 iOS 的 Shadowrocket。导入后可在同一台设备上分别选香港、日本节点[测一次当前线路](/speedtest/)，记录晚间下载速度和首字节时间。[Shadowrocket 导入教程](/blog/shadowrocket/)
+12 月的面板提供「复制订阅地址」和「导入订阅」。历史教程列出 Windows 的 Clash Verge、Android 的 v2rayNG、macOS 的 Surge 和 iOS 的 Shadowrocket。导入后可在同一台设备上分别选香港、日本节点，按[多天对照方法](/posts/airport-speed-test-method-2026/#repeat-check)记录晚间下载速度和失败次数。[Shadowrocket 导入教程](/blog/shadowrocket/)
 
 ## 同价位可对比
 

@@ -298,9 +298,9 @@ for (const file of walk(distDir, (item) => item.endsWith('.html'))) {
     return updated
   })
   // Keep Cloudflare from replacing the public contact link with /cdn-cgi/l/email-protection.
-  if (route === '/article/w4q5524n/') {
+  if (['/', '/about/', '/article/w4q5524n/', '/friends/'].includes(route)) {
     next = next.replace(
-      /(?<!<!--email_off-->)<a\b[^>]*\bhref="mailto:[^"]+"[^>]*>[^<]*<\/a>/gi,
+      /(?<!<!--email_off-->)<a\b[^>]*\bhref="mailto:[^"]+"[^>]*>.*?<\/a>/gis,
       '<!--email_off-->$&<!--/email_off-->',
     )
   }
@@ -426,17 +426,18 @@ for (const [source, destination] of legacyRedirects) {
   redirectRules.push(`${source} ${destination} 301`)
   const directory = path.join(distDir, source)
   const canonical = `${siteUrl}${destination}`
+  const target = source === '/speedtest/' ? destination : canonical
   fs.mkdirSync(directory, { recursive: true })
   fs.writeFileSync(path.join(directory, 'index.html'), `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=${canonical}">
+<meta http-equiv="refresh" content="0; url=${target}">
 <link rel="canonical" href="${canonical}">
 <title>文章已迁移 | Sell VPN</title>
 </head>
-<body><main><p>文章已迁移。<a href="${canonical}">打开新地址</a></p></main></body>
+<body><main><p>文章已迁移。<a href="${target}">打开新地址</a></p></main></body>
 </html>
 `)
 }

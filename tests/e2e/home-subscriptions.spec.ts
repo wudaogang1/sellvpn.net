@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-test('首页按订阅记录和资料类型组合查找，重置后可从快捷入口查看通用订阅套餐', async ({ page }) => {
-  await page.goto('/')
+test('机场名录按订阅记录和资料类型组合查找，重置后可从快捷入口查看通用订阅套餐', async ({ page }) => {
+  await page.goto('/airports/')
   const directory = page.getByRole('region', { name: '全部机场' })
   const cards = directory.locator('#airport-list > li')
   const filters = directory.getByRole('radiogroup', { name: '通用订阅' })

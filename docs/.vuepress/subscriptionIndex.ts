@@ -41,7 +41,7 @@ export function indexSubscriptions(guide: string, catalog: { id: string; reviewP
 export const subscriptionIndex: Plugin = app => ({
   name: 'sellvpn-subscription-index',
   async extendsPage(page) {
-    if (page.path !== '/' && !page.frontmatter.planExplorer) return
+    if (page.path !== '/airports/' && !page.frontmatter.planExplorer) return
     const source = app.dir.source('机场推荐/机场订阅客户端与地区.md')
     const [guide, catalog] = await Promise.all([source, airportCatalogFile].map(f => readFile(f, 'utf8')))
     page.data.subscriptions = indexSubscriptions(guide, JSON.parse(catalog))

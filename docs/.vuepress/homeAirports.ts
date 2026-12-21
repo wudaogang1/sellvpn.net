@@ -92,7 +92,7 @@ function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptio
 export const homeAirportDirectory: Plugin = app => ({
   name: 'sellvpn-home-airport-directory',
   async extendsPage(page) {
-    if (page.path !== '/' && page.path !== '/posts/airport-official-links-2026/') return
+    if (page.path !== '/airports/' && page.path !== '/posts/airport-official-links-2026/') return
     const sources = [
       app.dir.source('reviews.md'),
       app.dir.source('机场推荐/机场订阅客户端与地区.md'),

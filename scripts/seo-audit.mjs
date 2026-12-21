@@ -545,11 +545,17 @@ const relValuesForTag = (tag) =>
 
 const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-const checkAirportSubscriptionLinks = (homeHtml) => {
+const checkAirportSubscriptionLinks = () => {
+  const directoryFile = htmlFileForRoute('/airports/')
+  if (!fs.existsSync(directoryFile)) {
+    issues.push('airport directory: missing rendered directory at /airports/')
+    return
+  }
+  const directoryHtml = fs.readFileSync(directoryFile, 'utf8')
   const guideRoute = '/posts/airport-subscription-clients-regions/'
   const guideFile = htmlFileForRoute(guideRoute)
   if (!fs.existsSync(guideFile)) {
-    issues.push(`homepage airport directory: missing rendered subscription guide at ${guideRoute}`)
+    issues.push(`airport directory: missing rendered subscription guide at ${guideRoute}`)
     return
   }
 
@@ -564,17 +570,17 @@ const checkAirportSubscriptionLinks = (homeHtml) => {
     headings.set(id, plainText(title))
   }
 
-  const elements = [...renderedElements(parseHtml(homeHtml))]
+  const elements = [...renderedElements(parseHtml(directoryHtml))]
   const directory = elements.find(node => node.tagName === 'ul' && domAttribute(node, 'id') === 'airport-list')
   const list = directory ? serialize(directory) : ''
   for (const control of ['input', 'select']) {
     const field = elements.find(node => node.tagName === control && domAttribute(node, 'aria-controls') === 'airport-list')
     if (!field || domAttribute(field, 'disabled') === undefined) {
-      issues.push(`homepage airport directory: expected a disabled ${control} before hydration`)
+      issues.push(`airport directory: expected a disabled ${control} before hydration`)
     }
   }
   const cards = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
-  if (!cards.length) issues.push('homepage airport directory has no rendered cards')
+  if (!cards.length) issues.push('airport directory has no rendered cards')
   const linkedIds = new Set()
   for (const [, card] of cards) {
     const anchors = [...card.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)]
@@ -582,7 +588,7 @@ const checkAirportSubscriptionLinks = (homeHtml) => {
     const name = nameLink ? plainText(nameLink[2]).replace(/\s*↗$/, '') : '(unnamed airport)'
     const links = anchors.filter(([, , label]) => plainText(label) === '订阅资料')
     if (links.length !== 1) {
-      issues.push(`homepage airport ${name}: expected one subscription link, found ${links.length}`)
+      issues.push(`airport directory ${name}: expected one subscription link, found ${links.length}`)
       continue
     }
 
@@ -590,24 +596,24 @@ const checkAirportSubscriptionLinks = (homeHtml) => {
     const target = URL.canParse(href, siteUrl) ? new URL(href, siteUrl) : null
     const id = target?.hash.slice(1)
     if (target?.origin !== siteUrl || target.pathname !== guideRoute || !headings.has(id)) {
-      issues.push(`homepage airport ${name}: invalid subscription section ${href}`)
+      issues.push(`airport directory ${name}: invalid subscription section ${href}`)
       continue
     }
-    if (linkedIds.has(id)) issues.push(`homepage airport ${name}: subscription section #${id} is shared by multiple cards`)
+    if (linkedIds.has(id)) issues.push(`airport directory ${name}: subscription section #${id} is shared by multiple cards`)
     const sectionName = headings.get(id)
     const aliases = nameParts(name)
     if (!nameParts(sectionName).some((part) => aliases.includes(part))) {
-      issues.push(`homepage airport ${name}: subscription link points to ${sectionName}`)
+      issues.push(`airport directory ${name}: subscription link points to ${sectionName}`)
     }
     linkedIds.add(id)
   }
   for (const id of headings.keys()) {
-    if (!linkedIds.has(id)) issues.push(`homepage airport directory: missing rendered card for #${id}`)
+    if (!linkedIds.has(id)) issues.push(`airport directory: missing rendered card for #${id}`)
   }
 }
 
 if (distIsFresh) {
-  checkAirportSubscriptionLinks(fs.readFileSync(distIndex, 'utf8'))
+  checkAirportSubscriptionLinks()
   const renderedPolicyIssues = new Set()
   const renderedTitles = new Map()
   const renderedDescriptions = new Map()
@@ -633,10 +639,11 @@ if (distIsFresh) {
     const mainCount = countMainLandmarks(document)
     if (mainCount !== 1) issues.push(`${route}: expected one main landmark; found ${mainCount}`)
     if (legacyRedirects.has(route)) {
-      const destination = `${siteUrl}${legacyRedirects.get(route)}`
+      const canonical = `${siteUrl}${legacyRedirects.get(route)}`
+      const destination = route === '/speedtest/' ? legacyRedirects.get(route) : canonical
       if (
         metaContent(html, 'http-equiv', 'refresh') !== `0; url=${destination}` ||
-        !html.includes(`<link rel="canonical" href="${destination}">`) ||
+        !html.includes(`<link rel="canonical" href="${canonical}">`) ||
         !html.includes(`<a href="${destination}">`)
       ) {
         issues.push(`${route}: static redirect must immediately refresh, link and canonicalize to ${destination}`)

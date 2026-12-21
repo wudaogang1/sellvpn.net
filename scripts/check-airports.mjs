@@ -1,3 +1,5 @@
+import { pageState } from './account-page-state.mjs'
+import { checkAccountPage } from './check-account-page.mjs'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import { isIP } from 'node:net'
@@ -13,6 +15,8 @@ const certificateError = /CERT|SELF_SIGNED|CRL|ISSUER|VERIFY_LEAF|INVALID_CA|INV
 function readCatalog(directory) {
   const catalog = JSON.parse(fs.readFileSync(path.join(directory, 'airports.json'), 'utf8'))
   if (!Array.isArray(catalog) || !catalog.length) throw new Error('Airport catalog is empty')
+  const extra = path.join(directory, 'monitor-only.json')
+  if (fs.existsSync(extra)) catalog.push(...JSON.parse(fs.readFileSync(extra, 'utf8')))
   const ids = new Set()
   for (const airport of catalog) {
     const url = new URL(airport.entryUrl)
@@ -121,6 +125,7 @@ export function summarize(runs, catalog) {
   const asOf = runs.at(-1).checkedAt
   const cutoff = Date.parse(asOf) - 30 * dayMs
   const counts = new Map(catalog.map(({ id }) => [id, { id, checks: 0, availableChecks: 0 }]))
+  const previousPage = new Map()
   const previous = new Map()
   const changelog = []
   const observations = runs.flatMap(run => run.results.map(row => ({ row, source: run.source })))
@@ -131,6 +136,13 @@ export function summarize(runs, catalog) {
       changelog.push({ id: row.id, name: row.name, checkedAt: row.checkedAt, available: row.available, source })
     }
     previous.set(row.id, row.available)
+    const state = pageState(row.accountPage)
+    if (state !== 'unknown') {
+      if (previousPage.has(row.id) && previousPage.get(row.id) !== state) {
+        changelog.push({ id: row.id, name: row.name, checkedAt: row.checkedAt, available: state === 'ready', source, scope: 'accountPage' })
+      }
+      previousPage.set(row.id, state)
+    }
     const count = counts.get(row.id)
     if (count && Date.parse(row.checkedAt) > cutoff) {
       count.checks++
@@ -173,6 +185,7 @@ export async function runMonitor({
   source = process.env.GITHUB_ACTIONS === 'true' ? 'github-actions' : 'local',
   runId = source === 'github-actions' ? process.env.GITHUB_RUN_ID : randomUUID(),
   fetchImpl = fetch,
+  checkPages = fetchImpl === fetch,
 } = {}) {
   if (!runId) throw new Error('Missing monitor run ID')
   if (fetchImpl === fetch && process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0') {
@@ -184,14 +197,30 @@ export async function runMonitor({
   let snapshot = readArchive(archive).find(run => run.source === source && run.runId === runId)
   if (!snapshot) {
     const results = new Array(catalog.length)
+    const browser = checkPages ? await (await import('@playwright/test')).chromium.launch() : null
     let next = 0
     async function worker() {
       while (next < catalog.length) {
         const index = next++
-        results[index] = await checkAirport(catalog[index], { fetchImpl })
+        const result = await checkAirport(catalog[index], { fetchImpl })
+        if (browser && result.available) {
+          result.accountPage = await checkAccountPage(browser, catalog[index])
+          // A route selector may choose a different destination on a fresh visit.
+          if (pageState(result.accountPage) === 'unknown' && !result.accountPage.formVisible) {
+            const retry = await checkAccountPage(browser, catalog[index])
+            if (retry.formVisible || retry.configStatus !== null || retry.navigationError) result.accountPage = retry
+            result.pageAttempts = 2
+          }
+          result.checkedAt = new Date().toISOString()
+        }
+        results[index] = result
       }
     }
-    await Promise.all(Array.from({ length: Math.min(6, catalog.length) }, worker))
+    try {
+      await Promise.all(Array.from({ length: Math.min(6, catalog.length) }, worker))
+    } finally {
+      await browser?.close()
+    }
     snapshot = { runId, source, checkedAt: new Date().toISOString(), results }
   }
   publishRun(archive, catalog, snapshot)

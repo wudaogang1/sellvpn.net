@@ -1,4 +1,5 @@
 export const legacyRedirects = new Map([
+  ['/speedtest/', '/free/'],
   ['/article/z747kgjd/', '/blog/shadowrocket/'],
   ['/blog/codex-guide/', '/'],
   ['/blog/telegram-jisou-refund/', '/posts/telegram-jisou-shutdown/'],

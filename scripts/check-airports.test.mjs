@@ -114,3 +114,52 @@ test('a rerun repairs derived files and does not probe or append another sample'
   assert.equal(requests, 0)
   for (const [file, content] of before) assert.equal(fs.readFileSync(path.join(archive, file), 'utf8'), content)
 })
+
+test('browser follows the selector, observes fallback config and never submits credentials', async t => {
+  const { chromium } = await import('@playwright/test')
+  const { checkAccountPage } = await import('./check-account-page.mjs')
+  const { pageState } = await import('./account-page-state.mjs')
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const requests = []
+  const server = http.createServer((req, res) => {
+    requests.push(req.method)
+    if (req.url === '/empty') return req.socket.destroy()
+    if (req.url.endsWith('/comm/config')) {
+      res.writeHead(req.url.startsWith('/ok/') ? 200 : 502)
+      return res.end('{}')
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    if (req.url === '/') return res.end('<a href="/notice">访问</a>')
+    if (req.url === '/notice') return res.end('<p>为了您的安全和更好的体验，请点击继续</p><a href="/failed">继续</a>')
+    res.end(`<form method="post"><input type="password"></form>
+      <script>fetch('/bad/comm/config').then(() => {
+        if (location.pathname === '/fallback') fetch('/ok/comm/config')
+      })</script>`)
+  })
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const probe = (path, id = 'sample') => checkAccountPage(browser, {
+    id, entryUrl: 'http://127.0.0.1:' + server.address().port + path,
+  }, 5000)
+  const [failed, fallback, empty] = await Promise.all([probe('/', 'guangnianti'), probe('/fallback'), probe('/empty')])
+  assert.deepEqual(failed, { formVisible: true, configStatus: 502, navigationError: null })
+  assert.equal(pageState(failed), 'error')
+  assert.equal(pageState(fallback), 'ready')
+  assert.equal(pageState(empty), 'error')
+  assert.equal(pageState({ formVisible: true, configStatus: null }), 'unknown')
+  assert.ok(requests.every(method => method === 'GET'))
+})
+
+test('page failures do not change HTTP rates and unknown results never imply recovery', async () => {
+  const { summarize } = await import('./check-airports.mjs')
+  const runs = [undefined, 200, 502, null, 200].map((configStatus, i) => {
+    const checkedAt = new Date(2026, 11, i + 1).toISOString()
+    const accountPage = configStatus === undefined ? undefined : { formVisible: true, configStatus }
+    return { checkedAt, results: [{ ...airport, checkedAt, available: true, accountPage }] }
+  })
+  const { summary, changelog } = summarize(runs, [airport])
+  assert.equal(summary.results[0].availabilityPct, 100)
+  assert.deepEqual(changelog.map(row => [row.scope, row.available]), [['accountPage', false], ['accountPage', true]])
+  assert.equal(changelog.at(-1).checkedAt, runs.at(-1).checkedAt)
+})

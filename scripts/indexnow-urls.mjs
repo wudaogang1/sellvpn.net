@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 
 const siteUrl = 'https://sellvpn.net'
-const aggregateRoutes = ['/blog/', '/blog/tags/', '/blog/categories/', '/blog/archives/']
+const aggregateRoutes = ['/', '/blog/', '/blog/tags/', '/blog/categories/', '/blog/archives/']
 const args = process.argv.slice(2)
 
 const option = (name) => {
@@ -93,7 +93,7 @@ for (const { status, file } of changes) {
   const catalogChanged = file === 'data/airports.json' || file === 'scripts/airport-catalog.mjs'
   const statusChanged = /^data\/airport-status\/(latest|summary-30d|changelog)\.json$/.test(file)
   if (catalogChanged || statusChanged) {
-    const routes = catalogChanged ? ['/status/', '/', '/reviews/', '/posts/airport-official-links-2026/'] : ['/status/']
+    const routes = catalogChanged ? ['/status/', '/airports/', '/reviews/', '/posts/airport-official-links-2026/'] : ['/status/']
     for (const route of routes) {
       const url = urlFromRoute(route)
       if (currentUrls.has(url)) urls.add(url)

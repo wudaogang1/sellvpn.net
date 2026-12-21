@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-test('三处机场列表使用等大的图标和缺图徽章，首页资料链接同排对齐', async ({ page, isMobile }) => {
+test('三处机场列表使用等大的图标和缺图徽章，机场名录资料链接同排对齐', async ({ page, isMobile }) => {
   const size = isMobile ? 28 : 36
   const fallbackColors = []
   for (const [route, rowSelector] of [
-    ['/', '#airport-list > li'],
+    ['/airports/', '#airport-list > li'],
     ['/posts/vpn-airport-ranking-2026/', '#plan-results > details'],
     ['/reviews/', '.review-directory tbody tr'],
   ]) {
@@ -28,7 +28,7 @@ test('三处机场列表使用等大的图标和缺图徽章，首页资料链�
     await expect(rabbit).toHaveCSS('width', `${size}px`)
     fallbackColors.push(await rabbit.evaluate(el => getComputedStyle(el).backgroundColor))
 
-    if (route === '/' && isMobile) {
+    if (route === '/airports/' && isMobile) {
       for (const alias of ['边缘节点', 'AnDy Cloud']) {
         const label = page.locator('.airport-name').filter({ hasText: alias })
         await expect(label.locator('.airport-alias')).toHaveText(alias, { useInnerText: true })

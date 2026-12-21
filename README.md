@@ -1,5 +1,44 @@
 # SellVPN · 2026 机场推荐与 VPN 选购指南
 
+## [免费机场订阅](https://sellvpn.net/free/)
+
+SellVPN 将公开分享的节点去重并检测 TCP 连通性后，生成 Clash 和 V2Ray 两种订阅。两种格式包含相同的节点，按客户端选一种即可。
+
+[Clash 订阅](https://sellvpn.net/sub/clash.yaml) · [V2Ray 订阅](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
+
+> [!WARNING]
+> **风险提示**　第三方节点可能记录访问活动或随时失效。TCP 连通不保证代理可用或网速。请勿登录重要账号、付款或传输敏感信息。遇到证书警告请立即断开。
+
+**节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部显示最近一次成功生成的时间。每次检测最多等待 3 秒，失败重试一次，仍失败的节点从两种订阅同时剔除。采集失败或全部未通过时沿用上一版，客户端可设置每 12 小时自动刷新。
+
+**使用方法**　在「免费机场」按客户端复制一条订阅地址，导入后选择节点，先用无需登录的网页测试。保留原配置，用完后恢复原来的代理设置。
+
+- **Clash Verge Rev** 打开「订阅」，粘贴 Clash 地址，点击「导入」，选中新配置后在 SellVPN 分组选择节点。
+- **v2rayN** 打开「订阅分组设置」，新增分组，粘贴 V2Ray 地址并保存。更新当前订阅，选择节点并设为活动服务器。
+
+[使用方法与风险提示](https://sellvpn.net/free/) · [采集代码](scripts/free-sub/update.mjs) · [定时任务](.github/workflows/deploy.yml)
+
+<details>
+<summary>本地运行及更新机制</summary>
+
+使用 Node.js 22 和项目指定的 pnpm 版本，在仓库根目录执行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+node --test scripts/free-sub/update.test.mjs
+node scripts/free-sub/update.mjs
+pnpm docs:build
+pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
+```
+
+打开 `http://127.0.0.1:4189/free/`。订阅文件位于 `/sub/clash.yaml`、`/sub/v2ray.txt`，生成记录位于 `/sub/status.json`。本地生成结果由 Git 忽略。
+
+本地配置保存在仓库外的 `~/.config/sellvpn/subscriptions.txt`，每行一个 HTTPS 订阅地址。GitHub Actions 从仓库密钥 `SELLVPN_SUB_URLS` 读取配置。仅保留使用公网 IPv4 的部分 Shadowsocks AEAD 和 VLESS WebSocket TLS 配置。请仅配置已获再分发授权的来源。
+
+GitHub Actions 计划每天北京时间 08:23、20:23 重新生成并部署。手动运行 deploy 也会刷新。普通构建沿用 gh-pages 上次生成的文件，首次发布时自动生成。未获取到有效配置时终止更新，保留原站内容。
+
+</details>
+
 [**对比 25 家套餐**](https://sellvpn.net/posts/vpn-airport-ranking-2026/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme#plans)　·　[**查官网入口状态**](https://sellvpn.net/status/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**按客户端找订阅**](https://sellvpn.net/posts/airport-subscription-clients-regions/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)　·　[**查优惠码**](https://sellvpn.net/posts/airport-coupon-table/?utm_source=github&utm_medium=referral&utm_campaign=sellvpn_readme)
 
 **同样能用约 200 GB，为什么一档标 200 GB，另一档标 1,200 GB？** 如果线路按 6 倍扣量，传输 1 GB 会扣掉 6 GB 额度。比较价格前，先把套餐换算成自己能用的流量，再核对有效期和同时在线设备数。
@@ -75,7 +114,7 @@ pnpm exec playwright install --only-shell chromium
 pnpm run test:e2e
 ```
 
-测试会在本机 4173 端口启动静态预览，覆盖 1440px、390px 的浅色和深色模式，检查文章列表首屏、首页机场目录和筛选，以及手机回到顶部按钮。
+测试会在本机 4173 端口启动静态预览，覆盖 1440px、390px 的浅色和深色模式，检查文章列表首屏、博客首页和机场名录筛选，以及手机回到顶部按钮。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -89,17 +128,18 @@ pnpm run test:e2e
 
 1. 在 `docs/机场推荐/2026-07-21-15家机场横向对照.md` 的首张表中，每家只选一个默认档。用 `@entry(id)` 和 `@review` 引用名录。要指向单评内的小节，末列写 `[说明](@review#锚点)`。保留原有 ID，便于继续引用 `#plan-id`。
 2. 在 `docs/.vuepress/planFacts.ts` 按同一 ID 维护首个报价、周期、额度、资料日期及限制。在同文件的 trafficPacks 单列该品牌额外的一次性包。优惠状态对应同一档的订单。只在明确有该档记录时填写倍率和设备数。缺少周期的历史报价不参与比价。构建会核对表格的首个价格、周期、流量和优惠码有无。
-3. 首页和主文的订阅筛选读取 `docs/机场推荐/机场订阅客户端与地区.md`。保留四个 `subscription-group-N` 分组、单家 `provider-*` 小节和 `by-region` 下各地区的链接。具体客户端记录见 `docs/.vuepress/clientEvidence.ts`，只列有明确配置或导入入口的记录。新别名可在 `docs/.vuepress/theme/airportReviewBrands.ts` 里指定锚点。
+3. 机场名录和主文的订阅筛选读取 `docs/机场推荐/机场订阅客户端与地区.md`。保留四个 `subscription-group-N` 分组、单家 `provider-*` 小节和 `by-region` 下各地区的链接。具体客户端记录见 `docs/.vuepress/clientEvidence.ts`，只列有明确配置或导入入口的记录。新别名可在 `docs/.vuepress/theme/airportReviewBrands.ts` 里指定锚点。
 4. 数量或结论变动时同步修改导语、相关专题和 `tests/e2e/` 的预期名单。运行构建、SEO 审计和浏览器测试。抽查筛选结果、导出的 CSV 以及一条单档链接。价格资料日期独立于文章修订日和入口检测日。
 
 ## 机场入口监测
 
 ```sh
+pnpm exec playwright install --only-shell chromium
 node scripts/check-airports.mjs
 node --test scripts/check-airports.test.mjs
 ```
 
-第一条命令会实际访问名录中的网站，向 `data/airport-status/YYYY-MM-DD.json` 追加一轮 UTC 观测，并更新 `latest.json`、`summary-30d.json` 和 `changelog.json`。第二条命令用测试数据验证检测逻辑。重新构建后，可在 `/status/` 查看来源、检测时间、近 30 天的成功次数和状态变化。
+安装 Chromium 后，第二条命令会实际访问名录及 `data/monitor-only.json` 中的网站，向 `data/airport-status/YYYY-MM-DD.json` 追加一轮 UTC 观测，并更新 `latest.json`、`summary-30d.json` 和 `changelog.json`。浏览器复查记录登录或注册表单、页面跳转及公开配置请求状态，不提交凭据。第三条命令用测试数据验证检测逻辑。重新构建后，可在 `/status/` 查看来源、检测时间、近 30 天的成功次数和状态变化。
 
 GitHub Actions 按北京时间每天 10:00 和 22:00 检测，也支持在 **Actions → Airport entry monitor → Run workflow** 手动运行。监测工作流使用 `contents: write` 提交变化，随后通过 `repository_dispatch` 触发部署。仓库规则需允许工作流写入 `main` 和 `gh-pages`。
 
@@ -108,7 +148,7 @@ GitHub Actions 按北京时间每天 10:00 和 22:00 检测，也支持在 **Act
 1. 在 `docs/机场测评/` 建立或确认测评文章，确定稳定的 `permalink`。
 2. 在 `data/airports.json` 增加一条记录。`id` 使用唯一、稳定的英文标识，`name` 为展示名称，`entryUrl` 为核实过的完整入口，保留查询参数与片段。`reviewPath` 填测评的站内 URL，`addedAt` 填纳入监测的日期，格式为 `YYYY-MM-DD`。
 3. 如入口属于新的联盟域名，把域名加入 `docs/.vuepress/affiliate-hosts.mjs` 的 `affiliateHostFragments`。域名条目涵盖其子域名，IP 入口填实际 IP。Markdown、浏览器、构建后处理和审计都使用同一份规则。
-4. 在 `docs/reviews.md` 的适当分组用 `@review(id)` 和 `@invite` 增加表格行。若也收录进官网汇总，在 `docs/机场推荐/2026机场官网入口汇总.md` 用 `@entry(id)` 和 `@review` 建行。表格从名录取名称和链接。首页名录的“订阅资料”链接取自 `docs/机场推荐/机场订阅客户端与地区.md`，为新机场添加对应的 `### 名称 {#provider-id}` 小节。
-5. 执行入口检测、构建和审计。核对 `/reviews/` 的测评链接、首页的订阅资料链接和 `/status/` 的新行。
+4. 在 `docs/reviews.md` 的适当分组用 `@review(id)` 和 `@invite` 增加表格行。若也收录进官网汇总，在 `docs/机场推荐/2026机场官网入口汇总.md` 用 `@entry(id)` 和 `@review` 建行。表格从名录取名称和链接。机场名录的“订阅资料”链接取自 `docs/机场推荐/机场订阅客户端与地区.md`，为新机场添加对应的 `### 名称 {#provider-id}` 小节。
+5. 执行入口检测、构建和审计。核对 `/reviews/` 的测评链接、`/airports/` 的订阅资料链接和 `/status/` 的新行。
 
 </details>
