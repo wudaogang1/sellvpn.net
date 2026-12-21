@@ -22,7 +22,7 @@ onMounted(async () => {
       timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short',
     })
     const stale = Date.now() - time > 24 * 3600000
-    status.value = `${count} 个节点 · 北京时间 ${date} 生成${stale ? ' · 已超过 24 小时，请留意节点失效' : ''}`
+    status.value = `${count} 个节点 · 最近更新 ${date}（北京时间）${stale ? ' · 已超过 24 小时，请留意节点失效' : ''}`
     ready.value = true
   } catch {
     status.value = '无法读取订阅信息，请稍后刷新页面重试。'
@@ -44,7 +44,12 @@ async function copy(name: string, file: string, event: MouseEvent) {
 <template>
   <section class="free-sub" aria-label="免费订阅地址">
     <p role="status">{{ status }}</p>
-    <p>按客户端复制一条地址即可。两种格式包含相同节点，未检测连通性。请勿用于登录或支付。</p>
+    <p class="schedule">计划每天北京时间 08:23 和 20:23 更新，实际时间以最近一次成功生成为准。</p>
+    <aside class="warning" aria-label="风险提示">
+      <strong>风险提示</strong>
+      免费节点由第三方运营，可能记录访问活动或随时失效。请勿登录重要账号、付款或传输敏感信息。遇到证书警告请立即断开，不要跳过验证。
+    </aside>
+    <p>按客户端复制一条地址即可。两种格式包含相同节点，数量按配置去重，未检测连通性。</p>
     <div v-for="item in formats" :key="item.file" class="format">
       <label :for="item.file"><strong>{{ item.name }}</strong> {{ item.clients }}</label>
       <div class="address">
@@ -58,7 +63,11 @@ async function copy(name: string, file: string, event: MouseEvent) {
 
 <style scoped>
 .free-sub { margin-block: 1rem; }
-.free-sub p:first-child, label { color: var(--vp-c-text-2); font-size: .9rem; }
+.free-sub p:first-child { font-weight: 600; margin-bottom: .25rem; font-variant-numeric: tabular-nums; }
+.warning { border-left: 3px solid #bb7a1b; padding: .8rem 1rem; background: var(--vp-c-bg-soft); line-height: 1.75; }
+.warning strong { display: block; }
+.free-sub .schedule { margin-top: 0; }
+.schedule, label { color: var(--vp-c-text-2); font-size: .9rem; }
 .format { margin-top: 1.25rem; }
 strong { color: var(--vp-c-text-1); margin-right: .5rem; font-size: 1.05rem; }
 .address { display: flex; gap: .6rem; margin-top: .45rem; }
