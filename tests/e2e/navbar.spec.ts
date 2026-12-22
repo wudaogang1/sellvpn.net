@@ -45,3 +45,39 @@ test('归档、订阅页、教程和 404 页与首页共用顶部导航和页脚
     }
   }
 })
+
+test('教程菜单按系统列出客户端入口', async ({ page, isMobile }) => {
+  await page.goto('/')
+  if (isMobile) await page.locator('.vp-navbar-hamburger').click()
+  const menu = page.locator(isMobile ? '.vp-nav-screen-menu-group' : '.vp-navbar-menu-group')
+    .filter({ has: page.getByText('教程', { exact: true }) })
+  const toggle = menu.locator('> .button')
+  if (isMobile) await toggle.click()
+  else await toggle.hover()
+  for (const system of ['iOS / iPadOS', 'Android', 'HarmonyOS', 'Windows', 'macOS', 'Linux']) {
+    await expect(menu.getByText(system, { exact: true })).toBeVisible()
+  }
+  for (const [name, count] of [['FlClash', 4], ['v2rayN', 3], ['v2rayNG', 1], ['Hiddify', 5]] as const) {
+    const links = menu.getByRole('link', { name: `${name} 教程` })
+    await expect(links).toHaveCount(count)
+    await expect(links.first()).toHaveAttribute('href', `/blog/${name.toLowerCase()}/`)
+  }
+  await menu.getByText('Clash Mi 下载', { exact: true }).last().click()
+  await expect(page).toHaveURL(/\/blog\/clashmi\/#android-harmony-windows-linux$/)
+  await expect(page.locator('#android-harmony-windows-linux')).toBeInViewport()
+})
+
+for (const client of ['FlClash', 'v2rayN', 'v2rayNG', 'Hiddify']) {
+  test(`${client} 教程配图正常加载并提供官方下载入口`, async ({ page }) => {
+    await page.goto(`/blog/${client.toLowerCase()}/`)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(client)
+    const figures = page.locator('img[src^="/images/client-guides/"]')
+    await expect(figures).toHaveCount(client === 'FlClash' ? 8 : 2)
+    for (const figure of await figures.all()) {
+      await figure.scrollIntoViewIfNeeded()
+      await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    }
+    await expect(page.locator('a[href*="/releases/latest"]').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+}

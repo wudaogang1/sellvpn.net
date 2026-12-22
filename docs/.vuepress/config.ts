@@ -263,6 +263,16 @@ const generatedPageSeoPlugin = () => ({
   },
 })
 
+const clashMiDownload = { text: 'Clash Mi 下载', link: '/blog/clashmi/#android-harmony-windows-linux' }
+const flClashGuide = { text: 'FlClash 教程', link: '/blog/flclash/' }
+const hiddifyGuide = { text: 'Hiddify 教程', link: '/blog/hiddify/' }
+const desktopClients = [
+  flClashGuide,
+  clashMiDownload,
+  { text: 'v2rayN 教程', link: '/blog/v2rayn/' },
+  hiddifyGuide,
+]
+
 export default defineUserConfig({
   alias: app => ({
     '@theme/VPBackToTop.vue': app.dir.source('.vuepress/theme/components/BackToTop.vue'),
@@ -334,14 +344,32 @@ export default defineUserConfig({
             ],
           },
           {
-            text: '客户端与设备',
+            text: 'iOS / iPadOS',
             items: [
               { text: 'Clash Mi 教程', link: '/blog/clashmi/' },
-              { text: 'Clash Verge 教程', link: '/blog/clash-verge/' },
               { text: 'Shadowrocket 教程', link: '/blog/shadowrocket/' },
+              hiddifyGuide,
               { text: '美区 Apple ID', link: '/blog/us-apple-id-register/' },
             ],
           },
+          {
+            text: 'Android',
+            items: [
+              flClashGuide,
+              clashMiDownload,
+              { text: 'v2rayNG 教程', link: '/blog/v2rayng/' },
+              hiddifyGuide,
+            ],
+          },
+          { text: 'HarmonyOS', items: [clashMiDownload] },
+          ...['Windows', 'macOS'].map(system => ({
+            text: system,
+            items: [
+              { text: 'Clash Verge 教程', link: '/blog/clash-verge/' },
+              ...desktopClients,
+            ],
+          })),
+          { text: 'Linux', items: desktopClients },
         ],
       },
       { text: '友链', link: '/friends/' },
