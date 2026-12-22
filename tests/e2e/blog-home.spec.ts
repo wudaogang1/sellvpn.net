@@ -6,7 +6,7 @@ test('博客首页提供原文链接、主题切换、邮件与订阅', async ({
   await expect(home.getByRole('heading', { level: 1 })).toContainText('SellVPN')
   await expect(home.getByRole('link', { name: 'wudaogang0@outlook.com' })).toHaveAttribute('href', 'mailto:wudaogang0@outlook.com')
   await expect(home.getByRole('link', { name: '机场名录' })).toHaveAttribute('href', '/airports/')
-  await expect(home.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/rss.xml')
+  await expect(home.getByRole('link', { name: '订阅博客', exact: true })).toHaveAttribute('href', '/rss.xml')
   const rss = await request.get('/rss.xml')
   expect(rss.ok()).toBeTruthy()
   const xml = await rss.text()
