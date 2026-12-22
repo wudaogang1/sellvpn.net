@@ -52,9 +52,8 @@ jobs:
       - name: Test subscription generator
         run: node --test scripts/free-sub/update.test.mjs
 
-      - name: Restore or refresh SellVPN subscriptions
-        env:
-          SELLVPN_SUB_URLS: ${{ secrets.SELLVPN_SUB_URLS }}
+      - name: Restore published subscriptions and check format
+        id: subscriptions
         shell: bash
         run: |
           set -euo pipefail
@@ -62,12 +61,42 @@ jobs:
           if git cat-file -e origin/gh-pages:sub/status.json 2>/dev/null; then
             git archive origin/gh-pages sub | tar -x -C "$public"
           fi
-          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch || ! -s "$public/sub/status.json" ]]; then
-            node scripts/free-sub/update.mjs
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
+             ! jq -e '.method == "mihomo-https" and .checkOrigin == "github" and .autoSelect == true' "$public/sub/status.json" >/dev/null 2>&1 ||
+             [[ ! -s "$public/sub/clash.yaml" || ! -s "$public/sub/v2ray.txt" ]]; then
+            echo 'refresh=true' >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Verify pinned Mihomo for this refresh
+        if: steps.subscriptions.outputs.refresh == 'true'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz -o mihomo.gz
+          echo '798912cbd19709af3851cfa774870c60750f6475d78dbf3379b56c68cd81ed6f  mihomo.gz' | sha256sum -c -
+          gzip -dc mihomo.gz > mihomo
+          chmod u+x mihomo
+
+      - name: Check each profile over HTTPS and generate subscriptions
+        if: steps.subscriptions.outputs.refresh == 'true'
+        env:
+          MIHOMO_BIN: ${{ runner.temp }}/mihomo
+          SELLVPN_SUB_URLS: ${{ secrets.SELLVPN_SUB_URLS }}
+        run: node scripts/free-sub/update.mjs
+
+      - name: Check generated subscriptions
+        shell: bash
+        run: |
+          set -euo pipefail
+          public=docs/.vuepress/public
           for file in status.json clash.yaml v2ray.txt; do
             test -s "$public/sub/$file"
           done
+          if [[ "${{ steps.subscriptions.outputs.refresh }}" == true ]]; then
+            "$RUNNER_TEMP/mihomo" -t -d "$RUNNER_TEMP" -f "$PWD/$public/sub/clash.yaml" >/dev/null 2>&1
+          fi
 
       # 运行构建脚本
       # Run the build script

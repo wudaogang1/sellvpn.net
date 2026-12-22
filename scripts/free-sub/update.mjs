@@ -1,8 +1,8 @@
-import { createConnection, isIPv4 } from 'node:net'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { stringify } from 'yaml'
-
+import { checkNodes, testUrl, timeoutMs } from './mihomo.mjs'
+import { publicAddress, providers } from './mainland.mjs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
@@ -18,18 +18,6 @@ async function configuredUrls() {
 
 // Only accept literal public IPv4 endpoints. Never import upstream rules, DNS,
 // scripts, providers, labels or client settings.
-function publicAddress(host) {
-  if (!isIPv4(host)) return false
-  const [a,b,c] = host.split('.').map(Number)
-  return a > 0 && a < 224 && ![10,127].includes(a)
-    && !(a === 100 && b >= 64 && b <= 127)
-    && !(a === 169 && b === 254)
-    && !(a === 172 && b >= 16 && b <= 31)
-    && !(a === 192 && (b === 168 || (b === 0 && [0,2].includes(c)) || (b === 88 && c === 99)))
-    && !(a === 198 && ([18,19].includes(b) || (b === 51 && c === 100)))
-    && !(a === 203 && b === 0 && c === 113)
-}
-
 export function parseNode(line) {
   if (line.length > 2048 || !/^(ss|vless):\/\//.test(line) || !URL.canParse(line)) return
   const url = new URL(line)
@@ -73,67 +61,67 @@ async function download(url) {
   return Buffer.concat(chunks).toString()
 }
 
-// Check only the advertised endpoint. Do not send credentials or proxy traffic.
-export function tcpReachable({ server, port }) {
-  return new Promise(resolve => {
-    const socket = createConnection({ host: server, port })
-    const timer = setTimeout(() => finish(false), 3000)
-    function finish(ok) {
-      clearTimeout(timer)
-      socket.destroy()
-      resolve(ok)
-    }
-    socket.once('connect', () => finish(true))
-    socket.once('error', () => finish(false))
-  })
-}
-
-const endpoint = proxy => proxy.server + ':' + proxy.port
-
-async function filterReachable(nodes, check) {
-  const endpoints = new Map(nodes.map(({ proxy }) => [endpoint(proxy), proxy]))
-  if (endpoints.size > 2000) throw Error('Unexpected endpoint count. Keeping previous subscription.')
-  const pending = endpoints.values()
-  const passed = new Set()
-  async function worker() {
-    for (const proxy of pending) {
-      if (await check(proxy) || await check(proxy)) passed.add(endpoint(proxy))
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(12, endpoints.size) }, worker))
-  return nodes.filter(({ proxy }) => passed.has(endpoint(proxy)))
-}
-
-export async function generate(urls, read = download, check = tcpReachable) {
-  const results = await Promise.allSettled(urls.map(async url => {
+export async function generate(urls, read = download, options) {
+  const sources = await Promise.allSettled(urls.map(async url => {
     const body = (await read(url).catch(() => read(url))).replace(/\s/g, '')
     if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(body)) throw Error('Invalid subscription')
     return Buffer.from(body, 'base64').toString().split(/\r?\n/).map(parseNode).filter(Boolean)
   }))
   const nodes = new Map()
-  for (const result of results) {
+  for (const result of sources) {
     const list = result.status === 'fulfilled' ? result.value : []
     for (const node of list) nodes.set(JSON.stringify(node.proxy), node)
   }
   if (!nodes.size) throw Error('No supported nodes. Keeping previous subscription.')
-  const reachable = await filterReachable([...nodes.values()], check)
+  const list = [...nodes.values()]
+  const { results, carrier } = await checkNodes(list.map(node => node.proxy), options)
+  return buildSubscription(list, results, new Date().toISOString(), { carrier, checkOrigin: options?.checkOrigin })
+}
+
+export function clashGroups(names) {
+  const auto = '自动优选'
+  return [
+    { name: 'SellVPN', type: 'select', proxies: [auto, ...names] },
+    {
+      name: auto, type: 'url-test', proxies: [...names], url: testUrl,
+      interval: 21600, timeout: timeoutMs, tolerance: 100, lazy: true,
+      'expected-status': '200', 'max-failed-times': 3,
+    },
+  ]
+}
+
+export function buildSubscription(nodes, results, updatedAt, { carrier, checkOrigin = 'local' } = {}) {
+  if (!['github', 'local'].includes(checkOrigin)) throw Error('Unexpected check origin')
+  if (carrier !== undefined && (!providers.includes(carrier) || checkOrigin !== 'local')) {
+    throw Error('Invalid mainland check metadata')
+  }
+  if (nodes.length !== results.length) throw Error('Incomplete Mihomo results')
+  const reachable = nodes.map((node, index) => ({
+    ...node, index, delay: results[index].at(-1)?.delay,
+  })).filter(({ delay }) => Number.isInteger(delay) && delay > 0)
+    .sort((a, b) => a.delay - b.delay)
   if (!reachable.length) throw Error('No reachable nodes. Keeping previous subscription.')
   const proxies = [], links = []
-  for (const { proxy, uri } of reachable) {
-    const name = `SellVPN ${proxy.type.toUpperCase()} ${String(links.length + 1).padStart(3,'0')}`
+  // Keep the original number when moving faster nodes to the top of the list.
+  for (const { proxy, uri, index } of reachable) {
+    const name = `SellVPN ${proxy.type.toUpperCase()} ${String(index + 1).padStart(3,'0')}`
     proxies.push({ name, ...proxy })
     links.push(uri + '#' + encodeURIComponent(name))
   }
   const clash = stringify({ mode: 'rule', 'allow-lan': false, proxies,
-    'proxy-groups': [{ name: 'SellVPN', type: 'select', proxies: proxies.map(p => p.name) }],
+    'proxy-groups': clashGroups(proxies.map(p => p.name)),
     rules: ['MATCH,SellVPN'] }, { lineWidth: 0 })
-  const status = { updatedAt: new Date().toISOString(), count: reachable.length, removed: nodes.size - reachable.length }
+  const status = {
+    updatedAt, method: carrier ? 'mihomo-cn-https' : 'mihomo-https', checkOrigin, autoSelect: true, carrier,
+    count: reachable.length, removed: nodes.length - reachable.length,
+  }
   return { 'clash.yaml': clash, 'v2ray.txt': Buffer.from(links.join('\n')).toString('base64'),
     'status.json': JSON.stringify(status, null, 2) + '\n' }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const files = await generate(await configuredUrls())
+  const checkOrigin = process.env.GITHUB_ACTIONS === 'true' ? 'github' : 'local'
+  const files = await generate(await configuredUrls(), download, { checkOrigin })
   const dir = new URL('../../docs/.vuepress/public/sub/', import.meta.url)
   await mkdir(dir, { recursive: true })
   for (const [file, body] of Object.entries(files)) await writeFile(new URL(file, dir), body)

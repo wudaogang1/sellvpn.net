@@ -1,27 +1,35 @@
 # SellVPN · 2026 机场推荐与 VPN 选购指南
 
+个人博客 · [sellvpn.net](https://sellvpn.net/)
+
 ## [免费机场订阅](https://sellvpn.net/free/)
 
-SellVPN 将公开分享的节点去重并检测 TCP 连通性后，生成 Clash 和 V2Ray 两种订阅。两种格式包含相同的节点，按客户端选一种即可。
+SellVPN 将公开分享的节点按配置去重，再生成 Clash 和 V2Ray 两种订阅。两种格式包含相同的节点，按客户端选一种即可。请在订阅页查看本批节点的检测方式。
+
+> [!WARNING]
+> **风险提示**　免费节点由第三方运营，可能记录访问活动或随时失效。请勿通过这些节点登录重要账号、付款或传输敏感信息。遇到证书警告，请立即断开，切勿跳过验证。
+>
+> Clash 的「自动优选」只检测连通性和延迟，无法判断节点是否可信。使用该分组时，客户端每 6 小时复测一次，会消耗流量。
 
 [Clash 订阅](https://sellvpn.net/sub/clash.yaml) · [V2Ray 订阅](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
 
-> [!WARNING]
-> **风险提示**　第三方节点可能记录访问活动或随时失效。TCP 连通不保证代理可用或网速。请勿登录重要账号、付款或传输敏感信息。遇到证书警告请立即断开。
+**节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部显示最近一次成功生成的时间。客户端可设置每 12 小时自动刷新。
 
-**节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部显示最近一次成功生成的时间。每次检测最多等待 3 秒，失败重试一次，仍失败的节点从两种订阅同时剔除。采集失败或全部未通过时沿用上一版，客户端可设置每 12 小时自动刷新。
+**节点检测**　每次更新前，GitHub Actions 用 Mihomo 逐条检查能否通过节点访问本站图标并收到 HTTPS 200 响应。每次最多等 6 秒，首轮结束后重试失败项一次。两种订阅只保留通过初筛的节点。GitHub 的结果不能保证你的网络也能连上。[查看检测方法](https://sellvpn.net/review-methodology/#free-subscription)
 
 **使用方法**　在「免费机场」按客户端复制一条订阅地址，导入后选择节点，先用无需登录的网页测试。保留原配置，用完后恢复原来的代理设置。
 
-- **Clash Verge Rev** 打开「订阅」，粘贴 Clash 地址，点击「导入」，选中新配置后在 SellVPN 分组选择节点。
-- **v2rayN** 打开「订阅分组设置」，新增分组，粘贴 V2Ray 地址并保存。更新当前订阅，选择节点并设为活动服务器。
+- **Clash Verge Rev** 打开「订阅」，粘贴 Clash 地址，点击「导入」。新版配置的 SellVPN 分组默认选择「自动优选」，优先使用当前网络下延迟较低的可用节点。也可以手动固定节点。更新旧配置后，请检查客户端是否保留了上次的手选项。
+- **v2rayN** 打开「订阅分组设置」，新增分组，粘贴 V2Ray 地址并保存。更新当前订阅，选择节点并设为活动服务器。此格式不包含 Clash 的自动优选分组。
 
 [使用方法与风险提示](https://sellvpn.net/free/) · [采集代码](scripts/free-sub/update.mjs) · [定时任务](.github/workflows/deploy.yml)
 
 <details>
 <summary>本地运行及更新机制</summary>
 
-使用 Node.js 22 和项目指定的 pnpm 版本，在仓库根目录执行以下命令。
+本地生成使用 Node.js 22、项目指定的 pnpm 和 Mihomo（验证版本 v1.19.35）。从 PATH 查找 `mihomo`，也可通过 `MIHOMO_BIN` 指定现有可执行文件的绝对路径。
+
+默认使用运行环境的当前网络，不修改系统代理。GitHub 任务独立运行，无需个人电脑在线。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -35,7 +43,9 @@ pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
 
 本地配置保存在仓库外的 `~/.config/sellvpn/subscriptions.txt`，每行一个 HTTPS 订阅地址。GitHub Actions 从仓库密钥 `SELLVPN_SUB_URLS` 读取配置。仅保留使用公网 IPv4 的部分 Shadowsocks AEAD 和 VLESS WebSocket TLS 配置。请仅配置已获再分发授权的来源。
 
-GitHub Actions 计划每天北京时间 08:23、20:23 重新生成并部署。手动运行 deploy 也会刷新。普通构建沿用 gh-pages 上次生成的文件，首次发布时自动生成。未获取到有效配置时终止更新，保留原站内容。
+定时和手动运行 deploy 会刷新订阅。首次发布、缺少文件或从旧格式升级时也会重新生成，其他构建沿用 gh-pages 上次发布的文件。刷新时在临时目录下载固定版本的 Mihomo，校验 SHA-256 后运行。内核不可用、采集全部失败、检测前后直连本站的对照请求失败或没有节点通过时，停止发布并保留上一版。
+
+仅在本机需要单独对照国内线路时，才显式设置 `SELLVPN_INTERFACE` 指定物理网卡，并提供该线路的 `SELLVPN_DNS`（macOS 可读取 DHCP DNS）。该可选模式使用 curl、本站 Cloudflare trace 和 IPIP 核验出口，会向检测服务和节点暴露该线路的公网 IP。GitHub 刷新不使用此模式。
 
 </details>
 
