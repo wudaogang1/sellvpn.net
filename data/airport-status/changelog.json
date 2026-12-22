@@ -40,5 +40,20 @@
     "checkedAt": "2026-12-20T18:03:12.207Z",
     "available": false,
     "source": "github-actions"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-22T12:52:08.028Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "weituyun",
+    "name": "唯兔云",
+    "checkedAt": "2026-12-22T12:55:18.580Z",
+    "available": true,
+    "source": "github-actions"
   }
 ]
