@@ -27,7 +27,7 @@ export const affiliateHostFragments = [
   'shandianshuaff.com',
   'shenxingaff.com',
   'speedworldaff.com',
-  'v2cvipaff.cc',
+  'v2yunvipaff.com',
   'vipaff.cc',
   'wenliandl.com',
   'worryfreeaff.com',
