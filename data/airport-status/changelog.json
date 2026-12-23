@@ -63,5 +63,20 @@
     "available": false,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-23T19:45:02.351Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "yihao-one",
+    "name": "一号 One（一号 Cloud）",
+    "checkedAt": "2026-12-23T19:46:48.721Z",
+    "available": false,
+    "source": "github-actions"
   }
 ]
