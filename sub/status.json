@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T13:43:44.241Z",
+  "updatedAt": "2026-12-23T13:51:08.904Z",
   "method": "mihomo-https",
   "checkOrigin": "github",
   "autoSelect": true,
-  "count": 151,
-  "removed": 9
+  "count": 150,
+  "removed": 10
 }
