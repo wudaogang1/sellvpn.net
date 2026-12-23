@@ -52,6 +52,8 @@ pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
 
 订阅任务只向 `gh-pages` 提交 `sub/clash.yaml`、`sub/v2ray.txt` 和 `sub/status.json`。网站的 `deploy` 任务跳过整个 `sub/` 目录，文章构建或检查失败不影响订阅刷新。两边同时发布时，[发布脚本](scripts/publish-pages.sh) 会在最新提交上重试，保留另一边的改动。
 
+每轮最多尝试 3 次。首次发布未成功，等 1 分钟后从头重试，仍未成功再等 3 分钟做最后一次尝试。任一次发布成功即停止，手动取消不会触发重试。连续 3 次失败后，本轮标记为失败，线上保留上一次成功的订阅。
+
 仅在本机需要单独对照国内线路时，才显式设置 `SELLVPN_INTERFACE` 指定物理网卡，并提供该线路的 `SELLVPN_DNS`（macOS 可读取 DHCP DNS）。该可选模式使用 curl、本站 Cloudflare trace 和 IPIP 核验出口，会向检测服务和节点暴露该线路的公网 IP。GitHub 刷新不使用此模式。
 
 </details>

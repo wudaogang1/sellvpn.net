@@ -15,10 +15,18 @@ concurrency:
 
 jobs:
   refresh:
+    name: Refresh 1/3
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    steps:
+    continue-on-error: true
+    outputs: &refresh_outputs
+      published: ${{ steps.publish.outcome }}
+    steps: &refresh_steps
+      - name: Wait before retry
+        if: env.RETRY_DELAY != ''
+        run: sleep "$RETRY_DELAY"
+
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -52,10 +60,40 @@ jobs:
           "$RUNNER_TEMP/mihomo" -t -d "$RUNNER_TEMP" -f "$PWD/docs/.vuepress/public/sub/clash.yaml" >/dev/null 2>&1
 
       - name: Publish subscriptions without rebuilding the site
+        id: publish
         run: bash scripts/publish-pages.sh sub
 
       - name: Report update time
+        continue-on-error: true
         run: |
           status=docs/.vuepress/public/sub/status.json
           stamp=$(TZ=Asia/Shanghai date -d "$(jq -r .updatedAt "$status")" '+%Y-%m-%d %H:%M')
           echo "节点最后更新于 $stamp（北京时间），初筛通过 $(jq .count "$status") 个，剔除 $(jq .removed "$status") 个。" >> "$GITHUB_STEP_SUMMARY"
+
+  # Check the publish step, since the first two jobs tolerate an unsuccessful attempt.
+  retry:
+    name: Refresh 2/3
+    needs: refresh
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.refresh.outputs.published != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    env:
+      RETRY_DELAY: '60'
+    outputs: *refresh_outputs
+    steps: *refresh_steps
+
+  final:
+    name: Refresh 3/3
+    needs: [refresh, retry]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.refresh.outputs.published != 'success' &&
+      needs.retry.outputs.published != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RETRY_DELAY: '180'
+    steps: *refresh_steps
