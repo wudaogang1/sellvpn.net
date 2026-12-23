@@ -7,6 +7,34 @@
     <description>SellVPN 的网络笔记、客户端教程与机场测评</description>
     <language>zh-CN</language>
     <item>
+      <title>FlClash 图文教程：导入 Clash 订阅、切换代理组和更新配置</title>
+      <link>https://sellvpn.net/blog/flclash/</link>
+      <guid isPermaLink="true">https://sellvpn.net/blog/flclash/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:04:00 GMT</pubDate>
+      <description>在 Android、Windows、macOS 和 Linux 安装 FlClash，从链接导入 Clash 配置，选择代理组，区分系统代理与 VPN 权限，并排查配置更新失败。</description>
+    </item>
+    <item>
+      <title>v2rayN 图文教程：电脑端添加订阅分组、更新节点和设置系统代理</title>
+      <link>https://sellvpn.net/blog/v2rayn/</link>
+      <guid isPermaLink="true">https://sellvpn.net/blog/v2rayn/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:03:00 GMT</pubDate>
+      <description>以 Windows 为例，演示 v2rayN 如何填写订阅地址、更新当前分组、测试真连接延迟和设置活动节点，附 macOS、Linux 下载选择和代理恢复步骤。</description>
+    </item>
+    <item>
+      <title>v2rayNG 图文教程：安卓手机添加订阅、更新分组和测试连接</title>
+      <link>https://sellvpn.net/blog/v2rayng/</link>
+      <guid isPermaLink="true">https://sellvpn.net/blog/v2rayng/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:02:00 GMT</pubDate>
+      <description>在 Android 手机上安装 v2rayNG，填写订阅分组的备注和 URL，手动更新节点，授权 VPN 并检查连接，排查列表为空和后台断开问题。</description>
+    </item>
+    <item>
+      <title>Hiddify 图文教程：从剪贴板添加订阅、选择代理和更新配置</title>
+      <link>https://sellvpn.net/blog/hiddify/</link>
+      <guid isPermaLink="true">https://sellvpn.net/blog/hiddify/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:01:00 GMT</pubDate>
+      <description>在 iPhone、iPad、Android 或电脑上安装 Hiddify，从剪贴板导入订阅，检查当前配置文件，连接后切换代理，处理剪贴板为空和更新失败。</description>
+    </item>
+    <item>
       <title>40 家机场订阅与客户端对照｜Clash 支持、官方客户端和节点地区</title>
       <link>https://sellvpn.net/posts/airport-subscription-clients-regions/</link>
       <guid isPermaLink="true">https://sellvpn.net/posts/airport-subscription-clients-regions/</guid>
@@ -117,34 +145,6 @@
       <guid isPermaLink="true">https://sellvpn.net/posts/dalaoyun-review-2026/</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <description>大佬云财云 100GB 月付原价 19.99 元，用 dly88 曾结算为 13.99 元。查看月付和年付差价、香港超时样本，以及 iOS 识别码和订阅导入限制。</description>
-    </item>
-    <item>
-      <title>Firefly 机场测评 2026｜套餐价格、优惠码与不限时流量包</title>
-      <link>https://sellvpn.net/posts/firefly-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/firefly-review-2026/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Firefly 机场怎么样？对比 2026 年 8 月记录的 ¥25/月 Lite、¥96 年付与 100GB 不限时包，整理节点地区、客户端入口和优惠码 firefly 的适用情况。</description>
-    </item>
-    <item>
-      <title>环球梯机场测评（2026）｜HQ66 券后价、流量有效期与通用订阅</title>
-      <link>https://sellvpn.net/posts/huanqiuti-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/huanqiuti-review-2026/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>环球梯微享月付 15 元含 60GB，轻享用 HQ66 曾结算为 15.20 元。核对轻享额度差异、一次性包的 365 天有效期和客服领取订阅的流程。</description>
-    </item>
-    <item>
-      <title>榴莲云机场测评（2026）｜ll88 优惠码、140GB 月付与不限时流量包</title>
-      <link>https://sellvpn.net/posts/liulianyun-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/liulianyun-review-2026/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>榴莲云小榴莲 140GB 用 ll88 曾结算为 16.80 元月付。对比 50GB 入门档、96 元年付和 100GB 不限时包，并说明五地节点样本的差异。</description>
-    </item>
-    <item>
-      <title>闪电鼠机场测评（2026）｜sd88 券后价、50GB 与 100GB 月付怎么选</title>
-      <link>https://sellvpn.net/posts/shandianshu-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/shandianshu-review-2026/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>闪电鼠机场限时版原价 15 元含 50GB，性价版用 sd88 曾降至 13.92 元含 100GB。对照优惠适用范围、一次性包额度差异及五地节点延迟。</description>
     </item>
   </channel>
 </rss>
