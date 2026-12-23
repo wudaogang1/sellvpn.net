@@ -32,6 +32,34 @@ test('GitHub 初筛结果与 Clash 自动优选分开展示', async ({ page }) =
   await expect(page.getByText(/不收集客户端测得的延迟/)).toBeVisible()
 })
 
+test('页首和页底按北京时间显示节点更新时间，每次进入页面只请求一次状态', async ({ page }) => {
+  let updatedAt = '2026-12-22T17:05:00.000Z'
+  let requests = 0
+  await page.route('**/sub/status.json', route => {
+    requests++
+    return route.fulfill({ json: { count: 160, removed: 5, method: 'mihomo-https', updatedAt } })
+  })
+  await page.goto('/free/')
+  const footer = page.locator('.free-sub-updated')
+  const date = '2026年12月23日 01:05（北京时间）'
+  await expect(page.locator('.free-sub')).toContainText(date)
+  await expect(footer).toBeVisible()
+  await expect(footer).toHaveText('节点最后更新于 ' + date)
+  await expect(footer.locator('time')).toHaveAttribute('datetime', updatedAt)
+  await expect(page.locator('.last-updated')).toHaveCount(0)
+  await expect(page.locator('.vp-doc-meta .create-time')).toBeHidden()
+  expect(requests).toBe(1)
+
+  await page.locator('a[href="/privacy/#subscriptions"]').click()
+  await expect(page.locator('#subscriptions')).toBeVisible()
+  await expect(footer).toHaveCount(0)
+  updatedAt = '2026-12-23T06:17:36.085Z'
+  await page.goBack()
+  await expect(footer.locator('time')).toHaveAttribute('datetime', updatedAt)
+  await expect(footer).toContainText('2026年12月23日 14:17（北京时间）')
+  expect(requests).toBe(2)
+})
+
 test('本地检测不标为 GitHub 初筛，自动优选仅在本批配置支持时显示', async ({ page }) => {
   const sample = { count: 10, removed: 1, method: 'mihomo-https', checkOrigin: 'local', updatedAt: new Date().toISOString() }
   let autoSelect = true
@@ -105,6 +133,7 @@ test('订阅状态不可读时提示重试并禁用复制', async ({ page }) => 
   await page.route('**/sub/status.json', route => route.fulfill({ status: 503 }))
   await page.goto('/free/')
   await expect(page.getByText(/无法读取订阅信息/)).toBeVisible()
+  await expect(page.locator('.free-sub-updated, .last-updated')).toHaveCount(0)
   await expect(page.getByText('使用前请先测试', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '复制 Clash 地址' })).toBeDisabled()
   await expect(page.getByRole('button', { name: '复制 V2Ray 地址' })).toBeDisabled()

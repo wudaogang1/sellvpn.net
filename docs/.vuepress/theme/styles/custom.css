@@ -359,6 +359,7 @@
 }
 
 .sellvpn-reviews-page .vp-doc-meta,
+.sellvpn-free-page .vp-doc-meta,
 .sellvpn-about-page .vp-breadcrumb,
 .sellvpn-about-page .vp-doc-meta,
 .sellvpn-friends-page .vp-doc-meta {
@@ -366,6 +367,7 @@
 }
 
 .sellvpn-about-page .vp-doc-title,
+.sellvpn-free-page .vp-doc-title,
 .sellvpn-friends-page .vp-doc-title {
   margin-bottom: 26px;
 }

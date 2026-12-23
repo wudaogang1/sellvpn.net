@@ -2,11 +2,12 @@
 title: v2rayN 图文教程：电脑端添加订阅分组、更新节点和设置系统代理
 createTime: 2026/12/22 09:03:00
 date: 2026-12-22T09:03:00.000Z
-updateTime: 2026/12/22
+updateTime: 2026/12/22 09:03:00
 permalink: /blog/v2rayn/
+cover: /cover-science-internet-2026.jpg
 tags:
-  - v2rayN
   - 客户端教程
+  - 科学上网入门
 description: 以 Windows 为例，演示 v2rayN 如何填写订阅地址、更新当前分组、测试真连接延迟和设置活动节点，附 macOS、Linux 下载选择和代理恢复步骤。
 ---
 

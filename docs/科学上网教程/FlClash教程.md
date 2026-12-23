@@ -2,10 +2,10 @@
 title: FlClash 图文教程：导入 Clash 订阅、切换代理组和更新配置
 createTime: 2026/12/22 09:04:00
 date: 2026-12-22T09:04:00.000Z
-updateTime: 2026/12/22
+updateTime: 2026/12/22 09:04:00
 permalink: /blog/flclash/
 tags:
-  - FlClash
+  - Clash
   - 客户端教程
 description: 在 Android、Windows、macOS 和 Linux 安装 FlClash，从链接导入 Clash 配置，选择代理组，区分系统代理与 VPN 权限，并排查配置更新失败。
 ---

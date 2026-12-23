@@ -2,11 +2,12 @@
 title: Hiddify 图文教程：从剪贴板添加订阅、选择代理和更新配置
 createTime: 2026/12/22 09:01:00
 date: 2026-12-22T09:01:00.000Z
-updateTime: 2026/12/22
+updateTime: 2026/12/22 09:01:00
 permalink: /blog/hiddify/
+cover: /cover-science-internet-2026.jpg
 tags:
-  - Hiddify
   - 客户端教程
+  - 科学上网入门
 description: 在 iPhone、iPad、Android 或电脑上安装 Hiddify，从剪贴板导入订阅，检查当前配置文件，连接后切换代理，处理剪贴板为空和更新失败。
 ---
 

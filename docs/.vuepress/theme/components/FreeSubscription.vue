@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
+const emit = defineEmits<{ loaded: [updated: { iso: string, label: string }] }>()
 const formats = [
   { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', file: 'clash.yaml' },
   { name: 'V2Ray', clients: 'v2rayN、v2rayNG', file: 'v2ray.txt' },
@@ -22,7 +23,8 @@ onMounted(async () => {
     const { updatedAt, count, removed, method, carrier, checkOrigin } = data
     const time = Date.parse(updatedAt)
     if (!Number.isInteger(removed) || removed < 0 || !Number.isInteger(count) || count < 1 || !Number.isFinite(time)) throw Error()
-    const date = new Date(time).toLocaleString('zh-CN', {
+    const timestamp = new Date(time)
+    const date = timestamp.toLocaleString('zh-CN', {
       timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short',
     })
     const stale = Date.now() - time > 24 * 3600000
@@ -42,6 +44,7 @@ onMounted(async () => {
     autoSelect.value = data.autoSelect === true && (method === 'mihomo-https' || method === 'mihomo-cn-https')
     status.value = `${label} ${count} 个 · 剔除 ${removed} 个 · 最近更新 ${date}（北京时间）${stale ? ' · 已超过 24 小时，请留意节点失效' : ''}`
     ready.value = true
+    emit('loaded', { iso: timestamp.toISOString(), label: date })
   } catch {
     status.value = '无法读取订阅信息，请稍后刷新页面重试。'
   }

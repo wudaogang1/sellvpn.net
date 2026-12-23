@@ -2,11 +2,12 @@
 title: v2rayNG 图文教程：安卓手机添加订阅、更新分组和测试连接
 createTime: 2026/12/22 09:02:00
 date: 2026-12-22T09:02:00.000Z
-updateTime: 2026/12/22
+updateTime: 2026/12/22 09:02:00
 permalink: /blog/v2rayng/
+cover: /cover-science-internet-2026.jpg
 tags:
-  - v2rayNG
   - 客户端教程
+  - 科学上网入门
 description: 在 Android 手机上安装 v2rayNG，填写订阅分组的备注和 URL，手动更新节点，授权 VPN 并检查连接，排查列表为空和后台断开问题。
 ---
 
