@@ -1,0 +1,61 @@
+name: Free subscriptions
+
+on:
+  schedule:
+    - cron: '23 0,12 * * *' # 08:23 and 20:23 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Independent of the site queue, including when several articles are pushed.
+concurrency:
+  group: refresh-free-subscriptions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install only the subscription generator dependencies
+        run: npm ci --prefix scripts/free-sub --ignore-scripts --no-audit --no-fund
+
+      - name: Test subscription generator
+        run: node --test scripts/free-sub/update.test.mjs
+
+      - name: Verify pinned Mihomo
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz -o mihomo.gz
+          echo '798912cbd19709af3851cfa774870c60750f6475d78dbf3379b56c68cd81ed6f  mihomo.gz' | sha256sum -c -
+          gzip -dc mihomo.gz > mihomo
+          chmod u+x mihomo
+
+      - name: Check each profile over HTTPS and generate subscriptions
+        env:
+          MIHOMO_BIN: ${{ runner.temp }}/mihomo
+          SELLVPN_SUB_URLS: ${{ secrets.SELLVPN_SUB_URLS }}
+        run: node scripts/free-sub/update.mjs
+
+      - name: Validate Clash configuration
+        run: |
+          "$RUNNER_TEMP/mihomo" -t -d "$RUNNER_TEMP" -f "$PWD/docs/.vuepress/public/sub/clash.yaml" >/dev/null 2>&1
+
+      - name: Publish subscriptions without rebuilding the site
+        run: bash scripts/publish-pages.sh sub
+
+      - name: Report update time
+        run: |
+          status=docs/.vuepress/public/sub/status.json
+          stamp=$(TZ=Asia/Shanghai date -d "$(jq -r .updatedAt "$status")" '+%Y-%m-%d %H:%M')
+          echo "节点最后更新于 $stamp（北京时间），初筛通过 $(jq .count "$status") 个，剔除 $(jq .removed "$status") 个。" >> "$GITHUB_STEP_SUMMARY"

@@ -18,7 +18,7 @@ SellVPN 将公开分享的节点按配置去重，再生成 Clash 和 V2Ray 两�
 
 [Clash 订阅](https://sellvpn.net/sub/clash.yaml) · [V2Ray 订阅](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
 
-**节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部显示最近一次成功生成的时间。客户端可设置每 12 小时自动刷新。
+**节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部和底部显示当前已发布节点的生成时间。客户端可设置每 12 小时自动刷新。
 
 **节点检测**　每次更新前，GitHub Actions 用 Mihomo 逐条检查能否通过节点访问本站图标并收到 HTTPS 200 响应。每次最多等 6 秒，首轮结束后重试失败项一次。两种订阅只保留通过初筛的节点。[查看检测方法](https://sellvpn.net/review-methodology/#free-subscription)
 
@@ -27,7 +27,7 @@ SellVPN 将公开分享的节点按配置去重，再生成 Clash 和 V2Ray 两�
 - **Clash Verge Rev** 打开「订阅」，粘贴 Clash 地址，点击「导入」。新版配置的 SellVPN 分组默认选择「自动优选」，优先使用当前网络下延迟较低的可用节点。也可以手动固定节点。更新旧配置后，请检查客户端是否保留了上次的手选项。
 - **v2rayN** 打开「订阅分组设置」，新增分组，粘贴 V2Ray 地址并保存。更新当前订阅，选择节点并设为活动服务器。此格式不包含 Clash 的自动优选分组。
 
-[使用方法与风险提示](https://sellvpn.net/free/) · [采集代码](scripts/free-sub/update.mjs) · [定时任务](.github/workflows/deploy.yml)
+[使用方法与风险提示](https://sellvpn.net/free/) · [采集代码](scripts/free-sub/update.mjs) · [定时任务](.github/workflows/free-sub.yml)
 
 <details>
 <summary>本地运行及更新机制</summary>
@@ -48,7 +48,9 @@ pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
 
 本地配置保存在仓库外的 `~/.config/sellvpn/subscriptions.txt`，每行一个 HTTPS 订阅地址。GitHub Actions 从仓库密钥 `SELLVPN_SUB_URLS` 读取配置。仅保留使用公网 IPv4 的部分 Shadowsocks AEAD 和 VLESS WebSocket TLS 配置。请仅配置已获再分发授权的来源。
 
-定时和手动运行 deploy 会刷新订阅。首次发布、缺少文件或从旧格式升级时也会重新生成，其他构建沿用 gh-pages 上次发布的文件。刷新时在临时目录下载固定版本的 Mihomo，校验 SHA-256 后运行。内核不可用、采集全部失败、检测前后直连本站的对照请求失败或没有节点通过时，停止发布并保留上一版。
+免费订阅由 **Free subscriptions** 独立定时刷新。要立即更新，在 GitHub 的 **Actions → Free subscriptions → Run workflow** 选择 `main`。任务只安装 `scripts/free-sub` 下锁定的依赖，下载固定版本的 Mihomo 并校验 SHA-256。内核不可用、采集全部失败、检测前后直连本站的对照请求失败、没有节点通过或配置校验失败时，保留上一版。
+
+订阅任务只向 `gh-pages` 提交 `sub/clash.yaml`、`sub/v2ray.txt` 和 `sub/status.json`。网站的 `deploy` 任务跳过整个 `sub/` 目录，文章构建或检查失败不影响订阅刷新。两边同时发布时，[发布脚本](scripts/publish-pages.sh) 会在最新提交上重试，保留另一边的改动。
 
 仅在本机需要单独对照国内线路时，才显式设置 `SELLVPN_INTERFACE` 指定物理网卡，并提供该线路的 `SELLVPN_DNS`（macOS 可读取 DHCP DNS）。该可选模式使用 curl、本站 Cloudflare trace 和 IPIP 核验出口，会向检测服务和节点暴露该线路的公网 IP。GitHub 刷新不使用此模式。
 
