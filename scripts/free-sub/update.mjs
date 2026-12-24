@@ -6,6 +6,9 @@ import { publicAddress, providers } from './mainland.mjs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
+// Use the same Beijing calendar day as the subscription page, in YYYY-MM-DD format.
+const subscriptionDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' })
+
 async function configuredUrls() {
   const config = process.env.SELLVPN_SUB_URLS ??
     await readFile(join(homedir(), '.config/sellvpn/subscriptions.txt'), 'utf8').catch(() => '')
@@ -101,10 +104,11 @@ export function buildSubscription(nodes, results, updatedAt, { carrier, checkOri
   })).filter(({ delay }) => Number.isInteger(delay) && delay > 0)
     .sort((a, b) => a.delay - b.delay)
   if (!reachable.length) throw Error('No reachable nodes. Keeping previous subscription.')
+  const date = subscriptionDate.format(new Date(updatedAt))
   const proxies = [], links = []
   // Keep the original number when moving faster nodes to the top of the list.
   for (const { proxy, uri, index } of reachable) {
-    const name = `SellVPN ${proxy.type.toUpperCase()} ${String(index + 1).padStart(3,'0')}`
+    const name = `sellvpn.net ${proxy.type.toUpperCase()} ${String(index + 1).padStart(3, '0')} [${date}]`
     proxies.push({ name, ...proxy })
     links.push(uri + '#' + encodeURIComponent(name))
   }

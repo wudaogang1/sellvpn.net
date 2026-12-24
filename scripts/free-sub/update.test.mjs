@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { parse } from 'yaml'
-import { generate, parseNode } from './update.mjs'
+import { buildSubscription, generate, parseNode } from './update.mjs'
 import { checkNodes, probe, testUrl } from './mihomo.mjs'
 import { identifyExit } from './mainland.mjs'
 
@@ -15,6 +15,7 @@ const passing = mockCore(() => ({ delay: 30 }))
 
 const urls = ['https://a.example/list', 'https://b.example/list']
 const encode = text => Buffer.from(text).toString('base64')
+const beijingDate = updatedAt => new Date(Date.parse(updatedAt) + 8 * 3_600_000).toISOString().slice(0, 10)
 const auth = encode('aes-256-gcm:test-only-1')
 const ss = `ss://${encodeURIComponent(auth)}@1.1.1.1:443`
 const ws = 'vless://00000000-0000-4000-8000-000000000001@8.8.8.8:443?type=ws&security=tls&sni=example.org&path=%2Fws'
@@ -37,6 +38,23 @@ test('deduplicates sources, decodes escaped padding and replaces external labels
   })
 })
 
+test('Clash and V2Ray names change at Beijing midnight, including New Year', () => {
+  for (const [updatedAt, date] of [
+    ['2026-12-31T15:59:59.999Z', '2026-12-31'],
+    ['2026-12-31T16:00:00.000Z', '2027-01-01'],
+  ]) {
+    const output = buildSubscription([parseNode(ss), parseNode(ws)], [[{ delay: 10 }], [{ delay: 20 }]], updatedAt)
+    const config = parse(output['clash.yaml'])
+    const links = Buffer.from(output['v2ray.txt'], 'base64').toString().split('\n')
+    const names = [`sellvpn.net SS 001 [${date}]`, `sellvpn.net VLESS 002 [${date}]`]
+    assert.equal(JSON.parse(output['status.json']).updatedAt, updatedAt)
+    assert.deepEqual(config.proxies.map(p => p.name), names)
+    assert.deepEqual(links.map(link => decodeURIComponent(link.split('#')[1])), names)
+    assert.deepEqual(config['proxy-groups'][0].proxies, ['自动优选', ...names])
+    assert.deepEqual(config['proxy-groups'][1].proxies, names)
+  }
+})
+
 test('GitHub results enable client-side selection without assuming a mainland route', async () => {
   const output = await generate(urls, async () => encode(ss), { ...passing, checkOrigin: 'github' })
   const { updatedAt, ...status } = JSON.parse(output['status.json'])
@@ -46,10 +64,11 @@ test('GitHub results enable client-side selection without assuming a mainland ro
   })
   const config = parse(output['clash.yaml'])
   const [manual, auto] = config['proxy-groups']
+  const name = `sellvpn.net SS 001 [${beijingDate(updatedAt)}]`
   assert.deepEqual(config.rules, ['MATCH,SellVPN'])
-  assert.deepEqual(manual, { name: 'SellVPN', type: 'select', proxies: ['自动优选', 'SellVPN SS 001'] })
+  assert.deepEqual(manual, { name: 'SellVPN', type: 'select', proxies: ['自动优选', name] })
   assert.deepEqual(auto, {
-    name: '自动优选', type: 'url-test', proxies: ['SellVPN SS 001'],
+    name: '自动优选', type: 'url-test', proxies: [name],
     url: testUrl, 'expected-status': '200', timeout: 6000, interval: 21600,
     tolerance: 100, 'max-failed-times': 3, lazy: true,
   })
@@ -89,10 +108,11 @@ test('independently checks configurations on one endpoint and sorts both formats
     return { delay: 409 }
   }))
   assert.deepEqual([...attempts.values()], [2, 2, 1])
-  const { count, removed, method, checkOrigin } = JSON.parse(output['status.json'])
+  const { count, removed, method, checkOrigin, updatedAt } = JSON.parse(output['status.json'])
   assert.deepEqual([count, removed, method, checkOrigin], [2, 1, 'mihomo-https', 'local'])
   const config = parse(output['clash.yaml'])
-  assert.deepEqual(config.proxies.map(p => p.name), ['SellVPN VLESS 003', 'SellVPN SS 001'])
+  const date = beijingDate(updatedAt)
+  assert.deepEqual(config.proxies.map(p => p.name), [`sellvpn.net VLESS 003 [${date}]`, `sellvpn.net SS 001 [${date}]`])
   const links = Buffer.from(output['v2ray.txt'], 'base64').toString().split('\n')
   assert.deepEqual(links.map(l => parseNode(l).proxy), config.proxies.map(({ name, ...proxy }) => proxy))
   const names = links.map(l => decodeURIComponent(l.split('#')[1]))
