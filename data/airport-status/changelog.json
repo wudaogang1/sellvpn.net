@@ -100,5 +100,20 @@
     "available": false,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-24T19:43:34.641Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "wenlianyun",
+    "name": "稳连云",
+    "checkedAt": "2026-12-24T19:44:38.454Z",
+    "available": true,
+    "source": "github-actions"
   }
 ]
