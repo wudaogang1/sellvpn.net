@@ -7,11 +7,18 @@
     <description>SellVPN 的网络笔记、客户端教程与机场测评</description>
     <language>zh-CN</language>
     <item>
-      <title>FlClash 图文教程：导入 Clash 订阅、切换代理组和更新配置</title>
+      <title>FlClash 安卓版教程｜安装、导入订阅和选节点</title>
+      <link>https://sellvpn.net/blog/flclash-android/</link>
+      <guid isPermaLink="true">https://sellvpn.net/blog/flclash-android/</guid>
+      <pubDate>Fri, 25 Dec 2026 04:30:00 GMT</pubDate>
+      <description>用 Android 15 上的 FlClash 中文界面演示如何选 APK、粘贴 Clash 订阅、授权 VPN 和切换节点。通过连接详情的时间线核对网页走了哪条线路，也能排查分应用设置、更新订阅和停止连接。</description>
+    </item>
+    <item>
+      <title>FlClash 桌面版教程｜导入订阅与验证线路</title>
       <link>https://sellvpn.net/blog/flclash/</link>
       <guid isPermaLink="true">https://sellvpn.net/blog/flclash/</guid>
       <pubDate>Tue, 22 Dec 2026 09:04:00 GMT</pubDate>
-      <description>在 Android、Windows、macOS 和 Linux 安装 FlClash，从链接导入 Clash 配置，选择代理组，区分系统代理与 VPN 权限，并排查配置更新失败。</description>
+      <description>用 macOS 版 FlClash v0.9.5 截图带你添加 Clash 订阅、选节点、配置系统代理和查看请求记录。附 Windows、macOS、Linux 安装包选择，以及同步失败、切换节点后网页仍走原线路的检查方法。</description>
     </item>
     <item>
       <title>v2rayN 图文教程：电脑端添加订阅分组、更新节点和设置系统代理</title>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://sellvpn.net/posts/yihao-one-review-2026/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
       <description>一号 One（一号 Cloud）100GB 月付与 128GB 特惠季付的价格对照，附 365 天流量包期限差异、优惠码 yihao 的核验进度及客户端导入方式。</description>
-    </item>
-    <item>
-      <title>大佬云机场测评（2026）｜财云 100GB 套餐、dly88 与 iOS 配置</title>
-      <link>https://sellvpn.net/posts/dalaoyun-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/dalaoyun-review-2026/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>大佬云财云 100GB 月付原价 19.99 元，用 dly88 曾结算为 13.99 元。查看月付和年付差价、香港超时样本，以及 iOS 识别码和订阅导入限制。</description>
     </item>
   </channel>
 </rss>
