@@ -2,6 +2,7 @@
   "version": 1,
   "include": [
     "/sub/*.yaml",
+    "/sub/*.txt",
     "/posts/sosoyun-review-2026",
     "/posts/sosoyun-review-2026/",
     "/posts/sosoyun-review-2026/index.html",
