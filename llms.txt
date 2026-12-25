@@ -19,7 +19,7 @@
 - [Shadowrocket 使用教程：iPhone 导入订阅、更新节点和排查连接故障](https://sellvpn.net/blog/shadowrocket/): 在 iPhone 或 iPad 上用 Shadowrocket（小火箭）导入机场订阅，了解怎样选择 Subscribe、更新节点、验证连接和查看路由规则。遇到订阅为空、节点超时或单个 App 连不上时，按症状检查订阅、网络和配置。
 - [美区 Apple ID 注册教程（2026）｜无需信用卡](https://sellvpn.net/blog/us-apple-id-register/): 注册美区 Apple ID 时，如何选择美国地区、验证邮箱和手机号、填写地址？本文还讲解在 App Store 下载免费应用时怎样检查是否有 None 付款选项，以及如何确认账号已进入美国商店。
 - [v2rayN 图文教程：电脑端添加订阅分组、更新节点和设置系统代理](https://sellvpn.net/blog/v2rayn/): 以 Windows 为例，演示 v2rayN 如何填写订阅地址、更新当前分组、测试真连接延迟和设置活动节点，附 macOS、Linux 下载选择和代理恢复步骤。
-- [v2rayNG 图文教程：安卓手机添加订阅、更新分组和测试连接](https://sellvpn.net/blog/v2rayng/): 在 Android 手机上安装 v2rayNG，填写订阅分组的备注和 URL，手动更新节点，授权 VPN 并检查连接，排查列表为空和后台断开问题。
+- [v2rayNG 安卓版教程｜导入订阅和检查连接](https://sellvpn.net/blog/v2rayng/): 用 Android 15 模拟器实拍 v2rayNG 2.3.15 中文界面，演示如何选择 APK、添加订阅分组、更新节点、授权 VPN 和切换线路。对照两次网页请求，排查分组为空、延迟显示 -1 ms 和应用走直连的问题。
 - [机场 VPN 是什么？机场和传统 VPN 的区别与选择](https://sellvpn.net/blog/vpn-vs-airport/): 拿到订阅链接该用哪个客户端？对比机场订阅、个人 VPN 和企业 VPN 的登录方式、设备限制和费用，用两个套餐算清流量倍率对实际成本的影响。
 
 ### Others
