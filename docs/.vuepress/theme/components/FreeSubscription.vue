@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 const emit = defineEmits<{ loaded: [updated: { iso: string, label: string }] }>()
-const formats = reactive([
-  { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', file: '' },
-  { name: 'V2Ray', clients: 'v2rayN、v2rayNG', file: 'v2ray.txt' },
+const addressBase = ref('')
+const formats = computed(() => [
+  { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', address: addressBase.value && addressBase.value + '.yaml' },
+  { name: 'V2Ray', clients: 'v2rayN、v2rayNG', address: addressBase.value && addressBase.value + '.txt' },
 ])
-const origin = ref('https://sellvpn.net')
 const status = ref('正在读取订阅信息…')
 const feedback = ref('')
 const ready = ref(false)
@@ -14,25 +14,24 @@ const checkNote = ref('')
 const autoSelect = ref(false)
 const carriers = new Set(['中国联通', '中国电信', '中国移动', '中国广电'])
 
-// The address changes at Beijing midnight even if the last successful batch is older.
+// Both addresses change at Beijing midnight even if the last successful batch is older.
 let midnightTimer: number
-function updateClashAddress() {
+function updateAddresses() {
   const beijing = Date.now() + 8 * 3_600_000
   const day = new Date(beijing).toISOString().slice(0, 10)
-  formats[0].file = `sellvpn.net-${day}.yaml`
+  addressBase.value = `${window.location.origin}/sub/sellvpn.net-${day}`
   window.clearTimeout(midnightTimer)
-  midnightTimer = window.setTimeout(updateClashAddress, 86_400_000 - beijing % 86_400_000)
+  midnightTimer = window.setTimeout(updateAddresses, 86_400_000 - beijing % 86_400_000)
 }
 
 onUnmounted(() => {
   window.clearTimeout(midnightTimer)
-  document.removeEventListener('visibilitychange', updateClashAddress)
+  document.removeEventListener('visibilitychange', updateAddresses)
 })
 
 onMounted(async () => {
-  origin.value = window.location.origin
-  updateClashAddress()
-  document.addEventListener('visibilitychange', updateClashAddress)
+  updateAddresses()
+  document.addEventListener('visibilitychange', updateAddresses)
   try {
     const response = await fetch('/sub/status.json', { cache: 'no-store' })
     if (!response.ok) throw Error()
@@ -67,10 +66,10 @@ onMounted(async () => {
   }
 })
 
-async function copy(name: string, file: string, event: MouseEvent) {
+async function copy(name: string, address: string, event: MouseEvent) {
   const input = (event.currentTarget as HTMLElement).parentElement?.querySelector('textarea')
   try {
-    await navigator.clipboard.writeText(`${origin.value}/sub/${file}`)
+    await navigator.clipboard.writeText(address)
     feedback.value = `已复制 ${name} 订阅地址`
   } catch {
     input?.select()
@@ -111,9 +110,9 @@ async function copy(name: string, file: string, event: MouseEvent) {
       <label :for="'sub-' + item.name"><strong>{{ item.name }}</strong> {{ item.clients }}</label>
       <div class="address">
         <textarea :id="'sub-' + item.name" rows="1" readonly spellcheck="false"
-          :value="item.file ? origin + '/sub/' + item.file : ''"
+          :value="item.address"
           @focus="($event.target as HTMLTextAreaElement).select()"></textarea>
-        <button type="button" :disabled="!ready" :aria-label="'复制 ' + item.name + ' 地址'" @click="copy(item.name, item.file, $event)">复制地址</button>
+        <button type="button" :disabled="!ready" :aria-label="'复制 ' + item.name + ' 地址'" @click="copy(item.name, item.address, $event)">复制地址</button>
       </div>
     </div>
     <div class="feedback" role="status">{{ feedback }}</div>
@@ -157,10 +156,7 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 @supports not (field-sizing: content) {
   @media (max-width: 480px) {
-    #sub-Clash { min-height: calc(3em + 1.3rem + 2px); }
-  }
-  @media (max-width: 350px) {
-    #sub-V2Ray { min-height: calc(3em + 1.3rem + 2px); }
+    textarea { min-height: calc(3em + 1.3rem + 2px); }
   }
 }
 </style>

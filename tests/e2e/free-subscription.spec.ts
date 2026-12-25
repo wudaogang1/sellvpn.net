@@ -103,7 +103,7 @@ test('运营商缺失或含未知内容时只显示地区，未知方式不标�
   await expect(panel).not.toContainText(/国内直连|中国联通|实测通过|TCP 通过/)
 })
 
-test('免费机场显示风险和筛选结果，Clash 订阅地址在北京时间零点跨年换日', async ({ page, context }) => {
+test('免费机场显示风险和筛选结果，Clash 和 V2Ray 订阅地址在北京时间零点跨年换日', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.clock.install({ time: '2026-12-31T15:59:00Z' })
   await page.route('**/sub/status.json', route => route.fulfill({
@@ -115,15 +115,18 @@ test('免费机场显示风险和筛选结果，Clash 订阅地址在北京时�
   await expect(page.getByText('风险提示', { exact: true })).toBeVisible()
   await expect(page.getByText(/08:23 和 20:23/)).toBeVisible()
   const panel = page.locator('.free-sub')
-  const address = (file: string) => new URL('/sub/' + file, page.url()).href
-  await expect(panel.getByLabel(/^Clash/)).toHaveValue(address('sellvpn.net-2026-12-31.yaml'))
-  await page.clock.fastForward(60_000)
-  await expect(page.locator('.free-sub-updated time')).toHaveText('2026年12月31日 20:23')
-  for (const [name, file] of [['Clash', 'sellvpn.net-2027-01-01.yaml'], ['V2Ray', 'v2ray.txt']]) {
-    await expect(panel.getByLabel(new RegExp('^' + name))).toHaveValue(address(file))
-    await page.getByRole('button', { name: '复制 ' + name + ' 地址' }).click()
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(address(file))
+  const checkAddresses = async (date: string) => {
+    for (const [name, extension] of [['Clash', 'yaml'], ['V2Ray', 'txt']]) {
+      const address = new URL(`/sub/sellvpn.net-${date}.${extension}`, page.url()).href
+      await expect(panel.getByLabel(new RegExp('^' + name))).toHaveValue(address)
+      await page.getByRole('button', { name: '复制 ' + name + ' 地址' }).click()
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(address)
+    }
   }
+  await checkAddresses('2026-12-31')
+  await page.clock.fastForward(60_000)
+  await checkAddresses('2027-01-01')
+  await expect(page.locator('.free-sub-updated time')).toHaveText('2026年12月31日 20:23')
 })
 
 test('旧订阅保留 TCP 检测标识', async ({ page }) => {

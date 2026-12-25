@@ -16,9 +16,9 @@ SellVPN 将公开分享的节点按配置去重，再生成 Clash 和 V2Ray 两�
 >
 > Clash 的「自动优选」只检测连通性和延迟，无法判断节点是否可信。使用该分组时，客户端每 6 小时复测一次，会消耗流量。
 
-[Clash 订阅](https://sellvpn.net/sub/clash.yaml) · [V2Ray 订阅](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
+[复制今日订阅地址](https://sellvpn.net/free/) · [Clash 固定链接](https://sellvpn.net/sub/clash.yaml) · [V2Ray 固定链接](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
 
-[免费机场页](https://sellvpn.net/free/) 的 Clash 地址每天北京时间零点更换文件名，格式为 `sellvpn.net-YYYY-MM-DD.yaml`。固定地址和往日地址都会返回最新订阅，已导入的地址可以继续使用。
+Clash 和 V2Ray 的订阅地址与下载文件名每天北京时间零点更新，分别为 `sellvpn.net-YYYY-MM-DD.yaml` 和 `sellvpn.net-YYYY-MM-DD.txt`。固定地址和往日地址都会返回最新订阅，已导入的地址可以继续使用。
 
 **节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部和底部显示当前已发布节点的生成时间。客户端可设置每 12 小时自动刷新。
 
@@ -46,7 +46,7 @@ pnpm docs:build
 pnpm docs:preview -a 127.0.0.1 -p 4189 -c-1
 ```
 
-打开 `http://127.0.0.1:4189/free/`。订阅文件位于 `/sub/clash.yaml`、`/sub/v2ray.txt`，生成记录位于 `/sub/status.json`。本地生成结果由 Git 忽略。
+打开 `http://127.0.0.1:4189/free/`。本地静态预览请使用 `/sub/clash.yaml` 和 `/sub/v2ray.txt`，带日期的下载地址由线上 Cloudflare Pages Worker 处理。生成记录位于 `/sub/status.json`。本地生成结果由 Git 忽略。
 
 本地配置保存在仓库外的 `~/.config/sellvpn/subscriptions.txt`，每行一个 HTTPS 订阅地址。GitHub Actions 从仓库密钥 `SELLVPN_SUB_URLS` 读取配置。仅保留使用公网 IPv4 的部分 Shadowsocks AEAD 和 VLESS WebSocket TLS 配置。请仅配置已获再分发授权的来源。
 
