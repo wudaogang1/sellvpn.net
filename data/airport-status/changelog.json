@@ -123,5 +123,21 @@
     "available": false,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-25T19:30:19.540Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "shunyun",
+    "name": "瞬云",
+    "checkedAt": "2026-12-25T19:33:09.149Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
