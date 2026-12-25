@@ -17,6 +17,8 @@ const titles: Record<string, string> = {
   '/posts/airport-speed-test-method-2026/': '测节点时，为什么要把晚高峰单独记下来？',
   '/posts/airport-risk-checklist-2026/': '买机场套餐之前，先检查这几件事',
   '/blog/clash-verge/': 'Clash Verge 订阅更新失败，怎么排查？',
+  '/blog/flclash/': 'FlClash 桌面版如何导入订阅、切换节点和验证线路？',
+  '/blog/flclash-android/': 'FlClash 安卓版从安装 APK 到确认应用走哪条线路',
   '/blog/shadowrocket/': '在 iPhone 上用小火箭导入和更新订阅',
 }
 const categories: Record<string, string> = {

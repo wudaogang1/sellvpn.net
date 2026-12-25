@@ -19,7 +19,7 @@ description: 在 Android 手机上安装 v2rayNG，填写订阅分组的备注�
 
 从 [v2rayNG 官方发布页](https://github.com/2dust/v2rayNG/releases/latest) 下载安装包。常见的 64 位 ARM 安卓手机使用 arm64-v8a。拿不准架构时，可在发布页查找 universal 通用 APK。下载前确认仓库名为 **2dust/v2rayNG**，末尾带 G。
 
-在服务商后台选择 **V2Ray 订阅** 并复制链接。若只有 Clash YAML 配置，可按 [FlClash 教程](/blog/flclash/) 导入。
+在服务商后台选择 **V2Ray 订阅** 并复制链接。若只有 Clash YAML 配置，可按 [FlClash 安卓版教程](/blog/flclash-android/) 导入。
 
 ## 添加分组并获取节点
 

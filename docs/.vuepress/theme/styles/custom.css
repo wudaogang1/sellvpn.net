@@ -411,6 +411,29 @@
   object-fit: contain;
 }
 
+.flclash-guide .vp-doc-container .vp-doc.plume-content p > img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* Keep each phone screen legible when there is only room for one column. */
+.flclash-android .vp-doc.plume-content p:has(> img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  align-items: start;
+  justify-items: center;
+  margin-block: 24px;
+}
+
+.flclash-android .vp-doc-container .vp-doc.plume-content p > img {
+  max-width: 340px;
+  margin: 0;
+}
+
 .vp-doc .kuaili-evidence {
   margin: 24px 0;
 }

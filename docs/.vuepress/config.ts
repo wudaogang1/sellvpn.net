@@ -264,10 +264,9 @@ const generatedPageSeoPlugin = () => ({
 })
 
 const clashMiDownload = { text: 'Clash Mi 下载', link: '/blog/clashmi/#android-harmony-windows-linux' }
-const flClashGuide = { text: 'FlClash 教程', link: '/blog/flclash/' }
 const hiddifyGuide = { text: 'Hiddify 教程', link: '/blog/hiddify/' }
 const desktopClients = [
-  flClashGuide,
+  { text: 'FlClash 桌面版教程', link: '/blog/flclash/' },
   clashMiDownload,
   { text: 'v2rayN 教程', link: '/blog/v2rayn/' },
   hiddifyGuide,
@@ -355,7 +354,7 @@ export default defineUserConfig({
           {
             text: 'Android',
             items: [
-              flClashGuide,
+              { text: 'FlClash 安卓版教程', link: '/blog/flclash-android/' },
               clashMiDownload,
               { text: 'v2rayNG 教程', link: '/blog/v2rayng/' },
               hiddifyGuide,

@@ -57,7 +57,14 @@ test('教程菜单按系统列出客户端入口', async ({ page, isMobile }) =>
   for (const system of ['iOS / iPadOS', 'Android', 'HarmonyOS', 'Windows', 'macOS', 'Linux']) {
     await expect(menu.getByText(system, { exact: true })).toBeVisible()
   }
-  for (const [name, count] of [['FlClash', 4], ['v2rayN', 3], ['v2rayNG', 1], ['Hiddify', 5]] as const) {
+  for (const system of ['Android', 'Windows', 'macOS', 'Linux']) {
+    const group = menu.locator(isMobile ? '.vp-nav-screen-menu-group-section' : '.vp-menu-group')
+      .filter({ has: page.getByText(system, { exact: true }) })
+    await expect(group.getByRole('link', { name: /FlClash/ })).toHaveAttribute(
+      'href', system === 'Android' ? '/blog/flclash-android/' : '/blog/flclash/',
+    )
+  }
+  for (const [name, count] of [['v2rayN', 3], ['v2rayNG', 1], ['Hiddify', 5]] as const) {
     const links = menu.getByRole('link', { name: `${name} 教程` })
     await expect(links).toHaveCount(count)
     await expect(links.first()).toHaveAttribute('href', `/blog/${name.toLowerCase()}/`)
@@ -67,17 +74,51 @@ test('教程菜单按系统列出客户端入口', async ({ page, isMobile }) =>
   await expect(page.locator('#android-harmony-windows-linux')).toBeInViewport()
 })
 
-for (const client of ['FlClash', 'v2rayN', 'v2rayNG', 'Hiddify']) {
+for (const client of ['v2rayN', 'v2rayNG', 'Hiddify']) {
   test(`${client} 教程配图正常加载并提供官方下载入口`, async ({ page }) => {
     await page.goto(`/blog/${client.toLowerCase()}/`)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(client)
     const figures = page.locator('img[src^="/images/client-guides/"]')
-    await expect(figures).toHaveCount(client === 'FlClash' ? 8 : 2)
+    await expect(figures).toHaveCount(2)
     for (const figure of await figures.all()) {
       await figure.scrollIntoViewIfNeeded()
       await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     }
     await expect(page.locator('a[href*="/releases/latest"]').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+}
+
+for (const [edition, path, other, count] of [
+  ['桌面版', '/blog/flclash/', '/blog/flclash-android/', 22],
+  ['安卓版', '/blog/flclash-android/', '/blog/flclash/', 40],
+] as const) {
+  test(`FlClash ${edition}按平台配图，支持放大并链接另一版`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(`FlClash ${edition}`)
+    const article = page.locator('.vp-doc.plume-content')
+    await expect(article.locator('a[href*="/releases/latest"]')).toBeVisible()
+    await expect(article.locator(`p a[href="${other}"]`)).toBeVisible()
+    const images = article.locator('img')
+    await expect(images).toHaveCount(count)
+    const paths = await images.evaluateAll(list => list.map(img => img.getAttribute('src')))
+    expect(new Set(paths).size).toBe(count)
+    const platform = edition === '安卓版' ? /\/flclash\/android\// : /\/flclash\/(mac|download)\//
+    for (const src of paths)
+      expect(src).toMatch(platform)
+
+    // Include the optional steps inside collapsed sections, even with lazy loading.
+    await images.evaluateAll(list => Promise.all(list.map(async img => {
+      if (!(img instanceof HTMLImageElement)) throw new Error('Expected an image')
+      img.loading = 'eager'
+      await img.decode()
+    })))
+    await images.first().click()
+    const viewer = page.getByRole('dialog')
+    await expect(viewer).toBeFocused()
+    await expect(viewer.getByRole('button', { name: '缩放' })).toBeVisible()
+    await viewer.getByRole('button', { name: '关闭' }).click()
+    await expect(viewer).toBeHidden()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
