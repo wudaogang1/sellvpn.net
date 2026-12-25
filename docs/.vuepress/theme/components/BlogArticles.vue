@@ -19,6 +19,7 @@ const titles: Record<string, string> = {
   '/blog/clash-verge/': 'Clash Verge 订阅更新失败，怎么排查？',
   '/blog/flclash/': 'FlClash 桌面版如何导入订阅、切换节点和验证线路？',
   '/blog/flclash-android/': 'FlClash 安卓版从安装 APK 到确认应用走哪条线路',
+  '/blog/v2rayng/': 'v2rayNG 安卓版如何添加订阅、更新节点和检查连接？',
   '/blog/shadowrocket/': '在 iPhone 上用小火箭导入和更新订阅',
 }
 const categories: Record<string, string> = {

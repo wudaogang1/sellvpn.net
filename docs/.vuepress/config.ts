@@ -356,7 +356,7 @@ export default defineUserConfig({
             items: [
               { text: 'FlClash 安卓版教程', link: '/blog/flclash-android/' },
               clashMiDownload,
-              { text: 'v2rayNG 教程', link: '/blog/v2rayng/' },
+              { text: 'v2rayNG 安卓版教程', link: '/blog/v2rayng/' },
               hiddifyGuide,
             ],
           },
