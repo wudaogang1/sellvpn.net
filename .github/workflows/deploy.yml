@@ -33,8 +33,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Test publishing to gh-pages
-        run: node --test scripts/publish-pages.test.mjs
+      - name: Test publishing and Clash download routes
+        run: node --test scripts/publish-pages.test.mjs scripts/clash-download.test.mjs
 
       - name: Build VuePress site
         run: pnpm run docs:build

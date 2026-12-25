@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, reactive, ref } from 'vue'
 
 const emit = defineEmits<{ loaded: [updated: { iso: string, label: string }] }>()
-const formats = [
-  { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', file: 'clash.yaml' },
+const formats = reactive([
+  { name: 'Clash', clients: 'Clash Verge Rev、Mihomo', file: '' },
   { name: 'V2Ray', clients: 'v2rayN、v2rayNG', file: 'v2ray.txt' },
-]
+])
 const origin = ref('https://sellvpn.net')
 const status = ref('正在读取订阅信息…')
 const feedback = ref('')
@@ -14,8 +14,25 @@ const checkNote = ref('')
 const autoSelect = ref(false)
 const carriers = new Set(['中国联通', '中国电信', '中国移动', '中国广电'])
 
+// The address changes at Beijing midnight even if the last successful batch is older.
+let midnightTimer: number
+function updateClashAddress() {
+  const beijing = Date.now() + 8 * 3_600_000
+  const day = new Date(beijing).toISOString().slice(0, 10)
+  formats[0].file = `sellvpn.net-${day}.yaml`
+  window.clearTimeout(midnightTimer)
+  midnightTimer = window.setTimeout(updateClashAddress, 86_400_000 - beijing % 86_400_000)
+}
+
+onUnmounted(() => {
+  window.clearTimeout(midnightTimer)
+  document.removeEventListener('visibilitychange', updateClashAddress)
+})
+
 onMounted(async () => {
   origin.value = window.location.origin
+  updateClashAddress()
+  document.addEventListener('visibilitychange', updateClashAddress)
   try {
     const response = await fetch('/sub/status.json', { cache: 'no-store' })
     if (!response.ok) throw Error()
@@ -51,7 +68,7 @@ onMounted(async () => {
 })
 
 async function copy(name: string, file: string, event: MouseEvent) {
-  const input = (event.currentTarget as HTMLElement).parentElement?.querySelector('input')
+  const input = (event.currentTarget as HTMLElement).parentElement?.querySelector('textarea')
   try {
     await navigator.clipboard.writeText(`${origin.value}/sub/${file}`)
     feedback.value = `已复制 ${name} 订阅地址`
@@ -90,10 +107,12 @@ async function copy(name: string, file: string, event: MouseEvent) {
     </aside>
     <p v-if="autoSelect">Clash 的 SellVPN 分组默认使用「自动优选」，你也可以手动选节点。V2Ray 提供相同的节点列表，不含自动优选。</p>
     <p v-else>两种格式包含相同节点，按客户端复制一条地址即可。</p>
-    <div v-for="item in formats" :key="item.file" class="format">
-      <label :for="item.file"><strong>{{ item.name }}</strong> {{ item.clients }}</label>
+    <div v-for="item in formats" :key="item.name" class="format">
+      <label :for="'sub-' + item.name"><strong>{{ item.name }}</strong> {{ item.clients }}</label>
       <div class="address">
-        <input :id="item.file" readonly :value="origin + '/sub/' + item.file" @focus="($event.target as HTMLInputElement).select()">
+        <textarea :id="'sub-' + item.name" rows="1" readonly spellcheck="false"
+          :value="item.file ? origin + '/sub/' + item.file : ''"
+          @focus="($event.target as HTMLTextAreaElement).select()"></textarea>
         <button type="button" :disabled="!ready" :aria-label="'复制 ' + item.name + ' 地址'" @click="copy(item.name, item.file, $event)">复制地址</button>
       </div>
     </div>
@@ -125,15 +144,23 @@ async function copy(name: string, file: string, event: MouseEvent) {
 .format { margin-top: 1.25rem; }
 label strong { color: var(--vp-c-text-1); margin-right: .5rem; font-size: 1.05rem; }
 .address { display: flex; gap: .6rem; margin-top: .45rem; }
-input, button { border-radius: 8px; padding: .65rem .85rem; min-height: 44px; }
-input { flex: 1; min-width: 0; font: .9rem var(--vp-font-family-mono); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); }
+textarea, button { border-radius: 8px; padding: .65rem .85rem; min-height: 44px; }
+textarea { flex: 1; min-width: 0; resize: none; field-sizing: content; font: .9rem/1.5 var(--vp-font-family-mono); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); }
 button { color: white; font-weight: 600; background: #136557; }
 button:hover { background: #0e5045; }
 button:disabled { opacity: .6; cursor: wait; }
-:is(input,button):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+:is(textarea,button):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .feedback { margin-top: .5rem; min-height: 1.5rem; color: var(--vp-c-brand-1); }
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .address { flex-direction: column; }
-  input { font-size: .8rem; padding-inline: .5rem; width: 100%; }
+  textarea { flex: none; font-size: .8rem; padding-inline: .5rem; width: 100%; }
+}
+@supports not (field-sizing: content) {
+  @media (max-width: 480px) {
+    #sub-Clash { min-height: calc(3em + 1.3rem + 2px); }
+  }
+  @media (max-width: 350px) {
+    #sub-V2Ray { min-height: calc(3em + 1.3rem + 2px); }
+  }
 }
 </style>

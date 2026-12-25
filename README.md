@@ -18,6 +18,8 @@ SellVPN 将公开分享的节点按配置去重，再生成 Clash 和 V2Ray 两�
 
 [Clash 订阅](https://sellvpn.net/sub/clash.yaml) · [V2Ray 订阅](https://sellvpn.net/sub/v2ray.txt) · [最近更新记录](https://sellvpn.net/sub/status.json)
 
+[免费机场页](https://sellvpn.net/free/) 的 Clash 地址每天北京时间零点更换文件名，格式为 `sellvpn.net-YYYY-MM-DD.yaml`。固定地址和往日地址都会返回最新订阅，已导入的地址可以继续使用。
+
 **节点更新时间**　计划每天北京时间 08:23、20:23 更新。页面顶部和底部显示当前已发布节点的生成时间。客户端可设置每 12 小时自动刷新。
 
 **节点检测**　每次更新前，GitHub Actions 用 Mihomo 逐条检查能否通过节点访问本站图标并收到 HTTPS 200 响应。每次最多等 6 秒，首轮结束后重试失败项一次。两种订阅只保留通过初筛的节点。[查看检测方法](https://sellvpn.net/review-methodology/#free-subscription)
