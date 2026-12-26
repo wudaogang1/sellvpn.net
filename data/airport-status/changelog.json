@@ -139,5 +139,13 @@
     "available": true,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-26T07:59:28.938Z",
+    "available": false,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
