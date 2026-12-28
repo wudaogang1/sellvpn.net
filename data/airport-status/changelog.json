@@ -345,5 +345,13 @@
     "available": true,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "shunyun",
+    "name": "瞬云",
+    "checkedAt": "2026-12-28T23:37:57.888Z",
+    "available": false,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
