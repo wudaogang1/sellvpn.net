@@ -125,6 +125,60 @@ export const planFacts: Record<string, PlanFact> = {
     price: '19.88', cycle: 'monthly', gb: 100, tier: '性价包', verified: '2026-11-07',
     limit: '新客折扣，多台设备共用月额度', couponState: 'passed', devices: 'unlimited',
   },
+  guangnianti: {
+    price: '18', cycle: 'monthly', gb: 110, tier: '入门版', verified: '2026-11-12',
+    limit: '常规套餐使用官方客户端，续费折扣待核', couponState: 'passed',
+  },
+  andy: {
+    price: '5', cycle: 'monthly', gb: 100, tier: '100GB 月付', verified: '2026-11-18',
+    limit: '限 2 台，提前续费要等下个账单日才恢复流量', couponState: 'passed', devices: 2,
+  },
+  baoyun: {
+    price: '4', cycle: 'monthly', gb: 200, tier: '福宝', verified: '2026-11-16',
+    limit: '限 2 台，全程按 2 倍扣量约可传 100GB', couponState: 'passed',
+    devices: 2, rate: 2, rateNote: '按 11 月 16 日五个地区的线路标注估算',
+  },
+  jisucloud: {
+    price: '30', cycle: 'monthly', gb: 1000, tier: '1000GB 常规月付', verified: '2026-11-18',
+    limit: '限 3 台，另售的 200GB 新人体验档不能续购', couponState: 'passed', devices: 3,
+  },
+  jinyun: {
+    price: '6', cycle: 'monthly', gb: 50, tier: '50GB 常规月付', verified: '2026-11-15',
+    limit: '每月重置，商店提示不支持退款', couponState: 'passed',
+  },
+  jiuyun: {
+    price: '6', cycle: 'monthly', gb: 150, tier: '招财', verified: '2026-11-16',
+    limit: '限 3 台，换购会覆盖原到期日和剩余流量', couponState: 'passed',
+    devices: 3, rate: 2, rateNote: '按 11 月 16 日的 30 条地区线路估算，新增线路倍率待核',
+  },
+  liyun: {
+    price: '5', cycle: 'monthly', gb: 100, tier: '小鲤', verified: '2026-11-15',
+    limit: '限 2 台，输入新人码后订单仍显示 ¥5', couponState: 'unverified', devices: 2,
+  },
+  miaomiaoyun: {
+    price: '9', cycle: 'monthly', gb: 128, tier: '探花', verified: '2026-11-14',
+    limit: '同时在线限 3 台，续费能否继续用券待核', couponState: 'passed', devices: 3,
+  },
+  wenlianyun: {
+    price: '8', cycle: 'monthly', gb: 100, tier: '100GB 月付', verified: '2026-11-15',
+    limit: '每月购买日重置，填码后确认窗口仍显示 ¥8', couponState: 'unverified', devices: 3,
+  },
+  pandacloud: {
+    price: '6', cycle: 'monthly', gb: 300, tier: '300GB 月付', verified: '2026-11-16',
+    limit: '同时在线限 3 台，按订单日重置，余量不结转', couponState: 'passed', devices: 3,
+  },
+  'yihao-one': {
+    price: '7', cycle: 'monthly', gb: 100, tier: '100GB 月付', verified: '2026-11-15',
+    limit: '商品卡标 3 台，128GB 特惠需一次付三个月', couponState: 'unverified', devices: 3,
+  },
+  flybit: {
+    price: '22', cycle: 'monthly', gb: 192, tier: '日常', verified: '2026-03',
+    limit: '128GB 入门档有两种报价，本表列日常档，设备上限待核', couponState: 'unverified',
+  },
+  ssone: {
+    price: '10', cycle: 'monthly', gb: 60, tier: '入门', verified: '2026-08-05',
+    limit: '入门档有效期 30 天，设备上限及扣量倍率待核', couponState: 'none',
+  },
 }
 
 // Other purchase options are separate products. Never inherit a monthly discount or device limit.

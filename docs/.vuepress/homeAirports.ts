@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import type { Plugin } from 'vuepress/core'
+import { indexSubscriptions } from './subscriptionIndex'
+import { clientEvidence } from './clientEvidence'
 import { airportReviewBrands } from './theme/airportReviewBrands'
 import { airportCatalogFile } from '../../scripts/airport-catalog.mjs'
 
@@ -23,6 +25,20 @@ const homepagePriority = [
   'provider-xiaoming',
 ]
 
+// Keep one default order for the directory and the full comparison article.
+const bothInGuidesOrHistory = new Set([
+  'miaomiaoyun', 'yihao-one', 'jinyun', 'pandacloud', 'baoyun', 'xinghuayun', 'andy', 'ssone',
+])
+
+function clientPriority(id: string, group?: string) {
+  if (id === 'wangjikuai') return -2
+  if (id === 'xxyun') return -1
+  if (group !== 'supported') return 3
+  const apps = clientEvidence[id]
+  if (bothInGuidesOrHistory.has(id)) return 1
+  return apps?.clash && apps.shadowrocket ? 0 : 2
+}
+
 // These subscription-only providers have no review in the monitoring catalog.
 const subscriptionOnlyInvites: Record<string, string> = {
   'provider-lingmao': 'https://wudaogang0.civetaff.com/#/?code=NE4tKXXZ',
@@ -40,7 +56,7 @@ interface CatalogAirport {
   reviewPath: string
 }
 
-function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptions: string): HomeAirport[] {
+export function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptions: string): HomeAirport[] {
   const airports: HomeAirport[] = []
   const byName = new Map<string, HomeAirport>()
   const byAnchor = new Map<string, HomeAirport>()
@@ -86,7 +102,10 @@ function collectAirports(catalog: CatalogAirport[], reviews: string, subscriptio
   const featured = homepagePriority
     .map(anchor => byAnchor.get(anchor))
     .filter(airport => airport !== undefined)
-  return [...featured, ...airports.filter(airport => !featured.includes(airport))]
+  const records = indexSubscriptions(subscriptions, catalog)
+  return [...featured, ...airports.filter(airport => !featured.includes(airport))].sort((a, b) =>
+    clientPriority(a.id, records[a.id]?.group) - clientPriority(b.id, records[b.id]?.group),
+  )
 }
 
 export const homeAirportDirectory: Plugin = app => ({

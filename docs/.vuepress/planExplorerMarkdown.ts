@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import type { Markdown } from 'vuepress/markdown'
 import catalog from '../../data/airports.json'
 import latest from '../../data/airport-status/latest.json'
 import summary from '../../data/airport-status/summary-30d.json'
 import { planFacts, type PlanFact } from './planFacts'
+import { collectAirports } from './homeAirports'
 
 type Token = ReturnType<Markdown['parse']>[number]
 
@@ -16,6 +19,8 @@ export interface ExplorerPlan {
     history?: string
   }
   name: string
+  logo?: string
+  subscriptionOnly?: boolean
   inviteUrl: string
   reviewUrl: string
   reviewLabel: string
@@ -78,6 +83,35 @@ function readPlan(cells: Token[]): ExplorerPlan {
   }
 }
 
+// Match the public directory, including brands with subscription notes but no standalone review.
+function completeDirectory(plans: ExplorerPlan[], guide: string) {
+  const byId = new Map(plans.map(plan => [plan.id, plan]))
+  const ordered: ExplorerPlan[] = []
+  for (const airport of collectAirports(catalog, '', guide)) {
+    const { id, name, logo, inviteUrl, subscriptionUrl, reviewUrl } = airport
+    const plan = byId.get(id)
+    if (plan) {
+      ordered.push(plan)
+      continue
+    }
+    if (reviewUrl || !inviteUrl || !subscriptionUrl)
+      throw new Error('请补齐机场套餐表或核对订阅资料 ' + id)
+    ordered.push({
+      id, name, logo, inviteUrl, subscriptionOnly: true,
+      reviewUrl: subscriptionUrl, reviewLabel: '查看订阅资料',
+      fact: {
+        price: null, cycle: 'unknown', gb: null, tier: '套餐待核', verified: '暂无报价',
+        limit: '先核对客户端要求和付款周期', couponState: 'unverified',
+      },
+      priceText: '缺少同一档位的价格、流量和有效期，暂不参与比价。',
+      coupon: '未核实优惠', couponCode: '',
+      features: '下单前请向客服确认所用设备能否导入订阅。',
+      evidence: '仅收录订阅方式与节点地区，暂无独立套餐测评。',
+    })
+  }
+  return ordered
+}
+
 export function planExplorerMarkdown(md: Markdown): void {
   md.core.ruler.after('inline', 'sellvpn-plan-explorer', state => {
     if (state.env.frontmatter?.planExplorer !== true) return
@@ -101,9 +135,16 @@ export function planExplorerMarkdown(md: Markdown): void {
     const [headers, ...data] = rows
     if (headers?.length !== planHeaders.length || !headers.every((cell, i) => cell.content === planHeaders[i]))
       throw new Error('请核对套餐表表头')
-    const plans = data.map(readPlan)
+    let plans = data.map(readPlan)
     if (!plans.length || new Set(plans.map(p => p.id)).size !== plans.length)
       throw new Error('套餐表为空或包含重复服务商')
+
+    if (state.env.frontmatter.fullAirportDirectory) {
+      const guide = resolve('docs/机场推荐/机场订阅客户端与地区.md')
+      plans = completeDirectory(plans, readFileSync(guide, 'utf8'))
+      state.env.importedFiles ??= []
+      state.env.importedFiles.push(guide)
+    }
 
     const component = new state.Token('html_block', '', 0)
     component.content = `<PlanExplorer :plans="${md.utils.escapeHtml(JSON.stringify(plans))}" />\n`

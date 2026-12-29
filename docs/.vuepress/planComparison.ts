@@ -67,7 +67,7 @@ export function exportPlans(items: Entry[], articlePath: string) {
   if (!items.length) return
   const header = [
     '服务商', ...Object.keys(items[0].comparison), '倍率依据', '网页检测时间及来源',
-    '品牌地区资料（套餐可能受限）', '本档链接', '单家测评', '第三方测速样本',
+    '品牌地区资料（套餐可能受限）', '本档链接', '测评或订阅资料', '第三方测速样本',
   ]
   const rows = items.map(item => [
     item.name, ...Object.values(item.comparison), item.fact.rateNote ?? '',

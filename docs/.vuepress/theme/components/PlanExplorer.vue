@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { RouteLink, useRoute, useRouter } from 'vuepress/client'
+import { RouteLink, usePageData, useRoute, useRouter } from 'vuepress/client'
 import type { ExplorerPlan } from '../../planExplorerMarkdown'
 import { groupLabels, useSubscriptions } from '../../subscriptionGroups'
 import { normalizeAirportQuery } from '../../airportSearch'
@@ -8,6 +8,8 @@ import { coupons, planEntry, exportPlans, trafficVariant } from '../../planCompa
 import BrandMark from './BrandMark.vue'
 
 const props = defineProps<{ plans: ExplorerPlan[] }>()
+const page = usePageData()
+const fullDirectory = computed(() => page.value.frontmatter.fullAirportDirectory === true)
 const route = useRoute()
 const router = useRouter()
 const subscriptions = useSubscriptions()
@@ -209,7 +211,7 @@ function viewComparison() {
           </label>
           <label>排列方式
             <select id="pe-sort" v-model="filters.sort">
-              <option value="">文章收录顺序</option>
+              <option value="">{{ fullDirectory ? '机场名录顺序' : '文章收录顺序' }}</option>
               <option value="ascending">月价从低到高</option>
               <option value="descending">月价从高到低</option>
               <option value="cost">每 100GB 成本升序</option>
@@ -241,7 +243,7 @@ function viewComparison() {
       <details v-for="item in results" :id="'plan-' + item.id" :key="item.key" :data-id="item.id" class="pe-entry">
         <summary class="pe-columns">
           <span class="pe-provider">
-            <BrandMark :name="item.brand?.name ?? item.name" :src="item.brand?.src" />
+            <BrandMark :name="item.brand?.name ?? item.name" :src="item.brand?.src ?? item.logo" />
             <span><strong>{{ item.brand?.name ?? item.name }}</strong><span class="pe-note">{{ item.client }}</span></span>
           </span>
           <span class="pe-quote">
@@ -276,12 +278,15 @@ function viewComparison() {
             </div>
           </dl>
           <div class="pe-links">
-            <RouteLink class="pe-report" :to="item.reviewUrl">{{ item.reviewLabel }} <span aria-hidden="true">→</span></RouteLink>
-            <RouteLink v-if="item.subscription" :to="'/posts/airport-subscription-clients-regions/#' + item.subscription.anchor">客户端与地区</RouteLink>
+            <a v-if="fullDirectory" class="no-icon pe-primary" :href="item.inviteUrl" rel="sponsored nofollow noopener noreferrer" target="_blank" :aria-label="'前往' + item.name + '注册（推广链接）'">
+              <span class="external-arrow">前往官网注册</span>
+            </a>
+            <RouteLink class="pe-report" :class="{ 'pe-primary': !fullDirectory }" :to="item.reviewUrl">{{ item.reviewLabel }} <span aria-hidden="true">→</span></RouteLink>
+            <RouteLink v-if="item.subscription && !item.subscriptionOnly" :to="'/posts/airport-subscription-clients-regions/#' + item.subscription.anchor">客户端与地区</RouteLink>
             <a :href="route.path + item.citation">本档链接</a>
             <RouteLink v-if="item.monitor" :to="'/status/#airport-' + item.id">入口记录</RouteLink>
             <a v-if="item.fact.sample" :href="item.fact.sample" rel="noopener" target="_blank">第三方测速</a>
-            <a class="no-icon" :href="item.inviteUrl" rel="sponsored nofollow noopener" target="_blank"><span class="external-arrow">站外邀请入口</span></a>
+            <a v-if="!fullDirectory" class="no-icon" :href="item.inviteUrl" rel="sponsored nofollow noopener" target="_blank"><span class="external-arrow">站外邀请入口</span></a>
           </div>
         </div>
       </details>
@@ -420,7 +425,7 @@ function viewComparison() {
 .plan-explorer .pe-links { flex-wrap: wrap; gap: 10px 20px; padding-top: 8px; }
 .plan-explorer .pe-links a, .plan-explorer .pe-result-bar a { color: var(--vp-c-brand-1); font-size: .85rem; font-weight: 620; text-decoration: none; }
 .plan-explorer .pe-links a { display: inline-flex; align-items: center; min-height: 36px; gap: 6px; }
-.plan-explorer .pe-links a.pe-report { padding: 3px 12px; color: var(--sellvpn-c-panel); border-radius: 5px; background: var(--vp-c-brand-1); }
+.plan-explorer .pe-links a.pe-primary { padding: 3px 12px; color: var(--sellvpn-c-panel); border-radius: 5px; background: var(--vp-c-brand-1); }
 .plan-explorer .pe-links a:hover, .plan-explorer .pe-result-bar a:hover { text-decoration: underline; }
 .plan-explorer .pe-empty { padding: 28px 18px; text-align: center; }
 .plan-explorer .pe-empty p { margin: 4px 0; color: var(--sellvpn-c-muted); font-size: .91rem; }
