@@ -1,0 +1,1 @@
+function e(e){let t=e.normalize(`NFKC`).toLowerCase().replace(/\s+/g,``).replace(/机场$/,``);return t===`xx云`?`xxyun`:t}export{e as t};

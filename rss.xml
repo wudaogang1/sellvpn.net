@@ -7,6 +7,13 @@
     <description>SellVPN 的网络笔记、客户端教程与机场测评</description>
     <language>zh-CN</language>
     <item>
+      <title>机场推荐 2027｜40 家机场套餐对比、优惠码与新手购买指南</title>
+      <link>https://sellvpn.net/posts/vpn-airport-ranking-2027/</link>
+      <guid isPermaLink="true">https://sellvpn.net/posts/vpn-airport-ranking-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>对照 SellVPN 收录的 40 家机场，按月费、流量倍率、同时在线设备数和订阅方式选套餐。用快狸结算截图演示怎样核对优惠码和应付金额，附注册、付款未到账与订阅导入排查步骤。</description>
+    </item>
+    <item>
       <title>FlClash 安卓版教程｜安装、导入订阅和选节点</title>
       <link>https://sellvpn.net/blog/flclash-android/</link>
       <guid isPermaLink="true">https://sellvpn.net/blog/flclash-android/</guid>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://sellvpn.net/posts/wenlianyun-review-2026/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
       <description>稳连云 100GB 月付标价 ¥8。根据 11 月 15 日的商店记录，说明 wenlian 在哪些套餐通过验证、哪些流量包无法用券，以及流量按哪一天重置。</description>
-    </item>
-    <item>
-      <title>一号 One 机场套餐｜¥7 月付、128GB 季付和一次性流量包</title>
-      <link>https://sellvpn.net/posts/yihao-one-review-2026/</link>
-      <guid isPermaLink="true">https://sellvpn.net/posts/yihao-one-review-2026/</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>一号 One（一号 Cloud）100GB 月付与 128GB 特惠季付的价格对照，附 365 天流量包期限差异、优惠码 yihao 的核验进度及客户端导入方式。</description>
     </item>
   </channel>
 </rss>
