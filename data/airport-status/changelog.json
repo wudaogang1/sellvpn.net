@@ -385,5 +385,20 @@
     "available": true,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-30T23:10:01.491Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "chongshangyunxiao",
+    "name": "冲上云霄",
+    "checkedAt": "2026-12-30T23:12:12.917Z",
+    "available": false,
+    "source": "github-actions"
   }
 ]
