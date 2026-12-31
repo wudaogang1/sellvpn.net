@@ -439,5 +439,52 @@
     "checkedAt": "2026-12-31T08:49:26.050Z",
     "available": true,
     "source": "github-actions"
+  },
+  {
+    "id": "huanqiuti",
+    "name": "环球梯",
+    "checkedAt": "2026-12-31T20:45:02.098Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "liulianyun",
+    "name": "榴莲云",
+    "checkedAt": "2026-12-31T20:45:10.079Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "shandianshu",
+    "name": "闪电鼠",
+    "checkedAt": "2026-12-31T20:45:24.571Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "shenxing",
+    "name": "神行加速",
+    "checkedAt": "2026-12-31T20:45:24.982Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "yihao-one",
+    "name": "一号 One（一号 Cloud）",
+    "checkedAt": "2026-12-31T20:46:46.409Z",
+    "available": false,
+    "source": "github-actions"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2026-12-31T20:46:55.140Z",
+    "available": false,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
