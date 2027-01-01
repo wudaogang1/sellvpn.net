@@ -486,5 +486,21 @@
     "available": false,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2027-01-01T09:00:06.925Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "pandacloud",
+    "name": "熊猫Cloud",
+    "checkedAt": "2027-01-01T09:01:27.731Z",
+    "available": true,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
