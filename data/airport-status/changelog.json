@@ -502,5 +502,28 @@
     "available": true,
     "source": "github-actions",
     "scope": "accountPage"
+  },
+  {
+    "id": "yihao-one",
+    "name": "一号 One（一号 Cloud）",
+    "checkedAt": "2027-01-01T21:07:02.871Z",
+    "available": true,
+    "source": "github-actions"
+  },
+  {
+    "id": "guangnianti",
+    "name": "光年梯",
+    "checkedAt": "2027-01-01T21:07:18.947Z",
+    "available": false,
+    "source": "github-actions",
+    "scope": "accountPage"
+  },
+  {
+    "id": "pandacloud",
+    "name": "熊猫Cloud",
+    "checkedAt": "2027-01-01T21:07:51.110Z",
+    "available": false,
+    "source": "github-actions",
+    "scope": "accountPage"
   }
 ]
